@@ -1,0 +1,21 @@
+:root {
+  --bg: #000;
+  --cream: #f6eee6;
+  --pink: #e5487b;
+  --mint: #7ee8c4;
+  --font-main: "Archivo", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+}
