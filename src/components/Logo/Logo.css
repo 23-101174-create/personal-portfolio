@@ -1,0 +1,9 @@
+.brand {
+  display: block;
+  width: 86px;
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+}

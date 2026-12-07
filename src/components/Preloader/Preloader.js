@@ -33,7 +33,7 @@ function Preloader({ onFinish }) {
           className="logo"
           animate={{ y: [0, -10, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          exit={{ scale: 0.85, opacity: 0 }}
+          exit={{ scale: 0.85, opacity: 0, transition: { duration: 0.5 } }}
         >
           <Ring />
 

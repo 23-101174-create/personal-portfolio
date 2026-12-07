@@ -5,6 +5,7 @@
   --mint: #7ee8c4;
   --font-main: "Archivo", sans-serif;
   --font-serif: "Playfair Display", serif;
+  --font-mono: "Space Mono", monospace;
 }
 
 * {

@@ -1,0 +1,13 @@
+.split-text {
+  display: inline-flex;
+}
+
+.split-mask {
+  display: inline-block;
+  clip-path: inset(-0.5em -0.5em 0 -0.5em);
+}
+
+.split-char {
+  display: inline-block;
+  transform-origin: bottom left;
+}
