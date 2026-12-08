@@ -1,101 +1,57 @@
 .about {
   position: relative;
-  z-index: 10;
-  height: 300vh;
+  padding: 0 10px;
 }
 
-.about-stage {
+.about-track {
+  height: 210vh;
+  margin-top: 10px;
+}
+
+.about-gate {
   position: sticky;
   top: 0;
   height: 100vh;
+  overflow: hidden;
+  border-radius: 28px 28px 0 0;
+  background: var(--pink);
 }
 
-.about-text {
-  position: absolute;
-  left: 40px;
-  top: 50%;
-  translate: 0 -50%;
-  width: min(42%, 580px);
-  z-index: 2;
-}
-
-.about-label {
-  margin-bottom: 24px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--mint);
-}
-
-.about-title {
-  margin-bottom: 36px;
-  font-family: var(--font-main);
-  font-weight: 800;
-  font-size: clamp(28px, 3.6vw, 54px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-
-.about-fancy {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--mint);
-}
-
-.about-cards {
+.about-shape {
   position: absolute;
   left: 50%;
   top: 50%;
-  z-index: 3;
+  width: 46vmin;
+  height: 46vmin;
+  margin: -23vmin 0 0 -23vmin;
+  fill: var(--bg);
 }
 
-.about-card {
-  position: absolute;
-  translate: -50% -50%;
+.about-body {
+  position: relative;
+  margin-top: -52vh;
+  padding: 0 4vw 26vh;
 }
 
-.about-card-inner {
-  border: 2px solid;
-  border-radius: 12px;
-  overflow: hidden;
-  cursor: grab;
+.about-text {
+  max-width: 1180px;
+  margin: 0 auto;
+  font-size: clamp(32px, 4.6vw, 80px);
+  line-height: 1.02;
+  text-align: center;
+  color: var(--pink);
 }
 
-.about-card-inner:active {
-  cursor: grabbing;
-}
+@media (max-width: 700px) {
+  .about-track {
+    height: 180vh;
+  }
 
-.about-card-mint {
-  border-color: var(--mint);
-}
+  .about-body {
+    margin-top: -50vh;
+  }
 
-.about-card-pink {
-  border-color: var(--pink);
-}
-
-.about-card img {
-  display: block;
-  width: 100%;
-  pointer-events: none;
-}
-
-@media (max-width: 899px), (orientation: portrait) {
   .about-text {
-    left: 24px;
-    right: 24px;
-    top: 96px;
-    translate: none;
-    width: auto;
-  }
-
-  .about-label {
-    margin-bottom: 16px;
-  }
-
-  .about-title {
-    margin-bottom: 24px;
-    font-size: clamp(26px, 5.4vw, 42px);
+    font-size: clamp(26px, 8vw, 40px);
   }
 }

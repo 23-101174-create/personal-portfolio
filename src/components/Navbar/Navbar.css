@@ -1,4 +1,4 @@
-.navbar {
+.nav {
   position: fixed;
   top: 0;
   left: 0;
@@ -7,132 +7,146 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 40px;
+  padding: 22px 30px;
+  pointer-events: none;
+  mix-blend-mode: normal;
 }
 
-.navbar a {
-  color: var(--cream);
-  text-decoration: none;
+.nav > * {
+  pointer-events: auto;
 }
 
-.navbar-links {
-  display: flex;
-  gap: 36px;
-  list-style: none;
+.nav-logo {
+  display: block;
+  width: 104px;
 }
 
-.navbar-links a {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  opacity: 0.8;
-  transition: opacity 0.3s, color 0.3s;
+.nav-logo .logo {
+  transition: fill 0.5s;
 }
 
-.navbar-links a:hover {
-  opacity: 1;
-  color: var(--mint);
+.nav-open .nav-logo .logo {
+  fill: var(--bg);
 }
 
-.navbar-number,
-.menu-number {
-  color: var(--pink);
-  margin-right: 6px;
-}
-
-.burger {
-  display: none;
-  position: relative;
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgba(229, 72, 123, 0.5);
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-}
-
-.burger span {
+.menu-logo {
   position: absolute;
-  left: 13px;
-  width: 18px;
-  height: 2px;
-  border-radius: 2px;
+  right: 40px;
+  bottom: 70px;
+  width: min(38vw, 520px);
+}
+
+.menu-logo .logo {
+  fill: var(--bg);
+}
+
+.nav-menu {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
   background: var(--cream);
-  transition: transform 0.4s, top 0.4s;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.burger span:first-child {
-  top: 17px;
+.nav-menu:hover {
+  transform: rotate(-10deg) scale(1.08);
 }
 
-.burger span:last-child {
-  top: 24px;
+.nav-menu span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pink);
+  translate: -50% -50%;
+  transition:
+    width 0.4s,
+    height 0.4s,
+    border-radius 0.4s;
 }
 
-.burger-open span:first-child,
-.burger-open span:last-child {
-  top: 21px;
-}
-
-.burger-open span:first-child {
-  transform: rotate(45deg);
-}
-
-.burger-open span:last-child {
-  transform: rotate(-45deg);
+.nav-menu-open span {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  rotate: 45deg;
 }
 
 .menu {
   position: fixed;
-  inset: 0;
+  inset: 10px;
   z-index: 90;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 40px;
-  padding: 100px 32px 40px;
-  background: #0b0b0b;
+  justify-content: space-between;
+  padding: 100px 40px 30px;
+  border-radius: 28px;
+  background: var(--pink);
+  color: var(--bg);
 }
 
 .menu-links {
   list-style: none;
 }
 
+.menu-links li {
+  overflow: hidden;
+}
+
 .menu-links a {
-  display: block;
-  padding: 8px 0;
-  color: var(--cream);
-  font-family: var(--font-main);
-  font-weight: 900;
-  font-size: clamp(36px, 9vw, 64px);
-  letter-spacing: -0.03em;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 10vh, 120px);
+  line-height: 1.02;
   text-decoration: none;
-  transition: color 0.3s;
+  transition:
+    color 0.3s,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .menu-links a:hover {
-  color: var(--mint);
+  color: var(--cream);
+  transform: translateX(18px) rotate(-2deg);
 }
 
-.menu-number {
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: 13px;
-  vertical-align: top;
+.menu-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  font-weight: 700;
+  font-size: 17px;
 }
 
-@media (max-width: 1024px) {
-  .navbar {
-    padding: 20px 24px;
+.menu-foot a {
+  text-decoration: none;
+}
+
+.menu-foot a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .nav {
+    padding: 18px 20px;
   }
 
-  .navbar-links,
-  .navbar-talk {
-    display: none;
+  .nav-logo {
+    width: 84px;
   }
 
-  .burger {
-    display: block;
+  .menu-logo {
+    left: 24px;
+    right: 24px;
+    bottom: 64px;
+    width: auto;
+  }
+
+  .menu {
+    padding: 90px 24px 24px;
   }
 }

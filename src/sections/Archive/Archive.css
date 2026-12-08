@@ -1,0 +1,86 @@
+.archive {
+  position: relative;
+  z-index: 2;
+  height: 380vh;
+  background: var(--bg);
+}
+
+.archive-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.archive-word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 27vw;
+  line-height: 1;
+  text-align: center;
+  color: transparent;
+  background: linear-gradient(to top, var(--pink) 50%, var(--cream) 50%);
+  background-size: 100% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.archive-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+.archive-photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  margin: 0;
+  border: 2px solid var(--cream);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.archive-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.archive-main {
+  z-index: 10;
+  width: clamp(260px, 30vw, 480px);
+}
+
+.archive-main figcaption {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  translate: -50% 0;
+  padding: 4px 14px 5px;
+  border-radius: 8px;
+  background: var(--pink);
+  color: var(--bg);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .archive-photo {
+    min-width: 110px;
+  }
+
+  .archive-main {
+    width: 62vw;
+  }
+}

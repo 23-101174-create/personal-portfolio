@@ -1,11 +1,12 @@
 :root {
-  --bg: #000;
-  --cream: #f6eee6;
-  --pink: #e5487b;
-  --mint: #7ee8c4;
-  --font-main: "Archivo", sans-serif;
-  --font-serif: "Playfair Display", serif;
-  --font-mono: "Space Mono", monospace;
+  --bg: #2b1717;
+  --pink: #ff99e3;
+  --cream: #f1edc9;
+  --blue: #a7b8f5;
+  --lavender: #cfa8e8;
+  --font-display: "Anton", sans-serif;
+  --font-script: "Yellowtail", cursive;
+  --font-body: "Archivo", sans-serif;
 }
 
 * {
@@ -14,9 +15,32 @@
   box-sizing: border-box;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
 body {
   background: var(--bg);
   color: var(--cream);
-  font-family: var(--font-main);
+  font-family: var(--font-body);
+  font-stretch: 85%;
   overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

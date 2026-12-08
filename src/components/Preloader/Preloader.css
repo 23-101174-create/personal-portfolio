@@ -1,122 +1,46 @@
 .preloader {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
   pointer-events: none;
 }
 
-.curtain {
+.preloader-box {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.preloader-logo {
+  position: relative;
+  width: min(70vw, 620px);
+}
+
+.preloader-ghost {
+  fill: rgba(241, 237, 201, 0.16);
+}
+
+.preloader-fill {
   position: absolute;
   inset: 0;
 }
 
-.curtain-pink {
-  background: var(--pink);
+.preloader-fill .logo {
+  fill: var(--pink);
 }
 
-.curtain-dark {
-  background: var(--bg);
+.preloader-note {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 17px;
+  color: rgba(241, 237, 201, 0.6);
 }
 
-.logo {
-  position: relative;
-  font-size: clamp(56px, 14vw, 170px);
-  line-height: 0.9;
+.preloader-note span {
   color: var(--cream);
-  user-select: none;
-}
-
-.logo-top,
-.logo-bottom {
-  position: relative;
-  z-index: 2;
-  font-family: var(--font-main);
-  font-weight: 900;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-}
-
-.logo-bottom {
-  display: flex;
-  align-items: flex-end;
-  margin-left: 1.15em;
-  margin-top: -0.08em;
-}
-
-.letter-mask {
-  display: inline-block;
-  vertical-align: bottom;
-  clip-path: inset(-0.5em -0.5em 0 -0.5em);
-}
-
-.letter {
-  display: inline-block;
-}
-
-.logo-top .letter-mask:first-child {
-  margin-right: 0.04em;
-}
-
-.logo-top .letter-mask:first-child .letter {
-  font-style: italic;
-}
-
-.logo-e {
-  display: inline-block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 800;
-  font-size: 1.15em;
-  color: var(--pink);
-  margin-right: 0.02em;
-  letter-spacing: 0;
-}
-
-.ring {
-  position: absolute;
-  left: -4%;
-  top: 4%;
-  width: 116%;
-  height: 112%;
-  z-index: 1;
-  overflow: visible;
-}
-
-.ring-front {
-  z-index: 3;
-}
-
-.ring path {
-  fill: none;
-  stroke: var(--mint);
-  stroke-width: 11;
-  stroke-linecap: round;
-}
-
-.sparkle {
-  position: absolute;
-  z-index: 4;
-  width: 0.5em;
-  height: 0.5em;
-  right: -0.55em;
-  top: 0.72em;
-  overflow: visible;
-}
-
-.sparkle path {
-  fill: var(--mint);
-  transform-origin: center;
-  transform-box: fill-box;
-}
-
-.loader-bar {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 4px;
-  background: var(--mint);
 }

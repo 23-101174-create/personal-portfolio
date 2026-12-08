@@ -1,0 +1,58 @@
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px 11px;
+  border: 0;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--bg);
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s;
+}
+
+.pill-btn span {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+.pill-btn:hover {
+  transform: translate(2px, 2px) rotate(-2deg);
+  box-shadow: 1px 1px 0 var(--bg);
+}
+
+.pill-btn:hover span {
+  transform: scale(1.06);
+}
+
+.pill-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--bg);
+}
+
+.pill-btn-pink {
+  background: var(--pink);
+  color: var(--bg);
+}
+
+.pill-btn-dark {
+  background: var(--bg);
+  color: var(--cream);
+  box-shadow: 4px 4px 0 var(--pink);
+}
+
+.pill-btn-dark:hover {
+  box-shadow: 1px 1px 0 var(--pink);
+}
+
+.pill-btn-cream {
+  background: var(--cream);
+  color: var(--bg);
+}

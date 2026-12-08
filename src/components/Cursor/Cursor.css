@@ -1,0 +1,37 @@
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+}
+
+.cursor-star,
+.cursor-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-100px, -100px);
+}
+
+.cursor-star {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  fill: var(--cream);
+  filter: drop-shadow(0 0 6px rgba(43, 23, 23, 0.5));
+}
+
+.cursor-dot {
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%;
+  background: var(--cream);
+  opacity: 0.7;
+}
+
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

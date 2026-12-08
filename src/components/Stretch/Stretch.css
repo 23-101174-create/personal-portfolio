@@ -1,0 +1,21 @@
+.stretch {
+  position: relative;
+  font-family: var(--font-body);
+  font-variation-settings:
+    "wdth" 72,
+    "wght" 700;
+}
+
+.stretch-measure {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.stretch-line {
+  display: block;
+  white-space: nowrap;
+}

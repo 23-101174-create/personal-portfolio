@@ -1,0 +1,19 @@
+.shape {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.shape svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shape-content {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}

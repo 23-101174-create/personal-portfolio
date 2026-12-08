@@ -1,48 +1,45 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import Button from "../Button/Button";
 import Logo from "../Logo/Logo";
+import profile from "../../data/profile";
 import "./Navbar.css";
 
-const links = ["Work", "About", "Services", "Resume", "Contact"];
-const ease = [0.76, 0, 0.24, 1];
+const links = ["Home", "About", "Work", "Services", "Archive", "Contact"];
 
-function Navbar({ delay = 0 }) {
+function Navbar({ lenis }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-  }, [open]);
+    if (!lenis.current) return;
+    if (open) lenis.current.stop();
+    else lenis.current.start();
+  }, [open, lenis]);
+
+  const go = (e, id) => {
+    e.preventDefault();
+    setOpen(false);
+    const target = document.getElementById(id);
+    if (lenis.current) lenis.current.scrollTo(target, { duration: 1.4 });
+    else target.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <>
       <motion.nav
-        className="navbar"
-        initial={{ opacity: 0, y: -30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+        className={open ? "nav nav-open" : "nav"}
+        initial={{ y: -40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
-        <Logo />
-
-        <ul className="navbar-links">
-          {links.map((link, i) => (
-            <li key={link}>
-              <a href={`#${link.toLowerCase()}`}>
-                <span className="navbar-number">0{i + 1}</span>
-                {link}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <Button className="navbar-talk" text="Let's talk ↗" href="#contact" />
-
+        <a href="#home" className="nav-logo" onClick={(e) => go(e, "home")}>
+          <Logo />
+        </a>
         <button
-          className={open ? "burger burger-open" : "burger"}
+          className={open ? "nav-menu nav-menu-open" : "nav-menu"}
           onClick={() => setOpen(!open)}
           aria-label="Menu"
+          aria-expanded={open}
         >
-          <span />
           <span />
         </button>
       </motion.nav>
@@ -51,35 +48,47 @@ function Navbar({ delay = 0 }) {
         {open && (
           <motion.div
             className="menu"
-            initial={{ clipPath: "circle(0% at 100% 0%)" }}
-            animate={{ clipPath: "circle(150% at 100% 0%)" }}
-            exit={{ clipPath: "circle(0% at 100% 0%)" }}
-            transition={{ duration: 0.7, ease }}
+            initial={{ clipPath: "circle(0% at 96% 4%)" }}
+            animate={{ clipPath: "circle(150% at 96% 4%)" }}
+            exit={{ clipPath: "circle(0% at 96% 4%)" }}
+            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           >
             <ul className="menu-links">
               {links.map((link, i) => (
-                <motion.li
-                  key={link}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 + i * 0.07 }}
-                >
-                  <a href={`#${link.toLowerCase()}`} onClick={() => setOpen(false)}>
-                    <span className="menu-number">0{i + 1}</span>
-                    {link}
-                  </a>
-                </motion.li>
+                <li key={link}>
+                  <motion.a
+                    href={`#${link.toLowerCase()}`}
+                    onClick={(e) => go(e, link.toLowerCase())}
+                    initial={{ y: "110%", rotate: 6 }}
+                    animate={{ y: 0, rotate: 0 }}
+                    transition={{ duration: 0.7, delay: 0.25 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {link.toLowerCase()}
+                  </motion.a>
+                </li>
               ))}
             </ul>
 
-            <Button
-              text="Let's talk ↗"
-              href="#contact"
-              onClick={() => setOpen(false)}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.7 }}
-            />
+            <motion.div
+              className="menu-logo"
+              initial={{ y: 60, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Logo />
+            </motion.div>
+
+            <div className="menu-foot">
+              {profile.email && <a href={`mailto:${profile.email}`}>{profile.email}</a>}
+              {profile.socials
+                .filter((social) => social.url)
+                .map((social) => (
+                  <a key={social.name} href={social.url} target="_blank" rel="noreferrer">
+                    {social.name}
+                  </a>
+                ))}
+              <span>© 2026 Rawda Ehab</span>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
