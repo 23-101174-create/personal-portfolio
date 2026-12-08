@@ -1,0 +1,101 @@
+.about {
+  position: relative;
+  z-index: 10;
+  height: 300vh;
+}
+
+.about-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.about-text {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(42%, 580px);
+  z-index: 2;
+}
+
+.about-label {
+  margin-bottom: 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.about-title {
+  margin-bottom: 36px;
+  font-family: var(--font-main);
+  font-weight: 800;
+  font-size: clamp(28px, 3.6vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.about-fancy {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--mint);
+}
+
+.about-cards {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+}
+
+.about-card {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.about-card-inner {
+  border: 2px solid;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.about-card-inner:active {
+  cursor: grabbing;
+}
+
+.about-card-mint {
+  border-color: var(--mint);
+}
+
+.about-card-pink {
+  border-color: var(--pink);
+}
+
+.about-card img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 899px), (orientation: portrait) {
+  .about-text {
+    left: 24px;
+    right: 24px;
+    top: 96px;
+    translate: none;
+    width: auto;
+  }
+
+  .about-label {
+    margin-bottom: 16px;
+  }
+
+  .about-title {
+    margin-bottom: 24px;
+    font-size: clamp(26px, 5.4vw, 42px);
+  }
+}

@@ -1,0 +1,24 @@
+.marquee {
+  position: relative;
+  z-index: 5;
+  height: 22vw;
+  pointer-events: none;
+}
+
+.marquee-loop {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+@media (max-width: 700px) {
+  .marquee {
+    height: 40vw;
+  }
+
+  .marquee-loop {
+    left: -40%;
+    width: 180%;
+  }
+}

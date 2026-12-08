@@ -293,7 +293,7 @@ function FlexCarousel({ items }) {
     };
 
     const metrics = () => {
-      const cardH = Math.max(24, Math.min(settings.cardHeight * height, width * 0.6));
+      const cardH = Math.max(24, Math.min(settings.cardHeight * height, width * (width < 600 ? 0.6 : 0.4)));
       const widths = slots.map((slot) => slot.aspect * cardH);
       const centers = [];
       let cursor = 0;
