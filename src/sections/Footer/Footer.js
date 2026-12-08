@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaBehance, FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa6";
 import Pit from "../../components/Pit/Pit";
 import Shape from "../../components/Shape/Shape";
@@ -32,6 +33,8 @@ const flower = (i, x, y) => ({
 });
 
 function Footer() {
+  const home = useLocation().pathname === "/";
+  const navigate = useNavigate();
   const ref = useRef(null);
   const last = useRef({ x: 0, y: 0, time: 0 });
   const [flowers, setFlowers] = useState(() => Array.from({ length: 10 }, (_, i) => flower(i)));
@@ -56,7 +59,12 @@ function Footer() {
     <footer className="footer" ref={ref} onPointerDown={drop} onPointerMove={trail}>
       <div className="footer-top">
         <motion.a
-          href={profile.email ? `mailto:${profile.email}` : "#contact"}
+          href={profile.email ? `mailto:${profile.email}` : home ? "#contact" : "/#contact"}
+          onClick={(e) => {
+            if (profile.email || home) return;
+            e.preventDefault();
+            navigate("/#contact");
+          }}
           className="footer-big"
           initial={{ y: "100%" }}
           whileInView={{ y: 0 }}
@@ -84,11 +92,26 @@ function Footer() {
       </div>
 
       <nav className="footer-links">
-        {links.map((link) => (
-          <a key={link} href={`#${link.toLowerCase()}`}>
-            {link}
-          </a>
-        ))}
+        {links.map((link) => {
+          const id = link.toLowerCase();
+          if (id === "about")
+            return (
+              <Link key={link} to="/about">
+                {link}
+              </Link>
+            );
+          if (home)
+            return (
+              <a key={link} href={`#${id}`}>
+                {link}
+              </a>
+            );
+          return (
+            <Link key={link} to={`/#${id}`}>
+              {link}
+            </Link>
+          );
+        })}
       </nav>
 
       <Pit className="footer-pit" items={flowers} round />
@@ -96,7 +119,7 @@ function Footer() {
       <div className="footer-bottom">
         <span>© 2026 Rawda Ehab</span>
         <span className="footer-hint">move your mouse to make it bloom</span>
-        <a href="#home">back to top ↑</a>
+        <a href={home ? "#home" : "#about-me"}>back to top ↑</a>
       </div>
     </footer>
   );

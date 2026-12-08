@@ -1,13 +1,18 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLocation, useNavigate } from "react-router-dom";
 import Logo from "../Logo/Logo";
 import profile from "../../data/profile";
 import "./Navbar.css";
 
 const links = ["Home", "About", "Work", "Services", "Archive", "Contact"];
 
+const pathOf = (id) => (id === "about" ? "/about" : `/#${id}`);
+
 function Navbar({ lenis }) {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!lenis.current) return;
@@ -18,7 +23,12 @@ function Navbar({ lenis }) {
   const go = (e, id) => {
     e.preventDefault();
     setOpen(false);
-    const target = document.getElementById(id);
+    const page = id === "about" ? "/about" : "/";
+    if (page !== pathname) {
+      navigate(pathOf(id));
+      return;
+    }
+    const target = document.getElementById(id === "about" ? "about-me" : id);
     if (lenis.current) lenis.current.scrollTo(target, { duration: 1.4 });
     else target.scrollIntoView({ behavior: "smooth" });
   };
@@ -31,7 +41,7 @@ function Navbar({ lenis }) {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
-        <a href="#home" className="nav-logo" onClick={(e) => go(e, "home")}>
+        <a href="/" className="nav-logo" aria-label="Home" onClick={(e) => go(e, "home")}>
           <Logo />
         </a>
         <button
@@ -57,7 +67,7 @@ function Navbar({ lenis }) {
               {links.map((link, i) => (
                 <li key={link}>
                   <motion.a
-                    href={`#${link.toLowerCase()}`}
+                    href={pathOf(link.toLowerCase())}
                     onClick={(e) => go(e, link.toLowerCase())}
                     initial={{ y: "110%", rotate: 6 }}
                     animate={{ y: 0, rotate: 0 }}

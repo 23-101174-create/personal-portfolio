@@ -1,0 +1,14 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background: var(--pink);
+  pointer-events: none;
+}
+
+.curtain .logo {
+  width: min(46vw, 420px);
+  fill: var(--bg);
+}

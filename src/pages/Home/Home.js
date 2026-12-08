@@ -1,6 +1,8 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
-import Lenis from "lenis";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import Curtain from "../../components/Curtain/Curtain";
 import Navbar from "../../components/Navbar/Navbar";
+import useSmoothScroll from "../../hooks/useSmoothScroll";
 import About from "../../sections/About/About";
 import Archive from "../../sections/Archive/Archive";
 import Contact from "../../sections/Contact/Contact";
@@ -12,32 +14,23 @@ import Work from "../../sections/Work/Work";
 import "./Home.css";
 
 function Home() {
-  const lenis = useRef(null);
-
-  useLayoutEffect(() => {
-    window.history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
-  }, []);
+  const lenis = useSmoothScroll();
+  const { hash } = useLocation();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const instance = new Lenis({ lerp: 0.09, anchors: true });
-    lenis.current = instance;
-    let raf = 0;
-    const loop = (time) => {
-      instance.raf(time);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      instance.destroy();
-      lenis.current = null;
-    };
-  }, []);
+    if (!hash) return;
+    const timer = setTimeout(() => {
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      if (lenis.current) lenis.current.scrollTo(target, { immediate: true });
+      else target.scrollIntoView();
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [hash, lenis]);
 
   return (
     <main className="home">
+      <Curtain />
       <Navbar lenis={lenis} />
       <Hero />
       <About />

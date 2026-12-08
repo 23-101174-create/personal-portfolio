@@ -1,0 +1,133 @@
+.interests {
+  position: relative;
+  padding: clamp(90px, 12vw, 170px) clamp(20px, 4vw, 60px);
+}
+
+.interests-head {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  margin-bottom: clamp(30px, 4vw, 60px);
+}
+
+.interests-head h2 {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(44px, 6vw, 96px);
+  line-height: 1.1;
+  color: var(--pink);
+}
+
+.interests-spark {
+  width: clamp(40px, 5vw, 72px);
+  animation: interests-spin 9s linear infinite;
+}
+
+@keyframes interests-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.interests-list {
+  list-style: none;
+  border-top: 2px solid rgba(241, 237, 201, 0.25);
+}
+
+.interests-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(10px, 1.2vw, 18px) 0;
+  border-bottom: 2px solid rgba(241, 237, 201, 0.25);
+}
+
+.interests-name {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 7.4vw, 124px);
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    color 0.35s,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.interests-note {
+  max-width: 220px;
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: clamp(15px, 1.2vw, 18px);
+  text-align: right;
+  opacity: 0.75;
+  transition: opacity 0.35s;
+}
+
+.interests-on .interests-name {
+  color: var(--pink);
+  transform: translateX(2vw);
+}
+
+.interests-on .interests-note {
+  opacity: 1;
+}
+
+.interests-thumb {
+  display: none;
+}
+
+.interests-float {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: clamp(220px, 22vw, 340px);
+  margin: -130px 0 0 50px;
+  pointer-events: none;
+}
+
+.interests-float img {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 8px 8px 0 var(--pink);
+}
+
+.interests-float figcaption {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--bg);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+@media (hover: none), (max-width: 800px) {
+  .interests-item {
+    display: grid;
+    grid-template-columns: 1fr 96px;
+    column-gap: 14px;
+  }
+
+  .interests-note {
+    grid-column: 1;
+    text-align: left;
+  }
+
+  .interests-thumb {
+    display: block;
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    width: 96px;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .interests-float {
+    display: none;
+  }
+}
