@@ -17,27 +17,315 @@ import project16 from "../assets/images/projects/project-16.png";
 import project17 from "../assets/images/projects/project-17.png";
 import project18 from "../assets/images/projects/project-18.png";
 import project19 from "../assets/images/projects/project-19.png";
+import mimixBoard from "../assets/images/projects/mimix-board.webp";
 
+import perfume from "../assets/images/3d/perfume.jpg";
+import drone from "../assets/images/3d/drone.jpg";
+import robot from "../assets/images/3d/robot.jpg";
+import spaceship from "../assets/images/3d/spaceship.jpg";
+import car from "../assets/images/3d/car-2.jpg";
+import house from "../assets/images/3d/house-1.jpg";
+import booth from "../assets/images/3d/booth-1.jpg";
 const projects = [
-  { src: project01, alt: "El Gouna cap", category: "Branding", place: "hero" },
-  { src: project02, alt: "El Gouna billboard", category: "Branding", place: "work" },
-  { src: project03, alt: "Little Geniuses World" },
-  { src: project04, alt: "Mimix poster" },
-  { src: project05, alt: "Leo game", category: "UI/UX Design", place: "hero" },
-  { src: project06, alt: "Rawda's Beauty Salon cards" },
-  { src: project07, alt: "Rawda's Beauty Salon card", category: "Branding", place: "work" },
-  { src: project08, alt: "Fruzzy" },
-  { src: project09, alt: "TV home screen", category: "UI/UX Design", place: "work" },
-  { src: project10, alt: "Netflix profiles" },
-  { src: project12, alt: "Grills and Casseroles", category: "Web Design", place: "work" },
-  { src: project13, alt: "Beauty store", category: "Web Design", place: "hero" },
-  { src: project14, alt: "Egypt Wonders Tours", category: "Web Design", place: "work" },
-  { src: project15, alt: "Book your trip", category: "UI/UX Design", place: "hero" },
-  { src: project16, alt: "Umm Kulthum" },
-  { src: project17, alt: "Macan restaurant", category: "Web Design", place: "work" },
-  { src: project18, alt: "City Arcade" },
-  { src: project19, alt: "El Gouna frame", category: "Branding", place: "hero" },
-  { src: project11, alt: "Spotify" },
+  {
+    src: project01,
+    width: 826,
+    height: 549,
+    alt: "El Gouna cap",
+    title: "El Gouna cap",
+    slug: "el-gouna-cap",
+    category: "Branding",
+    place: "hero",
+    description:
+      "Part of a visual identity for El Gouna, taking the arch logo off the screen and onto merchandise people can wear.",
+  },
+  {
+    src: project02,
+    width: 958,
+    height: 637,
+    alt: "El Gouna billboard",
+    title: "El Gouna billboard",
+    slug: "el-gouna-billboard",
+    category: "Branding",
+    place: "work",
+    description:
+      "An outdoor ad from the El Gouna identity, built to welcome visitors with the town's colours and its marina.",
+  },
+  {
+    src: project03,
+    width: 571,
+    height: 356,
+    alt: "Little Geniuses World",
+    title: "Little Geniuses World",
+    slug: "little-geniuses-world",
+    category: "UI/UX Design",
+    description:
+      "A world for kids designed to feel friendly and fun, with soft characters and one big, clear way to start.",
+  },
+  {
+    src: project04,
+    width: 304,
+    height: 431,
+    cover: { src: mimixBoard, width: 2000, height: 1040 },
+    alt: "Mimix poster",
+    title: "Mimix",
+    slug: "mimix",
+    category: "Branding",
+    description:
+      "A candy brand identity with a bubbly logo and loud colours, carried from the poster onto the packaging.",
+  },
+  {
+    src: project05,
+    width: 933,
+    height: 600,
+    alt: "Leo game",
+    title: "Leo game",
+    slug: "leo-game",
+    category: "UI/UX Design",
+    place: "hero",
+    description:
+      "A game interface that introduces Leo, the hero, and keeps the screen simple so players know what to do next.",
+  },
+  {
+    src: project06,
+    width: 394,
+    height: 295,
+    alt: "Rawda's Beauty Salon cards",
+    title: "Beauty Salon business cards",
+    slug: "beauty-salon-business-cards",
+    category: "Branding",
+    description:
+      "Business cards for Rawda's Beauty Salon, using a soft pink palette and an R monogram to feel calm and elegant.",
+  },
+  {
+    src: project07,
+    width: 390,
+    height: 293,
+    alt: "Rawda's Beauty Salon card",
+    title: "Beauty Salon card mockup",
+    slug: "beauty-salon-card-mockup",
+    category: "Branding",
+    place: "work",
+    description:
+      "The salon identity in use, showing how the front and back of the card work together as one brand.",
+  },
+  {
+    src: project08,
+    width: 688,
+    height: 628,
+    alt: "Fruzzy",
+    title: "Fruzzy",
+    slug: "fruzzy",
+    category: "Web Design",
+    description:
+      "A website for an ice cream shop where the main idea is building your own scoop, with bold colours to match the brand.",
+  },
+  {
+    src: project09,
+    width: 683,
+    height: 381,
+    alt: "TV home screen",
+    title: "TV home screen",
+    slug: "tv-home-screen",
+    category: "UI/UX Design",
+    place: "work",
+    description:
+      "A smart TV home screen that brings a featured movie, recent picks and streaming apps together in one place.",
+  },
+  {
+    src: project10,
+    width: 682,
+    height: 384,
+    alt: "Netflix profiles",
+    title: "Netflix profiles",
+    slug: "netflix-profiles",
+    category: "UI/UX Design",
+    description:
+      "My take on the Netflix profile screen, putting the featured show right behind the profile picker.",
+  },
+  {
+    src: project12,
+    width: 533,
+    height: 362,
+    alt: "Grills and Casseroles",
+    title: "Grills and Casseroles",
+    slug: "grills-and-casseroles",
+    category: "Web Design",
+    place: "work",
+    description:
+      "A restaurant website built around the food, leading visitors from the menu to booking a table.",
+  },
+  {
+    src: project13,
+    width: 573,
+    height: 381,
+    alt: "Beauty store",
+    title: "Beauty store",
+    slug: "beauty-store",
+    category: "Web Design",
+    place: "hero",
+    description:
+      "A skincare store landing page with a warm, rosy look and a single clear call to start shopping.",
+  },
+  {
+    src: project14,
+    width: 592,
+    height: 390,
+    alt: "Egypt Wonders Tours",
+    title: "Egypt Wonders Tours",
+    slug: "egypt-wonders-tours",
+    category: "Web Design",
+    place: "work",
+    description:
+      "A travel website for a tours company, designed to inspire visitors with Egypt and lead them to book a trip.",
+  },
+  {
+    src: project15,
+    width: 526,
+    height: 352,
+    alt: "Book your trip",
+    title: "Book your trip",
+    slug: "book-your-trip",
+    category: "UI/UX Design",
+    place: "hero",
+    description:
+      "The booking page of the Egypt Wonders Tours website, keeping the same look while focusing on one action.",
+  },
+  {
+    src: project16,
+    width: 501,
+    height: 375,
+    alt: "Umm Kulthum",
+    title: "Umm Kulthum",
+    slug: "umm-kulthum",
+    category: "Web Design",
+    description:
+      "A tribute website to Umm Kulthum, using a vintage paper style and records to bring her era to the screen.",
+  },
+  {
+    src: project17,
+    width: 559,
+    height: 362,
+    alt: "Macan restaurant",
+    title: "Macan restaurant",
+    slug: "macan-restaurant",
+    category: "Web Design",
+    place: "work",
+    description:
+      "A warm, moody restaurant website for Macan that shows its menu and makes reservations easy to find.",
+  },
+  {
+    src: project18,
+    width: 605,
+    height: 374,
+    alt: "City Arcade",
+    title: "City Arcade",
+    slug: "city-arcade",
+    category: "Web Design",
+    description:
+      "A real estate website where the property search by location, type and budget is the first thing you see.",
+  },
+  {
+    src: project19,
+    width: 382,
+    height: 286,
+    alt: "El Gouna frame",
+    title: "El Gouna frame",
+    slug: "el-gouna-frame",
+    category: "Branding",
+    place: "hero",
+    description:
+      "A framed poster from the El Gouna identity, showing the coastline from above in the brand's blue tones.",
+  },
+  {
+    src: project11,
+    width: 408,
+    height: 335,
+    alt: "Spotify",
+    title: "Spotify",
+    slug: "spotify",
+    category: "UI/UX Design",
+    description:
+      "My take on the Spotify desktop app, organising playlists, top mixes and recently played artists.",
+  },
+  {
+    src: perfume,
+    width: 1600,
+    height: 900,
+    alt: "Glass Perfume",
+    title: "Glass Perfume",
+    slug: "glass-perfume",
+    category: "3D Modeling & Art",
+    description:
+      "A perfume bottle modelled in Blender, with a glass body, pink liquid and a silver cap, rendered as a product shot.",
+  },
+  {
+    src: drone,
+    width: 1600,
+    height: 900,
+    alt: "Drone",
+    title: "Drone",
+    slug: "drone",
+    category: "3D Modeling & Art",
+    description:
+      "A quadcopter drone modelled in Blender, from the four rotors down to the camera hanging underneath.",
+  },
+  {
+    src: robot,
+    width: 1600,
+    height: 900,
+    alt: "Robot",
+    title: "Robot",
+    slug: "robot",
+    category: "3D Modeling & Art",
+    description:
+      "A friendly little robot modelled in Blender from a 2D reference, then lit and rendered in a clean studio.",
+  },
+  {
+    src: spaceship,
+    width: 1600,
+    height: 900,
+    alt: "Spaceship",
+    title: "Spaceship",
+    slug: "spaceship",
+    category: "3D Modeling & Art",
+    description: "A pink spaceship modelled in Blender, with long wings, engines and a tall tail fin.",
+  },
+  {
+    src: car,
+    width: 1600,
+    height: 900,
+    alt: "3D Car Game",
+    title: "3D Car Game",
+    slug: "car-game",
+    category: "3D Modeling & Art",
+    description:
+      "A red low-poly car modelled in Blender for a 3D car game, rendered from four angles with its headlights on.",
+  },
+  {
+    src: house,
+    width: 1600,
+    height: 900,
+    alt: "Low-Poly Game House",
+    title: "Low-Poly Game House",
+    slug: "game-house",
+    category: "3D Modeling & Art",
+    description:
+      "A low-poly, game-ready house on a wooden deck, with a fence, stairs and warm lit windows, rendered from seven angles.",
+  },
+  {
+    src: booth,
+    width: 1600,
+    height: 900,
+    alt: "Exhibition Booth",
+    title: "Exhibition Booth",
+    slug: "exhibition-booth",
+    category: "3D Modeling & Art",
+    description:
+      "An exhibition booth for a luxury brand, with curved arches, a lounge, a reception desk and a screen stand.",
+  },
 ];
+
+export const shotOf = (project) => project.cover || project;
 
 export default projects;

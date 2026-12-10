@@ -1,0 +1,18 @@
+.sweep {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  pointer-events: none;
+}
+
+.sweep-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--pink);
+}
+
+.sweep-image {
+  position: absolute;
+  border-radius: 14px;
+  box-shadow: 10px 10px 0 var(--bg);
+}

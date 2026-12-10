@@ -72,17 +72,9 @@
 }
 
 .outro-links .pill-btn-cream {
-  box-shadow: 4px 4px 0 var(--pink);
-}
-
-.outro-links .pill-btn-cream:hover {
-  box-shadow: 1px 1px 0 var(--pink);
+  --shadow: var(--pink);
 }
 
 .outro-links .pill-btn-pink {
-  box-shadow: 4px 4px 0 var(--cream);
-}
-
-.outro-links .pill-btn-pink:hover {
-  box-shadow: 1px 1px 0 var(--cream);
+  --shadow: var(--cream);
 }

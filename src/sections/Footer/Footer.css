@@ -59,9 +59,20 @@
     background 0.3s;
 }
 
-.footer-socials a:hover {
+.footer-socials a svg {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer-socials a:hover,
+.footer-socials a:focus-visible {
   background: var(--pink);
-  transform: rotate(-10deg) scale(1.1);
+  transform: translateY(-6px) rotate(-8deg);
+  box-shadow: 4px 4px 0 var(--cream);
+}
+
+.footer-socials a:hover svg,
+.footer-socials a:focus-visible svg {
+  transform: rotate(360deg) scale(1.1);
 }
 
 .footer-links {
@@ -73,10 +84,20 @@
 
 .footer-links a {
   position: relative;
+  display: inline-block;
   font-stretch: 75%;
   font-weight: 700;
   font-size: 18px;
   text-decoration: none;
+  transition:
+    color 0.3s,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--pink);
+  transform: translateY(-3px) rotate(-3deg);
 }
 
 .footer-links a::after {
@@ -92,7 +113,8 @@
   transition: transform 0.4s;
 }
 
-.footer-links a:hover::after {
+.footer-links a:hover::after,
+.footer-links a:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -143,6 +165,27 @@
 
 .footer-bottom a {
   text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-bottom a span {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer-bottom a:hover {
+  color: var(--pink);
+}
+
+.footer-bottom a:hover span {
+  transform: translateY(-5px);
+  animation: footer-hop 0.8s 0.4s ease-in-out infinite;
+}
+
+@keyframes footer-hop {
+  50% {
+    transform: translateY(-1px);
+  }
 }
 
 @media (max-width: 700px) {

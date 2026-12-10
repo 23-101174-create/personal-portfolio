@@ -45,7 +45,7 @@ function Contact() {
           I bring together creativity, design, and technology to create meaningful experiences with a strong
           visual identity.
         </p>
-        <Pill text="Let's Work Together" href="#contact-form" color="pink" />
+        <Pill text="Let's Work Together" href="#contact-form" arrow="↓" color="pink" />
       </motion.div>
 
       <motion.div className="contact-panel contact-pink" {...rise(0.15)}>
@@ -87,6 +87,7 @@ function Contact() {
           <Pill
             text={sent ? "Opening your email app…" : "Let's Start a Project"}
             type="submit"
+            arrow="↗"
             color="dark"
             className="contact-wide contact-send"
           />

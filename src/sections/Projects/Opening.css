@@ -1,0 +1,134 @@
+.opening {
+  position: relative;
+  height: 160vh;
+}
+
+.opening-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.opening-peek {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(150px, 17vw, 270px);
+  translate: -50% -50%;
+}
+
+.opening-peek img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--pink);
+}
+
+.opening-words {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.opening-label {
+  padding: 8px 18px 9px;
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--bg);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: clamp(14px, 1.2vw, 18px);
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--pink);
+}
+
+.opening-title {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(64px, 11.5vw, 190px);
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.opening-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.opening-mask > span {
+  display: inline-block;
+}
+
+.opening-mask:last-child {
+  color: var(--pink);
+}
+
+.opening-sub {
+  margin-top: 20px;
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: clamp(17px, 1.6vw, 24px);
+  color: var(--cream);
+}
+
+.opening-spark {
+  position: absolute;
+  z-index: 3;
+}
+
+.opening-spark-1 {
+  top: 16vh;
+  left: 50%;
+  margin-left: -26vw;
+  width: clamp(30px, 3vw, 48px);
+}
+
+.opening-spark-2 {
+  top: 56vh;
+  right: 50%;
+  margin-right: -27vw;
+  width: clamp(24px, 2.4vw, 38px);
+}
+
+.opening-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 3;
+  translate: -50% 0;
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .opening {
+    height: 150vh;
+  }
+
+  .opening-peek {
+    width: 30vw;
+  }
+
+  .opening-spark-1 {
+    top: 33vh;
+    margin-left: -42vw;
+  }
+
+  .opening-spark-2 {
+    top: 64vh;
+    margin-right: -44vw;
+  }
+}

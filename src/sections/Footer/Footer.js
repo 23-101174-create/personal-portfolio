@@ -14,7 +14,7 @@ const icons = {
   Behance: <FaBehance />,
   YouTube: <FaYoutube />,
 };
-const links = ["Home", "About", "Work", "Services", "Contact"];
+const links = ["Home", "About", "Projects", "Work", "Services", "Contact"];
 const words = ["Design", "Code", "UI/UX", "Ideas", "Brand", "3D", "Web", "Play"];
 const sizes = [14, 12, 15, 12.5, 15.5, 11.5, 13.5, 13];
 const limit = 110;
@@ -94,9 +94,9 @@ function Footer() {
       <nav className="footer-links">
         {links.map((link) => {
           const id = link.toLowerCase();
-          if (id === "about")
+          if (id === "about" || id === "projects")
             return (
-              <Link key={link} to="/about">
+              <Link key={link} to={`/${id}`}>
                 {link}
               </Link>
             );
@@ -119,7 +119,9 @@ function Footer() {
       <div className="footer-bottom">
         <span>© 2026 Rawda Ehab</span>
         <span className="footer-hint">move your mouse to make it bloom</span>
-        <a href={home ? "#home" : "#about-me"}>back to top ↑</a>
+        <a href={home ? "#home" : "#root"}>
+          back to top <span>↑</span>
+        </a>
       </div>
     </footer>
   );

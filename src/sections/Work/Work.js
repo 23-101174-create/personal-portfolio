@@ -51,7 +51,7 @@ function Work() {
               </div>
               <div className="work-info">
                 <h3>{project.alt}</h3>
-                <Pill text="view project" color="dark" onClick={() => setOpen(project)} />
+                <Pill text="view project" arrow="→" color="dark" onClick={() => setOpen(project)} />
               </div>
             </motion.article>
           ))}

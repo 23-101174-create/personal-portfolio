@@ -1,8 +1,14 @@
 .pill-btn {
+  --shadow: var(--bg);
+  --fill: var(--cream);
+  --ink: var(--bg);
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
   padding: 10px 22px 11px;
+  overflow: hidden;
   border: 0;
   border-radius: 12px;
   font-family: var(--font-body);
@@ -12,47 +18,111 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 4px 4px 0 var(--bg);
+  box-shadow: 4px 4px 0 var(--shadow);
   transition:
-    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.25s;
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.3s;
 }
 
-.pill-btn span {
-  display: inline-block;
-  transition: transform 0.3s;
+.pill-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--fill);
+  clip-path: inset(0 100% 0 0 round 12px);
+  transition: clip-path 0.5s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-.pill-btn:hover {
-  transform: translate(2px, 2px) rotate(-2deg);
-  box-shadow: 1px 1px 0 var(--bg);
+.pill-label,
+.pill-arrow {
+  position: relative;
+  display: grid;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25;
 }
 
-.pill-btn:hover span {
-  transform: scale(1.06);
+.pill-label > span,
+.pill-arrow > span {
+  grid-area: 1 / 1;
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.pill-label > span + span {
+  transform: translateY(110%);
+}
+
+.pill-arrow > span + span {
+  transform: translate(-110%, 110%);
+}
+
+.pill-btn:hover,
+.pill-btn:focus-visible {
+  color: var(--ink);
+  transform: translate(-2px, -2px) rotate(-1.5deg);
+  box-shadow: 7px 7px 0 var(--lift);
+}
+
+.pill-btn:hover .pill-fill,
+.pill-btn:focus-visible .pill-fill {
+  clip-path: inset(0 0% 0 0 round 12px);
+}
+
+.pill-btn:hover .pill-label > span,
+.pill-btn:focus-visible .pill-label > span {
+  transform: translateY(-110%);
+}
+
+.pill-btn:hover .pill-label > span + span,
+.pill-btn:focus-visible .pill-label > span + span {
+  transform: translateY(0);
+}
+
+.pill-btn:hover .pill-arrow > span,
+.pill-btn:focus-visible .pill-arrow > span {
+  transform: translate(110%, -110%);
+}
+
+.pill-btn:hover .pill-arrow > span + span,
+.pill-btn:focus-visible .pill-arrow > span + span {
+  transform: translate(0, 0);
 }
 
 .pill-btn:active {
   transform: translate(4px, 4px);
-  box-shadow: 0 0 0 var(--bg);
+  box-shadow: 0 0 0 var(--shadow);
+  transition-duration: 0.1s;
+}
+
+.pill-btn:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
 }
 
 .pill-btn-pink {
+  --lift: var(--pink);
   background: var(--pink);
   color: var(--bg);
 }
 
 .pill-btn-dark {
+  --shadow: var(--pink);
+  --fill: var(--pink);
+  --lift: var(--cream);
   background: var(--bg);
   color: var(--cream);
-  box-shadow: 4px 4px 0 var(--pink);
-}
-
-.pill-btn-dark:hover {
-  box-shadow: 1px 1px 0 var(--pink);
 }
 
 .pill-btn-cream {
+  --fill: var(--pink);
+  --lift: var(--cream);
   background: var(--cream);
   color: var(--bg);
+}
+
+@media (hover: none) {
+  .pill-btn:hover {
+    transform: none;
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
 }

@@ -5,9 +5,13 @@ import Logo from "../Logo/Logo";
 import profile from "../../data/profile";
 import "./Navbar.css";
 
-const links = ["Home", "About", "Work", "Services", "Archive", "Contact"];
+const links = ["Home", "About", "Projects", "Work", "Services", "Archive", "Contact"];
+const pages = {
+  about: { path: "/about", top: "about-me" },
+  projects: { path: "/projects", top: "all-projects" },
+};
 
-const pathOf = (id) => (id === "about" ? "/about" : `/#${id}`);
+const pathOf = (id) => (pages[id] ? pages[id].path : `/#${id}`);
 
 function Navbar({ lenis }) {
   const [open, setOpen] = useState(false);
@@ -23,12 +27,12 @@ function Navbar({ lenis }) {
   const go = (e, id) => {
     e.preventDefault();
     setOpen(false);
-    const page = id === "about" ? "/about" : "/";
+    const page = pages[id] ? pages[id].path : "/";
     if (page !== pathname) {
       navigate(pathOf(id));
       return;
     }
-    const target = document.getElementById(id === "about" ? "about-me" : id);
+    const target = document.getElementById(pages[id] ? pages[id].top : id);
     if (lenis.current) lenis.current.scrollTo(target, { duration: 1.4 });
     else target.scrollIntoView({ behavior: "smooth" });
   };

@@ -6,6 +6,9 @@ import Preloader from "./components/Preloader/Preloader";
 import Intro from "./pages/Intro/Intro";
 import Home from "./pages/Home/Home";
 import AboutMe from "./pages/AboutMe/AboutMe";
+import Projects from "./pages/Projects/Projects";
+import ProjectDetails from "./pages/ProjectDetails/ProjectDetails";
+import CaseStudy from "./pages/CaseStudy/CaseStudy";
 
 function App() {
   const location = useLocation();
@@ -23,6 +26,9 @@ function App() {
         {stage === "site" && (
           <Routes location={location} key={location.pathname}>
             <Route path="/about" element={<AboutMe />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectDetails />} />
+            <Route path="/projects/:slug/case-study" element={<CaseStudy />} />
             <Route path="*" element={<Home />} />
           </Routes>
         )}

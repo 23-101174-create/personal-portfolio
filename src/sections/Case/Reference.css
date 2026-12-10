@@ -1,0 +1,28 @@
+.reference-row {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) 1fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  margin-top: clamp(40px, 4vw, 64px);
+}
+
+.reference-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 10px 10px 0 var(--blue);
+}
+
+.reference-text {
+  max-width: 520px;
+  font-weight: 600;
+  font-size: clamp(20px, 2vw, 30px);
+  line-height: 1.35;
+}
+
+@media (max-width: 800px) {
+  .reference-row {
+    grid-template-columns: 1fr;
+  }
+}

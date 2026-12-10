@@ -1,0 +1,88 @@
+.chapters {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border: 2px solid var(--cream);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: 5px 5px 0 var(--pink);
+}
+
+.chapters-line {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -2px;
+  height: 2px;
+  overflow: hidden;
+}
+
+.chapters-line span {
+  display: block;
+  height: 100%;
+  background: var(--pink);
+  transform-origin: left;
+}
+
+.chapters ol {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.chapter-link {
+  position: relative;
+  display: block;
+  padding: 9px 14px 10px;
+  border-radius: 11px;
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.chapter-mark {
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  background: var(--pink);
+}
+
+.chapter-link-text {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.chapter-link.is-active {
+  color: var(--bg);
+}
+
+.chapter-link:hover .chapter-link-text,
+.chapter-link:focus-visible .chapter-link-text {
+  transform: translateY(-3px) rotate(-3deg);
+}
+
+.chapter-link:not(.is-active):hover {
+  color: var(--pink);
+}
+
+@media (max-width: 600px) {
+  .chapters {
+    bottom: 12px;
+  }
+
+  .chapter-link {
+    padding: 8px 11px 9px;
+    font-size: 13px;
+  }
+}

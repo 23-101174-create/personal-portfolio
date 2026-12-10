@@ -48,11 +48,29 @@
   border-radius: 10px;
   background: var(--cream);
   cursor: pointer;
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 0 var(--pink);
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s;
 }
 
-.nav-menu:hover {
-  transform: rotate(-10deg) scale(1.08);
+.nav-menu:hover,
+.nav-menu:focus-visible {
+  transform: translate(-2px, -2px) rotate(-10deg) scale(1.08);
+  box-shadow: 4px 4px 0 var(--pink);
+}
+
+.nav-menu:hover span,
+.nav-menu:focus-visible span {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  rotate: 135deg;
+}
+
+.nav-open .nav-menu:hover {
+  box-shadow: 4px 4px 0 var(--bg);
 }
 
 .nav-menu span {
@@ -67,7 +85,8 @@
   transition:
     width 0.4s,
     height 0.4s,
-    border-radius 0.4s;
+    border-radius 0.4s,
+    rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .nav-menu-open span {
@@ -101,7 +120,7 @@
 .menu-links a {
   display: inline-block;
   font-family: var(--font-display);
-  font-size: clamp(52px, 10vh, 120px);
+  font-size: clamp(44px, 8.6vh, 110px);
   line-height: 1.02;
   text-decoration: none;
   transition:
@@ -109,9 +128,30 @@
     transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.menu-links a:hover {
+.menu-links a::before {
+  content: "✦";
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  vertical-align: top;
+  font-size: 0.6em;
+  line-height: 1.7;
+  transform: scale(0) rotate(-120deg);
+  transition:
+    width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.menu-links a:hover,
+.menu-links a:focus-visible {
   color: var(--cream);
-  transform: translateX(18px) rotate(-2deg);
+  transform: skewX(-8deg);
+}
+
+.menu-links a:hover::before,
+.menu-links a:focus-visible::before {
+  width: 0.9em;
+  transform: scale(1) rotate(0deg);
 }
 
 .menu-foot {
@@ -124,10 +164,13 @@
 
 .menu-foot a {
   text-decoration: none;
+  background: linear-gradient(var(--bg), var(--bg)) left bottom / 0 2px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.menu-foot a:hover {
-  text-decoration: underline;
+.menu-foot a:hover,
+.menu-foot a:focus-visible {
+  background-size: 100% 2px;
 }
 
 @media (max-width: 700px) {
