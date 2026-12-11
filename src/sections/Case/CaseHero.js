@@ -1,13 +1,14 @@
 import { forwardRef } from "react";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
+import Arrow from "../../components/Arrow/Arrow";
 import "./CaseHero.css";
 
 const ease = [0.22, 1, 0.36, 1];
 const lines = [
-  { word: "Behind", fill: "241, 237, 201", move: 140 },
-  { word: "the", fill: "241, 237, 201", move: -90 },
-  { word: "design.", fill: "255, 153, 227", move: 220 },
+  { word: "Behind", fill: "241, 211, 223", move: 140 },
+  { word: "the", fill: "241, 211, 223", move: -90 },
+  { word: "design.", fill: "246, 186, 214", move: 220 },
 ];
 
 function Line({ word, fill, move, delay }) {
@@ -66,7 +67,10 @@ const CaseHero = forwardRef(function CaseHero({ project, shot, number, intro, sw
         transition={{ duration: 0.6, delay: start, ease }}
       >
         <Link to={`/projects/${project.slug}`} className="case-back">
-          <span aria-hidden="true">←</span> Project details
+          <span aria-hidden="true">
+            <Arrow dir="left" />
+          </span>{" "}
+          Project details
         </Link>
         <span className="case-sticker">Case study</span>
         <span className="case-meta-text">{project.category}</span>

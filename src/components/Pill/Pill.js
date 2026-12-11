@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Arrow from "../Arrow/Arrow";
 import "./Pill.css";
 
 function Pill({ text, href, to, type, arrow, color = "pink", className = "", onClick }) {
@@ -12,8 +13,12 @@ function Pill({ text, href, to, type, arrow, color = "pink", className = "", onC
       </span>
       {arrow && (
         <span className="pill-arrow" aria-hidden="true">
-          <span>{arrow}</span>
-          <span>{arrow}</span>
+          <span>
+            <Arrow dir={arrow} />
+          </span>
+          <span>
+            <Arrow dir={arrow} />
+          </span>
         </span>
       )}
     </>

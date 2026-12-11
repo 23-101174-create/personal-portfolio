@@ -10,7 +10,7 @@
   font-weight: 400;
   font-size: clamp(44px, 5vw, 80px);
   line-height: 1.1;
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .tools-mask {
@@ -90,7 +90,7 @@
 
 .tool-name {
   padding: 6px 14px 7px;
-  border: 2px solid var(--cream);
+  border: 2px solid var(--sorbet);
   border-radius: 10px;
   font-stretch: 75%;
   font-weight: 800;

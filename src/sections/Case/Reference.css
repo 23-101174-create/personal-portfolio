@@ -11,7 +11,7 @@
   width: 100%;
   height: auto;
   border-radius: 16px;
-  box-shadow: 10px 10px 0 var(--blue);
+  box-shadow: 10px 10px 0 var(--smoothie);
 }
 
 .reference-text {

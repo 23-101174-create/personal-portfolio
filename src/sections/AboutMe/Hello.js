@@ -8,9 +8,9 @@ const ease = [0.22, 1, 0.36, 1];
 const name = "I'm Rawda.";
 
 const sparkles = [
-  { className: "hello-spark hello-spark-1", color: "var(--cream)", delay: 1.7 },
-  { className: "hello-spark hello-spark-2", color: "var(--blue)", delay: 1.85 },
-  { className: "hello-spark hello-spark-3", color: "var(--lavender)", delay: 2 },
+  { className: "hello-spark hello-spark-1", color: "var(--sorbet)", delay: 1.7 },
+  { className: "hello-spark hello-spark-2", color: "var(--smoothie)", delay: 1.85 },
+  { className: "hello-spark hello-spark-3", color: "var(--cream)", delay: 2 },
 ];
 
 function Hello() {
@@ -55,7 +55,7 @@ function Hello() {
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: "spring", bounce: 0.35, duration: 1.4, delay: 0.6 }}
         >
-          <Shape kind="flower" color="var(--pink)" />
+          <Shape kind="flower" color="var(--milkshake)" />
         </motion.div>
       </motion.div>
 

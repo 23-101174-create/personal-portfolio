@@ -5,7 +5,6 @@ import Navbar from "../../components/Navbar/Navbar";
 import useSmoothScroll from "../../hooks/useSmoothScroll";
 import About from "../../sections/About/About";
 import Archive from "../../sections/Archive/Archive";
-import Contact from "../../sections/Contact/Contact";
 import Footer from "../../sections/Footer/Footer";
 import Hero from "../../sections/Hero/Hero";
 import Services from "../../sections/Services/Services";
@@ -32,13 +31,12 @@ function Home() {
     <main className="home">
       <Curtain />
       <Navbar lenis={lenis} />
-      <Hero />
+      <Hero lenis={lenis} />
       <About />
       <Toolkit />
       <Work />
       <Services />
       <Archive />
-      <Contact />
       <Footer />
     </main>
   );

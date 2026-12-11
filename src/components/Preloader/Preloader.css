@@ -30,7 +30,7 @@
 }
 
 .preloader-fill .logo {
-  fill: var(--pink);
+  fill: var(--milkshake);
 }
 
 .preloader-note {
@@ -42,5 +42,5 @@
 }
 
 .preloader-note span {
-  color: var(--cream);
+  color: var(--sorbet);
 }

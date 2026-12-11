@@ -1,6 +1,6 @@
 .pill-btn {
   --shadow: var(--bg);
-  --fill: var(--cream);
+  --fill: var(--sorbet);
   --ink: var(--bg);
   position: relative;
   display: inline-flex;
@@ -95,28 +95,28 @@
 }
 
 .pill-btn:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--smoothie);
   outline-offset: 4px;
 }
 
 .pill-btn-pink {
-  --lift: var(--pink);
-  background: var(--pink);
+  --lift: var(--milkshake);
+  background: var(--milkshake);
   color: var(--bg);
 }
 
 .pill-btn-dark {
-  --shadow: var(--pink);
-  --fill: var(--pink);
-  --lift: var(--cream);
+  --shadow: var(--milkshake);
+  --fill: var(--milkshake);
+  --lift: var(--sorbet);
   background: var(--bg);
-  color: var(--cream);
+  color: var(--sorbet);
 }
 
 .pill-btn-cream {
-  --fill: var(--pink);
-  --lift: var(--cream);
-  background: var(--cream);
+  --fill: var(--milkshake);
+  --lift: var(--sorbet);
+  background: var(--sorbet);
   color: var(--bg);
 }
 

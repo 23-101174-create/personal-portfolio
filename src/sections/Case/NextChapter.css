@@ -1,7 +1,7 @@
 .case-next {
   position: relative;
   padding: clamp(90px, 10vw, 150px) clamp(20px, 4.4vw, 64px) clamp(70px, 7vw, 110px);
-  border-top: 2px dashed rgba(241, 237, 201, 0.35);
+  border-top: 2px dashed rgba(241, 211, 223, 0.35);
   overflow: hidden;
 }
 
@@ -10,7 +10,7 @@
   font-weight: 400;
   font-size: clamp(38px, 4.4vw, 70px);
   line-height: 1.1;
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .case-next-link {
@@ -60,7 +60,7 @@
 }
 
 .case-next-link:focus-visible .case-next-title {
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .case-next-preview {
@@ -70,7 +70,7 @@
   height: auto;
   border-radius: 12px;
   translate: -50% -50%;
-  box-shadow: 8px 8px 0 var(--pink);
+  box-shadow: 8px 8px 0 var(--milkshake);
   pointer-events: none;
 }
 

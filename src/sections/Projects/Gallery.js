@@ -56,7 +56,8 @@ function Gallery() {
   };
 
   return (
-    <section className="gallery">
+    <section className="gallery" id="gallery">
+      <span className="gallery-thread" aria-hidden="true" />
       <div className="gallery-inner">
         <div className="gallery-bar">
           <h2 className="gallery-title">Pick a mood</h2>

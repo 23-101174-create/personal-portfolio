@@ -364,18 +364,6 @@ const stories = {
     facts: blender3d(),
   },
 
-  spaceship: {
-    goals: ["Model a spaceship with a smooth body, wings and engines."],
-    role: "I modelled and rendered the spaceship in Blender.",
-    concept: [
-      ["Long wings", "Wide, thin wings with engines underneath give it a sleek shape."],
-      ["Pink body", "A soft pink colour makes it playful instead of military."],
-      ["Clean render", "A plain white background shows the full outline of the ship."],
-    ],
-    tools: ["blender"],
-    facts: blender3d(),
-  },
-
   "car-game": {
     goals: [
       "Model a car that can be used in a 3D car game.",

@@ -41,15 +41,16 @@
 }
 
 .closing-pink .closing-bar {
-  background: var(--pink);
+  background: var(--milkshake);
 }
 
 .closing-blue .closing-bar {
-  background: var(--blue);
+  background: var(--smoothie);
+  color: var(--sorbet);
 }
 
 .closing-lavender .closing-bar {
-  background: var(--lavender);
+  background: var(--cream);
 }
 
 .closing-text {
@@ -78,7 +79,7 @@
   z-index: 1;
   padding: 14px 30px 15px;
   font-size: clamp(18px, 1.6vw, 22px);
-  --shadow: var(--pink);
+  --shadow: var(--milkshake);
 }
 
 .closing-flower {

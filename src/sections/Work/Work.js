@@ -43,7 +43,7 @@ function Work() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ type: "spring", bounce: 0.35, duration: 1 }}
             >
-              <Shape kind="burst" color="var(--bg)" stroke="var(--cream)" className="work-sticker">
+              <Shape kind="burst" color="var(--bg)" stroke="var(--sorbet)" className="work-sticker">
                 <span>{project.category}</span>
               </Shape>
               <div className="work-image">
@@ -51,7 +51,7 @@ function Work() {
               </div>
               <div className="work-info">
                 <h3>{project.alt}</h3>
-                <Pill text="view project" arrow="→" color="dark" onClick={() => setOpen(project)} />
+                <Pill text="view project" arrow="right" color="dark" onClick={() => setOpen(project)} />
               </div>
             </motion.article>
           ))}

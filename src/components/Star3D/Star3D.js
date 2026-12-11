@@ -48,21 +48,22 @@ function Star3D({ progress, className = "" }) {
     geometry.computeVertexNormals();
 
     const material = new THREE.MeshPhysicalMaterial({
-      color: "#b8c7fb",
-      roughness: 0.38,
-      clearcoat: 1,
-      clearcoatRoughness: 0.25,
-      sheen: 1,
-      sheenColor: new THREE.Color("#e6ecff"),
+      color: "#f2b8d1",
+      roughness: 0.62,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.55,
+      sheen: 0.8,
+      sheenRoughness: 0.7,
+      sheenColor: new THREE.Color("#f1edc9"),
     });
     const star = new THREE.Mesh(geometry, material);
     scene.add(star);
 
-    scene.add(new THREE.HemisphereLight("#fffaf0", "#a7b8f5", 1.7));
-    const key = new THREE.DirectionalLight("#ffffff", 2.4);
+    scene.add(new THREE.HemisphereLight("#fff4ea", "#5a2a2a", 1.5));
+    const key = new THREE.DirectionalLight("#fff3e6", 2.1);
     key.position.set(-3, 4, 5);
     scene.add(key);
-    const rim = new THREE.DirectionalLight("#ff99e3", 1.2);
+    const rim = new THREE.DirectionalLight("#741e31", 1.6);
     rim.position.set(4, -2, -3);
     scene.add(rim);
 

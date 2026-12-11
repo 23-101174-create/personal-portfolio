@@ -1,0 +1,32 @@
+.wordmark {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  aspect-ratio: 1529 / 412;
+  overflow: hidden;
+  cursor: default;
+  touch-action: pan-y;
+}
+
+.wordmark-cell {
+  position: relative;
+  height: 100%;
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.wordmark-lift {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: block;
+}
+
+.wordmark-letter {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--milkshake);
+  fill-rule: evenodd;
+}

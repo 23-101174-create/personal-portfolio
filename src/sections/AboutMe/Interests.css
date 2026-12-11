@@ -15,7 +15,7 @@
   font-weight: 400;
   font-size: clamp(44px, 6vw, 96px);
   line-height: 1.1;
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .interests-spark {
@@ -31,7 +31,7 @@
 
 .interests-list {
   list-style: none;
-  border-top: 2px solid rgba(241, 237, 201, 0.25);
+  border-top: 2px solid rgba(241, 211, 223, 0.25);
 }
 
 .interests-item {
@@ -40,7 +40,7 @@
   justify-content: space-between;
   gap: 20px;
   padding: clamp(10px, 1.2vw, 18px) 0;
-  border-bottom: 2px solid rgba(241, 237, 201, 0.25);
+  border-bottom: 2px solid rgba(241, 211, 223, 0.25);
 }
 
 .interests-name {
@@ -64,7 +64,7 @@
 }
 
 .interests-on .interests-name {
-  color: var(--pink);
+  color: var(--milkshake);
   transform: translateX(2vw);
 }
 
@@ -90,7 +90,7 @@
   display: block;
   width: 100%;
   border-radius: 14px;
-  box-shadow: 8px 8px 0 var(--pink);
+  box-shadow: 8px 8px 0 var(--milkshake);
 }
 
 .interests-float figcaption {
@@ -98,7 +98,7 @@
   margin-top: 12px;
   padding: 4px 12px;
   border-radius: 8px;
-  background: var(--cream);
+  background: var(--sorbet);
   color: var(--bg);
   font-stretch: 75%;
   font-weight: 700;

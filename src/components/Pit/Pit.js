@@ -21,7 +21,7 @@ const terrain = (points, width, height) =>
     });
   });
 
-function Pit({ items, className = "", ground, gravity = 1, round = false }) {
+function Pit({ items, className = "", ground, gravity = 1, round = false, boxed = false }) {
   const pitRef = useRef(null);
   const nodes = useRef({});
   const world = useRef(null);
@@ -42,7 +42,7 @@ function Pit({ items, className = "", ground, gravity = 1, round = false }) {
         Bodies.rectangle(-50, height / 2 - 800, 100, height + 1800, { isStatic: true }),
         Bodies.rectangle(width + 50, height / 2 - 800, 100, height + 1800, { isStatic: true }),
       ];
-      if (float) walls.push(Bodies.rectangle(width / 2, -50, width * 2, 100, { isStatic: true }));
+      if (float || boxed) walls.push(Bodies.rectangle(width / 2, -50, width * 2, 100, { isStatic: true }));
       if (ground) walls.push(...terrain(ground, width, height));
       Composite.add(engine.world, walls);
       world.current = { engine, bodies: {}, grab: null, frame: 0, count: 0, width, height };
@@ -56,7 +56,9 @@ function Pit({ items, className = "", ground, gravity = 1, round = false }) {
         ? Number(node.dataset.y)
         : float
           ? height * (0.12 + ((i * 47) % 30) / 100)
-          : -60 - i * 60;
+          : boxed
+            ? node.offsetHeight / 2 + 4
+            : -60 - i * 60;
       const options = {
         restitution: float ? 0.9 : 0.45,
         friction: 0.25,
@@ -91,6 +93,11 @@ function Pit({ items, className = "", ground, gravity = 1, round = false }) {
           Body.setAngle(body, body.angle * 0.985);
         });
       }
+      if (boxed) {
+        Object.entries(bodies).forEach(([key, body]) => {
+          if (grab?.key !== key && Math.abs(body.angle) > 0.35) Body.setAngle(body, body.angle * 0.9);
+        });
+      }
       Engine.update(engine, 1000 / 60);
       Object.entries(bodies).forEach(([key, body]) => {
         const node = nodes.current[key];
@@ -101,7 +108,7 @@ function Pit({ items, className = "", ground, gravity = 1, round = false }) {
     };
     world.current.frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(world.current.frame);
-  }, [inView, ground, gravity, float, round]);
+  }, [inView, ground, gravity, float, round, boxed]);
 
   const pointer = (e) => {
     const box = pitRef.current.getBoundingClientRect();

@@ -25,7 +25,7 @@
   letter-spacing: -0.01em;
   text-align: center;
   color: transparent;
-  background: linear-gradient(to top, var(--pink) 50%, var(--cream) 50%);
+  background: linear-gradient(to top, var(--milkshake) 50%, var(--sorbet) 50%);
   background-size: 100% 200%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -95,7 +95,7 @@
   padding: 26px 28px;
   overflow: hidden;
   border-radius: 22px;
-  background: var(--cream);
+  background: var(--sorbet);
   color: var(--bg);
 }
 
@@ -115,7 +115,7 @@
     "wght" 700;
   font-size: clamp(26px, 2.6vw, 42px);
   line-height: 1;
-  color: #f27fd2;
+  color: var(--smoothie);
 }
 
 .service p {
@@ -142,22 +142,25 @@
 }
 
 .service-tag {
-  padding: 5px 12px 6px;
-  border-radius: 7px;
+  padding: 9px 20px 11px;
+  border-radius: 12px;
   font-variation-settings:
     "wdth" 70,
-    "wght" 600;
-  font-size: clamp(13px, 1vw, 16px);
+    "wght" 650;
+  font-size: clamp(19px, 1.7vw, 27px);
+  line-height: 1;
+  cursor: grab;
   white-space: nowrap;
   color: var(--bg);
 }
 
 .service-tag-pink {
-  background: var(--pink);
+  background: var(--milkshake);
 }
 
 .service-tag-blue {
-  background: var(--blue);
+  background: var(--smoothie);
+  color: var(--sorbet);
 }
 
 @media (max-width: 800px) {

@@ -29,7 +29,7 @@
   font-weight: 400;
   font-size: clamp(80px, 12vw, 200px);
   line-height: 0.9;
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .work-card {
@@ -37,7 +37,7 @@
   flex-shrink: 0;
   padding: 14px 14px 16px;
   border-radius: 24px;
-  background: var(--cream);
+  background: var(--sorbet);
   color: var(--bg);
 }
 
@@ -96,7 +96,7 @@
   font-weight: 700;
   font-size: 16px;
   line-height: 1.05;
-  color: var(--cream);
+  color: var(--sorbet);
 }
 
 @keyframes work-wobble {
@@ -123,7 +123,7 @@
   width: min(1000px, 100%);
   padding: 14px;
   border-radius: 24px;
-  background: var(--cream);
+  background: var(--sorbet);
   color: var(--bg);
 }
 
@@ -151,7 +151,7 @@
   font-stretch: 75%;
   font-weight: 700;
   font-size: 15px;
-  color: #b0468f;
+  color: #741e31;
 }
 
 .viewer-info h3 {

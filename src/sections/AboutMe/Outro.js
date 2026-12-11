@@ -16,7 +16,7 @@ function Outro() {
         transition={{ type: "spring", bounce: 0.4, duration: 1.2 }}
         aria-hidden="true"
       >
-        <Shape kind="burst" color="transparent" stroke="var(--lavender)" />
+        <Shape kind="burst" color="transparent" stroke="var(--cream)" />
       </motion.div>
 
       <motion.h2
@@ -56,8 +56,8 @@ function Outro() {
         viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
-        <Pill text="Explore my work" to="/#work" arrow="→" color="pink" />
-        <Pill text="Let's connect" to="/#contact" arrow="↗" color="cream" />
+        <Pill text="Explore my work" to="/#work" arrow="right" color="pink" />
+        <Pill text="Let's connect" to="/contact" arrow="up-right" color="cream" />
       </motion.div>
     </section>
   );

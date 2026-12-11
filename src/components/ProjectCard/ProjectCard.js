@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import Thumb from "../Thumb/Thumb";
+import Arrow from "../Arrow/Arrow";
 import "./ProjectCard.css";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -39,7 +40,7 @@ function ProjectCard({ project, number, delay = 0, onOpen, style, ref }) {
         <span className="card-frame" onPointerMove={follow}>
           <Thumb project={project} className="card-thumb" />
           <span className="card-cursor" aria-hidden="true">
-            open ↗
+            open <Arrow dir="up-right" />
           </span>
         </span>
 
@@ -75,8 +76,12 @@ function ProjectCard({ project, number, delay = 0, onOpen, style, ref }) {
             <span aria-hidden="true">View project</span>
           </span>
           <span className="card-arrow" aria-hidden="true">
-            <span>→</span>
-            <span>→</span>
+            <span>
+              <Arrow dir="right" />
+            </span>
+            <span>
+              <Arrow dir="right" />
+            </span>
           </span>
         </span>
       </motion.a>

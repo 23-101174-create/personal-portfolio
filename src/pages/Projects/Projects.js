@@ -14,7 +14,7 @@ function Projects() {
     <main className="projects-page">
       <Curtain />
       <Navbar lenis={lenis} />
-      <Opening />
+      <Opening lenis={lenis} />
       <Gallery />
       <Closing />
       <Footer />

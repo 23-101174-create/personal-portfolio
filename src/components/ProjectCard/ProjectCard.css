@@ -12,7 +12,7 @@
   position: absolute;
   inset: 0;
   border-radius: 20px;
-  background: var(--pink);
+  background: var(--milkshake);
   opacity: 0;
   transition:
     opacity 0.2s,
@@ -25,10 +25,10 @@
   flex: 1;
   flex-direction: column;
   padding: 12px 12px 22px;
-  border: 2px solid var(--cream);
+  border: 2px solid var(--sorbet);
   border-radius: 20px;
   background: var(--bg);
-  color: var(--cream);
+  color: var(--sorbet);
   text-decoration: none;
   transition:
     transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -50,7 +50,7 @@
   width: 78px;
   height: 78px;
   border-radius: 50%;
-  background: var(--cream);
+  background: var(--sorbet);
   color: var(--bg);
   font-stretch: 75%;
   font-weight: 800;
@@ -73,7 +73,7 @@
   white-space: nowrap;
   padding: 4px 10px 5px;
   border-radius: 8px;
-  background: var(--lavender);
+  background: var(--cream);
   color: var(--bg);
   font-stretch: 75%;
   font-weight: 800;
@@ -93,7 +93,7 @@
   font-weight: 700;
   font-size: 13px;
   text-transform: uppercase;
-  color: rgba(241, 237, 201, 0.75);
+  color: rgba(241, 211, 223, 0.75);
 }
 
 .card-number {
@@ -102,7 +102,7 @@
   font-family: var(--font-display);
   font-size: 24px;
   line-height: 1;
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .card-number > span {
@@ -129,7 +129,7 @@
   margin: 8px 8px 20px;
   font-size: clamp(15px, 1.1vw, 16px);
   line-height: 1.5;
-  color: rgba(241, 237, 201, 0.85);
+  color: rgba(241, 211, 223, 0.85);
 }
 
 .card-view {
@@ -142,13 +142,13 @@
   padding: 10px 16px 11px;
   overflow: hidden;
   border-radius: 12px;
-  background: var(--cream);
+  background: var(--sorbet);
   color: var(--bg);
   font-stretch: 75%;
   font-weight: 800;
   font-size: 15px;
   white-space: nowrap;
-  box-shadow: 4px 4px 0 var(--pink);
+  box-shadow: 4px 4px 0 var(--milkshake);
   transition:
     transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -158,7 +158,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--pink);
+  background: var(--milkshake);
   clip-path: circle(0% at 0% 100%);
   transition: clip-path 0.5s cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -193,7 +193,7 @@
 
 .card:hover .card-link,
 .card-link:focus-visible {
-  border-color: var(--pink);
+  border-color: var(--milkshake);
   transform: translate(-4px, -4px);
 }
 
@@ -202,7 +202,8 @@
 }
 
 .card:hover .card-category {
-  background: var(--blue);
+  background: var(--smoothie);
+  color: var(--sorbet);
   transform: translateX(6px) rotate(-4deg);
 }
 
@@ -217,7 +218,7 @@
 .card:hover .card-view,
 .card-link:focus-visible .card-view {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--pink);
+  box-shadow: 1px 1px 0 var(--milkshake);
 }
 
 .card:hover .card-view::before,
@@ -246,7 +247,7 @@
 }
 
 .card-link:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--smoothie);
   outline-offset: 6px;
 }
 

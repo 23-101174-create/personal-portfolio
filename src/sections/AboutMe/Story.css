@@ -3,7 +3,7 @@
   z-index: 5;
   padding: clamp(80px, 12vw, 160px) clamp(20px, 6vw, 90px);
   border-radius: 28px 28px 0 0;
-  background: var(--cream);
+  background: var(--sorbet);
   color: var(--bg);
 }
 
@@ -40,15 +40,16 @@
 }
 
 .story-pink {
-  background: var(--pink);
+  background: var(--milkshake);
 }
 
 .story-blue {
-  background: var(--blue);
+  background: var(--smoothie);
+  color: var(--sorbet);
 }
 
 .story-lavender {
-  background: var(--lavender);
+  background: var(--cream);
 }
 
 .story-facts {

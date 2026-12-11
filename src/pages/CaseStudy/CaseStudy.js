@@ -53,7 +53,7 @@ function CaseStudy() {
         <section className="case-missing">
           <h1>This case study doesn't exist.</h1>
           <p>Have a look at the projects instead.</p>
-          <Pill text="See all projects" to="/projects" arrow="→" />
+          <Pill text="See all projects" to="/projects" arrow="right" />
         </section>
         <Footer />
       </main>

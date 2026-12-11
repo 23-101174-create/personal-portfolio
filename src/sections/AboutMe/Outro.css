@@ -39,7 +39,7 @@
   padding: 0 0.3em;
   font-family: var(--font-script);
   font-size: clamp(40px, 5vw, 84px);
-  color: var(--pink);
+  color: var(--milkshake);
   rotate: -4deg;
 }
 
@@ -72,9 +72,9 @@
 }
 
 .outro-links .pill-btn-cream {
-  --shadow: var(--pink);
+  --shadow: var(--milkshake);
 }
 
 .outro-links .pill-btn-pink {
-  --shadow: var(--cream);
+  --shadow: var(--sorbet);
 }

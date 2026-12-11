@@ -6,10 +6,10 @@
   translate: -50% 0;
   max-width: calc(100vw - 24px);
   padding: 6px;
-  border: 2px solid var(--cream);
+  border: 2px solid var(--sorbet);
   border-radius: 16px;
   background: var(--bg);
-  box-shadow: 5px 5px 0 var(--pink);
+  box-shadow: 5px 5px 0 var(--milkshake);
 }
 
 .chapters-line {
@@ -24,7 +24,7 @@
 .chapters-line span {
   display: block;
   height: 100%;
-  background: var(--pink);
+  background: var(--milkshake);
   transform-origin: left;
 }
 
@@ -54,7 +54,7 @@
   position: absolute;
   inset: 0;
   border-radius: 11px;
-  background: var(--pink);
+  background: var(--milkshake);
 }
 
 .chapter-link-text {
@@ -73,7 +73,7 @@
 }
 
 .chapter-link:not(.is-active):hover {
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 @media (max-width: 600px) {

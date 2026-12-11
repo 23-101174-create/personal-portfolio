@@ -13,6 +13,7 @@ import Footer from "../../sections/Footer/Footer";
 import projects, { shotOf } from "../../data/projects";
 import details, { imagesOf } from "../../data/details";
 import stageBox from "../../data/stage";
+import Arrow from "../../components/Arrow/Arrow";
 import "./ProjectDetails.css";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -123,7 +124,7 @@ function ProjectDetails() {
         <section className="details-missing">
           <h1>Hmm, that project isn't here.</h1>
           <p>It may have moved. Have a look at everything else instead.</p>
-          <Pill text="See all projects" to="/projects" arrow="→" />
+          <Pill text="See all projects" to="/projects" arrow="right" />
         </section>
         <Footer />
       </main>
@@ -191,7 +192,10 @@ function ProjectDetails() {
         <motion.div className="details-head" initial="hidden" animate="shown">
           <div className="details-tags">
             <Link to="/projects" className="details-back">
-              <span>←</span> All projects
+              <span>
+                <Arrow dir="left" />
+              </span>{" "}
+              All projects
             </Link>
             <motion.span
               className="details-category"
@@ -414,7 +418,7 @@ function ProjectDetails() {
             <div className="details-links">
               {info.links.map((link) => (
                 <Magnet key={link.href}>
-                  <Pill text={link.label} href={link.href} arrow="↗" color="cream" />
+                  <Pill text={link.label} href={link.href} arrow="up-right" color="cream" />
                 </Magnet>
               ))}
             </div>
@@ -446,13 +450,13 @@ function ProjectDetails() {
             <Pill
               text="Explore Full Case Study"
               to={`/projects/${project.slug}/case-study`}
-              arrow="↗"
+              arrow="up-right"
               onClick={(e) => startSweep(e, `/projects/${project.slug}/case-study`, shot)}
             />
           </Magnet>
         </motion.div>
         <span className="details-case-spark" aria-hidden="true">
-          <Shape kind="sparkle" color="var(--pink)" />
+          <Shape kind="sparkle" color="var(--milkshake)" />
         </span>
       </motion.section>
 
@@ -486,7 +490,10 @@ function ProjectDetails() {
                       <span>{pad(projects.indexOf(other) + 1)}</span>
                     </span>
                     <span className="related-title">
-                      {other.title} <span aria-hidden="true">↗</span>
+                      {other.title}{" "}
+                      <span aria-hidden="true">
+                        <Arrow dir="up-right" />
+                      </span>
                     </span>
                   </Link>
                 </motion.li>
@@ -499,7 +506,7 @@ function ProjectDetails() {
       <section className="details-next">
         <Link to={`/projects/${prev.slug}`} className="details-prev">
           <span className="details-prev-arrow" aria-hidden="true">
-            ←
+            <Arrow dir="left" />
           </span>
           <span>
             <span className="details-prev-label">Previous</span>
@@ -517,7 +524,7 @@ function ProjectDetails() {
             loading="lazy"
           />
           <span className="details-next-spark" aria-hidden="true">
-            <Shape kind="sparkle" color="var(--pink)" />
+            <Shape kind="sparkle" color="var(--milkshake)" />
           </span>
         </Link>
       </section>

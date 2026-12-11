@@ -42,7 +42,7 @@ function Interests() {
           viewport={{ once: true }}
           transition={{ type: "spring", bounce: 0.5, duration: 1.2 }}
         >
-          <Shape kind="spark" color="var(--blue)" />
+          <Shape kind="spark" color="var(--smoothie)" />
         </motion.div>
       </div>
 

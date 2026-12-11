@@ -50,7 +50,7 @@ function Card({ service, side, pair, progress }) {
     <motion.article className={`service service-${side}`} style={{ y, rotate }}>
       <h3>{service.title}</h3>
       <p>{service.text}</p>
-      <Pit className="service-pit" items={items} />
+      <Pit className="service-pit" items={items} boxed />
     </motion.article>
   );
 }
@@ -74,9 +74,9 @@ function Services() {
           <Star3D progress={scrollYProgress} className="services-canvas" />
         </motion.div>
 
-        <Shape kind="sparkle" color="var(--cream)" className="services-spark services-spark-1" />
-        <Shape kind="sparkle" color="var(--cream)" className="services-spark services-spark-2" />
-        <Shape kind="sparkle" color="var(--cream)" className="services-spark services-spark-3" />
+        <Shape kind="sparkle" color="var(--sorbet)" className="services-spark services-spark-1" />
+        <Shape kind="sparkle" color="var(--sorbet)" className="services-spark services-spark-2" />
+        <Shape kind="sparkle" color="var(--sorbet)" className="services-spark services-spark-3" />
 
         {pairs.map((pair, i) =>
           pair.map((service, j) => (

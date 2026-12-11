@@ -1,50 +1,91 @@
 import { motion } from "framer-motion";
-import { SiBlender, SiCss, SiFigma, SiHtml5, SiJavascript, SiReact, SiWordpress } from "react-icons/si";
 import Pit from "../../components/Pit/Pit";
+import tools from "../../data/tools";
 import "./Toolkit.css";
 
-const letters = (text) => <span className="toolkit-letters">{text}</span>;
-
-const tools = [
-  { name: "Figma", icon: <SiFigma /> },
-  { name: "Illustrator", icon: letters("Ai") },
-  { name: "Photoshop", icon: letters("Ps") },
-  { name: "Blender", icon: <SiBlender /> },
-  { name: "React", icon: <SiReact /> },
-  { name: "JavaScript", icon: <SiJavascript /> },
-  { name: "WordPress", icon: <SiWordpress /> },
-  { name: "HTML5", icon: <SiHtml5 /> },
-  { name: "CSS3", icon: <SiCss /> },
+const picks = [
+  "figma",
+  "illustrator",
+  "photoshop",
+  "react",
+  "blender",
+  "javascript",
+  "wordpress",
+  "html",
+  "css",
 ];
-const colors = ["cream", "blue", "pink"];
+const colors = ["cream", "pink", "sorbet"];
+
+function Icon({ tool }) {
+  if (tool.src) return <img src={tool.src} alt="" draggable="false" />;
+  const Svg = tool.Icon;
+  return <Svg style={{ color: tool.color }} />;
+}
 
 const ground = [
-  [0, 0],
-  [45, 0],
-  [45, 230],
-  [52, 280],
-  [72, 312],
-  [100, 326],
-  [130, 330],
-  [330, 330],
-  [385, 235],
-  [440, 330],
-  [560, 330],
-  [720, 150],
-  [860, 330],
-  [920, 330],
-  [920, 60],
-  [1000, 30],
+  [0, 188],
+  [20, 199],
+  [40, 229],
+  [60, 264],
+  [80, 294],
+  [100, 313],
+  [120, 322],
+  [140, 322],
+  [160, 318],
+  [180, 311],
+  [200, 303],
+  [220, 294],
+  [240, 286],
+  [260, 280],
+  [280, 276],
+  [300, 276],
+  [320, 280],
+  [340, 286],
+  [360, 294],
+  [380, 303],
+  [400, 311],
+  [420, 318],
+  [440, 324],
+  [460, 328],
+  [480, 329],
+  [500, 329],
+  [520, 327],
+  [540, 323],
+  [560, 317],
+  [580, 310],
+  [600, 301],
+  [620, 291],
+  [640, 280],
+  [660, 269],
+  [680, 261],
+  [700, 254],
+  [720, 250],
+  [740, 250],
+  [760, 254],
+  [780, 261],
+  [800, 269],
+  [820, 280],
+  [840, 290],
+  [860, 298],
+  [880, 302],
+  [900, 298],
+  [920, 283],
+  [940, 257],
+  [960, 224],
+  [980, 196],
+  [1000, 186],
 ];
 
 function Toolkit() {
-  const items = tools.map((tool, i) => ({
-    key: tool.name,
-    className: `tool tool-${colors[i % colors.length]}`,
+  const items = picks.map((id, i) => ({
+    key: id,
+    className: `kit kit-${colors[i % colors.length]}`,
     content: (
       <>
-        <span className="tool-icon">{tool.icon}</span>
-        <span className="tool-name">{tool.name}</span>
+        <span className="kit-icon">
+          <Icon tool={tools[id]} />
+        </span>
+        <span className="kit-name">{tools[id].name}</span>
       </>
     ),
   }));

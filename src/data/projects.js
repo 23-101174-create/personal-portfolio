@@ -22,10 +22,15 @@ import mimixBoard from "../assets/images/projects/mimix-board.webp";
 import perfume from "../assets/images/3d/perfume.jpg";
 import drone from "../assets/images/3d/drone.jpg";
 import robot from "../assets/images/3d/robot.jpg";
-import spaceship from "../assets/images/3d/spaceship.jpg";
 import car from "../assets/images/3d/car-2.jpg";
 import house from "../assets/images/3d/house-1.jpg";
 import booth from "../assets/images/3d/booth-1.jpg";
+import perfumeCard from "../assets/images/3d/perfume-card.png";
+import droneCard from "../assets/images/3d/drone-card.jpg";
+import robotCard from "../assets/images/3d/robot-card.png";
+import carCard from "../assets/images/3d/car-card.jpg";
+import houseCard from "../assets/images/3d/house-card.png";
+import boothCard from "../assets/images/3d/booth-card.png";
 const projects = [
   {
     src: project01,
@@ -255,6 +260,7 @@ const projects = [
     alt: "Glass Perfume",
     title: "Glass Perfume",
     slug: "glass-perfume",
+    cover: { src: perfumeCard, width: 473, height: 351 },
     category: "3D Modeling & Art",
     description:
       "A perfume bottle modelled in Blender, with a glass body, pink liquid and a silver cap, rendered as a product shot.",
@@ -266,6 +272,7 @@ const projects = [
     alt: "Drone",
     title: "Drone",
     slug: "drone",
+    cover: { src: droneCard, width: 1600, height: 900 },
     category: "3D Modeling & Art",
     description:
       "A quadcopter drone modelled in Blender, from the four rotors down to the camera hanging underneath.",
@@ -277,19 +284,10 @@ const projects = [
     alt: "Robot",
     title: "Robot",
     slug: "robot",
+    cover: { src: robotCard, width: 479, height: 413 },
     category: "3D Modeling & Art",
     description:
       "A friendly little robot modelled in Blender from a 2D reference, then lit and rendered in a clean studio.",
-  },
-  {
-    src: spaceship,
-    width: 1600,
-    height: 900,
-    alt: "Spaceship",
-    title: "Spaceship",
-    slug: "spaceship",
-    category: "3D Modeling & Art",
-    description: "A pink spaceship modelled in Blender, with long wings, engines and a tall tail fin.",
   },
   {
     src: car,
@@ -298,6 +296,7 @@ const projects = [
     alt: "3D Car Game",
     title: "3D Car Game",
     slug: "car-game",
+    cover: { src: carCard, width: 1600, height: 900 },
     category: "3D Modeling & Art",
     description:
       "A red low-poly car modelled in Blender for a 3D car game, rendered from four angles with its headlights on.",
@@ -309,6 +308,7 @@ const projects = [
     alt: "Low-Poly Game House",
     title: "Low-Poly Game House",
     slug: "game-house",
+    cover: { src: houseCard, width: 382, height: 279 },
     category: "3D Modeling & Art",
     description:
       "A low-poly, game-ready house on a wooden deck, with a fence, stairs and warm lit windows, rendered from seven angles.",
@@ -320,6 +320,7 @@ const projects = [
     alt: "Exhibition Booth",
     title: "Exhibition Booth",
     slug: "exhibition-booth",
+    cover: { src: boothCard, width: 490, height: 354 },
     category: "3D Modeling & Art",
     description:
       "An exhibition booth for a luxury brand, with curved arches, a lounge, a reception desk and a screen stand.",

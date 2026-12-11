@@ -16,7 +16,7 @@ function Outcome({ number, image, text }) {
   const color = useTransform(
     scrollYProgress,
     [0.55, 1],
-    ["rgba(255, 153, 227, 0)", "rgba(255, 153, 227, 1)"],
+    ["rgba(246, 186, 214, 0)", "rgba(246, 186, 214, 1)"],
   );
 
   return (

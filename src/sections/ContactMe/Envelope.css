@@ -1,0 +1,127 @@
+.env {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+}
+
+.env-back,
+.env-front,
+.env-flap {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.env-back {
+  top: 0;
+  height: 100%;
+  border-radius: 10px;
+  background: #e9c2d3;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+.env-front {
+  z-index: 3;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+}
+
+.env-front > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.env-pocket {
+  fill: var(--sorbet);
+}
+
+.env-fold {
+  fill: none;
+  stroke: #d9a9bd;
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.env-to {
+  position: absolute;
+  left: 9%;
+  bottom: 12%;
+  font-family: var(--font-script);
+  font-size: clamp(16px, 2.2vw, 32px);
+  color: var(--bg);
+  rotate: -6deg;
+}
+
+.env-flap {
+  z-index: 4;
+  top: 0;
+  height: 62%;
+  transform-origin: top center;
+}
+
+.env-flap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #f6bad6;
+  filter: drop-shadow(0 4px 3px rgba(43, 23, 23, 0.18));
+}
+
+.env-seal,
+.env-seal-wrap {
+  position: absolute;
+  z-index: 5;
+  top: 62%;
+  left: 50%;
+  width: 17%;
+  aspect-ratio: 1;
+  translate: -50% -62%;
+}
+
+.env-seal {
+  filter: drop-shadow(0 4px 0 #741e31);
+}
+
+.env-seal-wrap .env-seal {
+  top: 0;
+  left: 0;
+  width: 100%;
+  translate: none;
+}
+
+.env-seal-half {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--milkshake);
+  box-shadow:
+    inset 0 0 0 5px #e9a3c4,
+    inset 0 0 0 7px var(--milkshake),
+    inset 0 0 0 8.5px rgba(116, 30, 49, 0.35);
+  font-family: var(--font-script);
+  font-size: clamp(18px, 2.6vw, 40px);
+  color: var(--bg);
+}
+
+.env-seal-left {
+  clip-path: polygon(0 0, 54% 0, 44% 40%, 56% 62%, 46% 100%, 0 100%);
+}
+
+.env-seal-right {
+  clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%, 56% 62%, 44% 40%);
+}
+
+.env-letter {
+  position: absolute;
+  z-index: 2;
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  height: 88%;
+}

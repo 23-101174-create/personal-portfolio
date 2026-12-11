@@ -47,9 +47,9 @@ function Closing() {
         transition={{ duration: 0.8, delay: 0.6, ease }}
       >
         <p>Got an idea that needs a designer who also codes?</p>
-        <Pill text="Let's talk about it" to="/#contact" arrow="↗" color="cream" />
+        <Pill text="Let's talk about it" to="/contact" arrow="up-right" color="cream" />
         <div className="closing-flower" aria-hidden="true">
-          <Shape kind="flower" color="var(--pink)" />
+          <Shape kind="flower" color="var(--milkshake)" />
         </div>
       </motion.div>
     </section>

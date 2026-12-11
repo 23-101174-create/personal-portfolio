@@ -13,6 +13,9 @@ import booth2 from "../assets/images/3d/booth-2.jpg";
 import booth3 from "../assets/images/3d/booth-3.jpg";
 import boothFocus from "../assets/images/3d/booth-focus.jpg";
 import robotReference from "../assets/images/3d/robot-reference.jpg";
+import carCover from "../assets/images/3d/car-cover.jpg";
+import houseCover from "../assets/images/3d/house-cover.jpg";
+import boothCover from "../assets/images/3d/booth-cover.jpg";
 import beautyLaptop from "../assets/images/details/beauty-laptop.png";
 import egyptLaptop from "../assets/images/details/egypt-laptop.png";
 import fruzzyLaptop from "../assets/images/details/fruzzy-laptop.png";
@@ -149,6 +152,8 @@ const extras = {
   },
   "car-game": {
     gallery: [
+      { project: "car-game", original: true, caption: "Studio render" },
+      { src: carCover, width: 2402, height: 900, caption: "All the angles together" },
       { src: car1, width: 1600, height: 900, caption: "Front" },
       { src: car3, width: 1600, height: 900, caption: "Three-quarter view" },
       { src: car4, width: 1600, height: 900, caption: "Side view", final: true },
@@ -156,6 +161,8 @@ const extras = {
   },
   "game-house": {
     gallery: [
+      { project: "game-house", original: true, caption: "Studio render" },
+      { src: houseCover, width: 2402, height: 900, caption: "All the angles together" },
       { src: house7, width: 1600, height: 900, caption: "Front" },
       { src: house6, width: 1600, height: 900, caption: "Front left" },
       { src: house2, width: 1600, height: 900, caption: "Front right" },
@@ -166,6 +173,8 @@ const extras = {
   },
   "exhibition-booth": {
     gallery: [
+      { project: "exhibition-booth", original: true, caption: "Studio render" },
+      { src: boothCover, width: 2402, height: 900, caption: "All the angles together" },
       { src: booth2, width: 1600, height: 900, caption: "Front left" },
       { src: booth3, width: 1600, height: 900, caption: "Side view" },
       { src: boothFocus, width: 1600, height: 900, caption: "Close-up with depth of field", final: true },
@@ -173,6 +182,13 @@ const extras = {
   },
   robot: {
     reference: { src: robotReference, width: 740, height: 740 },
+    gallery: [{ project: "robot", original: true, caption: "Studio render", final: true }],
+  },
+  drone: {
+    gallery: [{ project: "drone", original: true, caption: "Studio render", final: true }],
+  },
+  "glass-perfume": {
+    gallery: [{ project: "glass-perfume", original: true, caption: "Product shot", final: true }],
   },
 };
 

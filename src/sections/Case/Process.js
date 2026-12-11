@@ -13,6 +13,7 @@ import {
 import Loupe from "../../components/Loupe/Loupe";
 import useMedia from "../../hooks/useMedia";
 import ChapterTitle from "./ChapterTitle";
+import Arrow from "../../components/Arrow/Arrow";
 import "./Process.css";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -108,7 +109,10 @@ function Track({ images }) {
       <div className="process-sticky">
         <motion.div ref={track} className="track-row" style={{ x }}>
           <p className="track-hint">
-            Page by page <span aria-hidden="true">→</span>
+            Page by page{" "}
+            <span aria-hidden="true">
+              <Arrow dir="right" />
+            </span>
           </p>
           {images.map((image, i) => (
             <motion.figure

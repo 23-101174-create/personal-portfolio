@@ -2,7 +2,7 @@
   position: relative;
   padding: clamp(80px, 10vw, 150px) 0;
   border-radius: 28px;
-  background: var(--pink);
+  background: var(--milkshake);
   color: var(--bg);
   overflow: hidden;
 }
@@ -23,7 +23,7 @@
 }
 
 .goals-title span:last-child {
-  color: var(--cream);
+  color: var(--sorbet);
   -webkit-text-stroke: 3px var(--bg);
 }
 

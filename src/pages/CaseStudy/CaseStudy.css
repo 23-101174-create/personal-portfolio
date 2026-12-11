@@ -20,7 +20,7 @@
   font-size: clamp(44px, 7vw, 110px);
   line-height: 1;
   text-transform: uppercase;
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .case-missing p {

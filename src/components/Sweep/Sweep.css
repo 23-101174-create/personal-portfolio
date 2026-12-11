@@ -8,7 +8,7 @@
 .sweep-fill {
   position: absolute;
   inset: 0;
-  background: var(--pink);
+  background: var(--milkshake);
 }
 
 .sweep-image {

@@ -24,7 +24,7 @@ function Swatch({ hex, i }) {
 
   return (
     <motion.li
-      style={{ "--swatch": hex, color: isLight(hex) ? "var(--bg)" : "var(--cream)" }}
+      style={{ "--swatch": hex, color: isLight(hex) ? "var(--bg)" : "var(--sorbet)" }}
       variants={{
         hidden: { clipPath: "inset(0 0 100% 0 round 18px)", y: -40 },
         shown: { clipPath: "inset(0 0 0% 0 round 18px)", y: 0 },

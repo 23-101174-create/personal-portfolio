@@ -32,7 +32,7 @@
   line-height: 1.02;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--cream);
+  color: var(--sorbet);
 }
 
 .hello-hey {
@@ -44,7 +44,7 @@
   font-family: var(--font-script);
   font-size: clamp(46px, 7.4vw, 124px);
   line-height: 1;
-  color: var(--pink);
+  color: var(--milkshake);
   rotate: -9deg;
   text-shadow: 4px 4px 0 var(--bg);
 }
@@ -114,7 +114,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  color: var(--lavender);
+  color: var(--cream);
 }
 
 .hello-note span {

@@ -1,0 +1,45 @@
+.goodbye {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(40px, 5vw, 70px);
+  padding: clamp(80px, 10vw, 160px) 0 clamp(80px, 8vw, 130px);
+  overflow: hidden;
+}
+
+.goodbye-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(52px, 10vw, 170px);
+  line-height: 0.92;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.goodbye-line {
+  display: flex;
+  gap: 0 0.22em;
+}
+
+.goodbye-word {
+  -webkit-text-stroke: 2px var(--milkshake);
+}
+
+.goodbye-roller {
+  position: absolute;
+  left: 0;
+  bottom: 40px;
+  width: clamp(70px, 8vw, 120px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.goodbye-flower {
+  width: 100%;
+  height: 100%;
+}

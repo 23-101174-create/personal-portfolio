@@ -5,7 +5,7 @@ import tools from "../../data/tools";
 import "./Tools.css";
 
 const shapes = ["flower", "soft", "burst", "star"];
-const colors = ["var(--pink)", "var(--blue)", "var(--lavender)", "var(--cream)"];
+const colors = ["var(--milkshake)", "var(--smoothie)", "var(--cream)", "var(--sorbet)"];
 const spread = (i, step, range) => ((i * step) % range) - Math.floor(range / 2);
 
 function Tools({ list }) {

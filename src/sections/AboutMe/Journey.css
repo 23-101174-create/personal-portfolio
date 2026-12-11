@@ -10,7 +10,7 @@
   font-size: clamp(60px, 11vw, 190px);
   line-height: 0.95;
   text-transform: uppercase;
-  color: var(--cream);
+  color: var(--sorbet);
 }
 
 .journey-mask {
@@ -25,7 +25,7 @@
 
 .journey-mask:last-child {
   padding-left: 10vw;
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .journey-list {
@@ -41,7 +41,7 @@
   left: 30%;
   width: 3px;
   margin-left: -1.5px;
-  background: var(--pink);
+  background: var(--milkshake);
   transform-origin: top;
 }
 
@@ -61,8 +61,8 @@
   margin-left: -11px;
   border: 4px solid var(--bg);
   border-radius: 50%;
-  background: var(--cream);
-  box-shadow: 0 0 0 3px var(--pink);
+  background: var(--sorbet);
+  box-shadow: 0 0 0 3px var(--milkshake);
 }
 
 .journey-when {
@@ -72,7 +72,7 @@
   line-height: 1.1;
   text-align: right;
   text-transform: uppercase;
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .journey-body {
@@ -91,7 +91,7 @@
   height: 66px;
   padding: 6px;
   border-radius: 10px;
-  background: var(--cream);
+  background: var(--sorbet);
 }
 
 .journey-head h3 {
@@ -107,7 +107,7 @@
   font-stretch: 75%;
   font-weight: 700;
   font-size: clamp(17px, 1.5vw, 22px);
-  color: var(--blue);
+  color: var(--smoothie);
 }
 
 .journey-about {
@@ -135,7 +135,7 @@
   content: "✦";
   position: absolute;
   left: 0;
-  color: var(--lavender);
+  color: var(--cream);
 }
 
 .journey-learned {
@@ -149,7 +149,7 @@
 .journey-learned li {
   padding: 5px 12px 6px;
   border-radius: 10px;
-  background: var(--lavender);
+  background: var(--cream);
   color: var(--bg);
   font-stretch: 75%;
   font-weight: 700;

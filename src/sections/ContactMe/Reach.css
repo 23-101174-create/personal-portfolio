@@ -1,0 +1,238 @@
+.reach {
+  width: min(100%, 1360px);
+  margin: 0 auto;
+  padding: clamp(60px, 8vw, 120px) clamp(20px, 4.4vw, 64px);
+}
+
+.reach-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.reach-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(48px, 7vw, 110px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.reach-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.reach-mask > span {
+  display: inline-block;
+}
+
+.reach-mask:last-child {
+  color: var(--milkshake);
+}
+
+.reach-place {
+  padding: 8px 16px 9px;
+  border-radius: 999px;
+  background: var(--milkshake);
+  color: var(--bg);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.reach-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: clamp(30px, 4vw, 50px);
+}
+
+.reach-email {
+  display: inline-flex;
+  flex-wrap: wrap;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 6vw, 96px);
+  line-height: 1.05;
+  color: var(--sorbet);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.reach-email span {
+  display: inline-block;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.3s;
+  transition-delay: calc(var(--i) * 18ms);
+}
+
+.reach-email:hover span,
+.reach-email:focus-visible span {
+  color: var(--milkshake);
+  transform: translateY(-0.12em) rotate(-4deg);
+}
+
+.reach-copy {
+  display: grid;
+  height: 46px;
+  padding: 0 20px;
+  overflow: hidden;
+  border: 2px solid var(--sorbet);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--sorbet);
+  font-family: var(--font-body);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 16px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reach-copy span {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.reach-copy:hover,
+.reach-copy:focus-visible {
+  background: var(--sorbet);
+  color: var(--bg);
+  transform: translate(-2px, -2px) rotate(2deg);
+  box-shadow: 5px 5px 0 var(--milkshake);
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: clamp(40px, 5vw, 70px);
+  list-style: none;
+}
+
+.social {
+  --holes:
+    radial-gradient(circle, transparent 5px, #000 5.5px) 0 0 / 16px 16px,
+    linear-gradient(#000, #000) 8px 8px / calc(100% - 16px) calc(100% - 16px) no-repeat;
+  display: block;
+  padding: 12px;
+  background: var(--tone);
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-mask: var(--holes);
+  mask: var(--holes);
+}
+
+.social-inner {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  min-height: 250px;
+  padding: 18px;
+  border: 2px dashed var(--ink);
+}
+
+.social-top {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-weight: 800;
+  font-stretch: 75%;
+}
+
+.social-arrow,
+.social-name {
+  display: grid;
+  overflow: hidden;
+}
+
+.social-arrow > span,
+.social-name > span {
+  grid-area: 1 / 1;
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.social-arrow > span + span {
+  transform: translate(-110%, 110%);
+}
+
+.social-name > span + span {
+  transform: translateY(110%);
+  -webkit-text-stroke: 2px var(--ink);
+  color: var(--tone);
+}
+
+.social-icon {
+  width: 64px;
+  height: 64px;
+  margin: 10px 0;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.social-name {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.8vw, 42px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.social-note {
+  font-family: var(--font-script);
+  font-size: 22px;
+}
+
+.social:hover .social-icon,
+.social:focus-visible .social-icon {
+  transform: rotate(-16deg) scale(1.15);
+}
+
+.social:hover .social-arrow > span,
+.social:focus-visible .social-arrow > span {
+  transform: translate(110%, -110%);
+}
+
+.social:hover .social-arrow > span + span,
+.social:focus-visible .social-arrow > span + span {
+  transform: translate(0, 0);
+}
+
+.social:hover .social-name > span,
+.social:focus-visible .social-name > span {
+  transform: translateY(-110%);
+}
+
+.social:hover .social-name > span + span,
+.social:focus-visible .social-name > span + span {
+  transform: translateY(0);
+}
+
+.social:focus-visible {
+  outline: none;
+}
+
+.social:focus-visible .social-inner {
+  border-style: solid;
+  border-width: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

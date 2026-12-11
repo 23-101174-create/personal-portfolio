@@ -24,7 +24,7 @@
   line-height: 1;
   text-align: center;
   color: transparent;
-  background: linear-gradient(to top, var(--pink) 50%, var(--cream) 50%);
+  background: linear-gradient(to top, var(--milkshake) 50%, var(--sorbet) 50%);
   background-size: 100% 200%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -42,10 +42,10 @@
   top: 0;
   translate: -50% -50%;
   margin: 0;
-  border: 2px solid var(--cream);
+  border: 2px solid var(--sorbet);
   border-radius: 12px;
   overflow: hidden;
-  background: var(--cream);
+  background: var(--sorbet);
 }
 
 .archive-photo img {
@@ -67,7 +67,7 @@
   translate: -50% 0;
   padding: 4px 14px 5px;
   border-radius: 8px;
-  background: var(--pink);
+  background: var(--milkshake);
   color: var(--bg);
   font-stretch: 75%;
   font-weight: 700;

@@ -4,6 +4,16 @@
   padding: clamp(40px, 5vw, 70px) 0 clamp(80px, 9vw, 130px);
 }
 
+.gallery-thread {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: clamp(40px, 5vw, 70px);
+  margin-left: -1px;
+  background: var(--sorbet);
+}
+
 .gallery-inner {
   max-width: 1360px;
   margin: 0 auto;
@@ -17,7 +27,7 @@
   justify-content: space-between;
   gap: 16px 24px;
   padding: 14px 14px 14px 22px;
-  border: 2px solid var(--cream);
+  border: 2px solid var(--sorbet);
   border-radius: 20px;
 }
 
@@ -26,7 +36,7 @@
   font-weight: 400;
   font-size: clamp(34px, 3.4vw, 52px);
   line-height: 1;
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .gallery-filters {
@@ -44,7 +54,7 @@
   border: 0;
   border-radius: 12px;
   background: none;
-  color: var(--cream);
+  color: var(--sorbet);
   font-family: var(--font-display);
   font-size: clamp(19px, 1.7vw, 26px);
   line-height: 1.1;
@@ -57,7 +67,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border: 2px dashed var(--lavender);
+  border: 2px dashed var(--cream);
   border-radius: 12px;
   opacity: 0;
   transform: scale(0.85) rotate(-3deg);
@@ -91,7 +101,7 @@
   height: 26px;
   padding: 0 6px;
   border-radius: 8px;
-  background: var(--cream);
+  background: var(--sorbet);
   color: var(--bg);
   font-family: var(--font-body);
   font-stretch: 75%;
@@ -113,18 +123,18 @@
 
 .filter-on .filter-count {
   background: var(--bg);
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .filter-mark {
   position: absolute;
   inset: 0;
   border-radius: 12px;
-  background: var(--pink);
+  background: var(--milkshake);
 }
 
 .filter:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--smoothie);
   outline-offset: 3px;
 }
 
@@ -133,11 +143,11 @@
   font-stretch: 75%;
   font-weight: 600;
   font-size: 15px;
-  color: rgba(241, 237, 201, 0.75);
+  color: rgba(241, 211, 223, 0.75);
 }
 
 .gallery-status b {
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .gallery-empty {

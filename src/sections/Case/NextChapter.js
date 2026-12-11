@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Magnet from "../../components/Magnet/Magnet";
 import Pill from "../../components/Pill/Pill";
 import { shotOf } from "../../data/projects";
+import Arrow from "../../components/Arrow/Arrow";
 import "./NextChapter.css";
 
 function Letter({ letter, mouseX, mouseY }) {
@@ -22,7 +23,7 @@ function Letter({ letter, mouseX, mouseY }) {
     useTransform(lift, (v) => 1 + v * 0.22),
     { stiffness: 300, damping: 18 },
   );
-  const color = useTransform(lift, [0, 0.6], ["#f1edc9", "#ff99e3"]);
+  const color = useTransform(lift, [0, 0.6], ["#f1d3df", "#f6bad6"]);
 
   return (
     <motion.span ref={ref} style={{ y, scaleY, color }}>
@@ -85,7 +86,10 @@ function NextChapter({ project, prev, next, onGo }) {
           ))}
         </span>
         <span className="case-next-category">
-          {next.category} <span aria-hidden="true">↗</span>
+          {next.category}{" "}
+          <span aria-hidden="true">
+            <Arrow dir="up-right" />
+          </span>
         </span>
       </Link>
       <motion.img
@@ -102,16 +106,16 @@ function NextChapter({ project, prev, next, onGo }) {
           <Pill
             text={`Previous: ${prev.title}`}
             to={`/projects/${prev.slug}/case-study`}
-            arrow="←"
+            arrow="left"
             color="cream"
             onClick={(e) => onGo(e, `/projects/${prev.slug}/case-study`, shotOf(prev))}
           />
         </Magnet>
         <Magnet>
-          <Pill text="Project details" to={`/projects/${project.slug}`} arrow="↗" color="dark" />
+          <Pill text="Project details" to={`/projects/${project.slug}`} arrow="up-right" color="dark" />
         </Magnet>
         <Magnet>
-          <Pill text="All projects" to="/projects" arrow="→" />
+          <Pill text="All projects" to="/projects" arrow="right" />
         </Magnet>
       </div>
     </section>

@@ -14,7 +14,7 @@
   height: 100vh;
   overflow: hidden;
   border-radius: 28px 28px 0 0;
-  background: var(--pink);
+  background: var(--milkshake);
 }
 
 .about-shape {
@@ -39,7 +39,7 @@
   font-size: clamp(32px, 4.6vw, 80px);
   line-height: 1.02;
   text-align: center;
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 @media (max-width: 700px) {

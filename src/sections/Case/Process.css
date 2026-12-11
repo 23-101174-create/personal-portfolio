@@ -28,7 +28,7 @@
   font-size: clamp(36px, 4vw, 60px);
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 2px var(--pink);
+  -webkit-text-stroke: 2px var(--milkshake);
 }
 
 .process-caption-text {
@@ -57,7 +57,7 @@
   width: 100%;
   height: 100%;
   border-radius: 14px;
-  box-shadow: 10px 10px 0 var(--pink);
+  box-shadow: 10px 10px 0 var(--milkshake);
 }
 
 .track-row {
@@ -75,7 +75,7 @@
   font-family: var(--font-script);
   font-size: 54px;
   line-height: 1;
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .track-hint span {
@@ -111,7 +111,7 @@
   font-size: 64px;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 2px var(--pink);
+  -webkit-text-stroke: 2px var(--milkshake);
 }
 
 .track-item figcaption {
@@ -128,14 +128,14 @@
   bottom: 96px;
   height: 3px;
   border-radius: 3px;
-  background: rgba(241, 237, 201, 0.2);
+  background: rgba(241, 211, 223, 0.2);
   overflow: hidden;
 }
 
 .track-bar span {
   display: block;
   height: 100%;
-  background: var(--pink);
+  background: var(--milkshake);
   transform-origin: left;
 }
 
@@ -183,7 +183,7 @@
 }
 
 .stack-item b {
-  color: var(--pink);
+  color: var(--milkshake);
 }
 
 .single {
@@ -214,7 +214,7 @@
   bottom: 90px;
   width: 104px;
   aspect-ratio: 1;
-  border: 2px solid var(--cream);
+  border: 2px solid var(--sorbet);
   border-radius: 50%;
 }
 
@@ -237,14 +237,14 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(241, 237, 201, 0.4);
+  background: rgba(241, 211, 223, 0.4);
   transition:
     background-color 0.3s,
     transform 0.3s;
 }
 
 .orbit-tick.is-active::after {
-  background: var(--pink);
+  background: var(--milkshake);
   transform: scale(1.5);
 }
 
@@ -256,7 +256,7 @@
   height: calc(50% - 14px);
   margin-left: -1.5px;
   border-radius: 3px;
-  background: var(--pink);
+  background: var(--milkshake);
   transform-origin: bottom;
 }
 
