@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { skipCurtain } from "../../components/Curtain/Curtain";
 import ProjectCard from "../../components/ProjectCard/ProjectCard";
 import projects, { shotOf } from "../../data/projects";
@@ -34,10 +34,17 @@ const sizesOf = (list) => {
 
 function Gallery() {
   const navigate = useNavigate();
-  const [active, setActive] = useState("All");
+  const [params, setParams] = useSearchParams();
+  const asked = params.get("category");
+  const [active, setActive] = useState(categories.includes(asked) ? asked : "All");
   const [flying, setFlying] = useState(null);
   const shown = active === "All" ? projects : projects.filter((project) => project.category === active);
   const sizes = sizesOf(shown);
+
+  const pick = (category) => {
+    setActive(category);
+    setParams(category === "All" ? {} : { category }, { replace: true, preventScrollReset: true });
+  };
 
   const open = (e, project) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -60,7 +67,12 @@ function Gallery() {
       <span className="gallery-thread" aria-hidden="true" />
       <div className="gallery-inner">
         <div className="gallery-bar">
-          <h2 className="gallery-title">Pick a mood</h2>
+          <div className="gallery-head">
+            <h2 className="gallery-title">Pick a mood</h2>
+            <Link to="/categories" className="gallery-folders">
+              or open the folders
+            </Link>
+          </div>
           <LayoutGroup id="filters">
             <div className="gallery-filters" role="group" aria-label="Filter projects by category">
               {categories.map((category) => (
@@ -69,7 +81,7 @@ function Gallery() {
                   type="button"
                   className={active === category ? "filter filter-on" : "filter"}
                   aria-pressed={active === category}
-                  onClick={() => setActive(category)}
+                  onClick={() => pick(category)}
                 >
                   {active === category && (
                     <motion.span

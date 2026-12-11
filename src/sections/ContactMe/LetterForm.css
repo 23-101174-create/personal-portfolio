@@ -363,9 +363,10 @@
 }
 
 .delivery-env {
+  --w: min(440px, 72vw, 52vh);
   position: relative;
-  width: min(440px, 72vw);
-  margin-top: min(330px, 54vw);
+  width: var(--w);
+  margin-top: calc(var(--w) * 0.75);
 }
 
 .sheet {

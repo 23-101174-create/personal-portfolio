@@ -153,12 +153,12 @@ function Delivery({ step, form }) {
         initial={{ y: 120, opacity: 0 }}
         animate={
           step === "fly"
-            ? { y: -60, rotate: 10, rotateY: 35, scale: 2.4, opacity: 0 }
-            : { y: 0, rotate: 0, rotateY: 0, scale: 1, opacity: 1 }
+            ? { y: [0, -30, -80], rotate: [0, -14, 720], scale: [1, 1.08, 0.25], opacity: 1 }
+            : { y: 0, rotate: 0, scale: 1, opacity: 1 }
         }
         transition={
           step === "fly"
-            ? { duration: 1, ease: [0.55, 0, 0.75, 0], opacity: { duration: 0.3, delay: 0.7 } }
+            ? { duration: 1.2, times: [0, 0.35, 1], ease: [0.45, 0, 0.55, 1] }
             : { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
         }
         style={{ transformPerspective: 900 }}
@@ -193,7 +193,7 @@ function Delivery({ step, form }) {
           className="delivery-bloom"
           initial={{ scale: 0, rotate: -120 }}
           animate={{ scale: 9, rotate: 0 }}
-          transition={{ duration: 0.9, delay: 0.35, ease: [0.65, 0, 0.35, 1] }}
+          transition={{ duration: 0.8, delay: 0.9, ease: [0.65, 0, 0.35, 1] }}
         >
           <Shape kind="flower" color="var(--milkshake)" className="delivery-bloom-shape" />
         </motion.span>
@@ -217,7 +217,7 @@ function LetterForm() {
       const timer = setTimeout(() => {
         skipCurtain();
         navigate("/thank-you", { state: { sent: true, name: form.name.trim() } });
-      }, 1300);
+      }, 1800);
       return () => clearTimeout(timer);
     }
     if (status === "fold") {

@@ -1,11 +1,9 @@
-import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import Curtain from "../../components/Curtain/Curtain";
 import Navbar from "../../components/Navbar/Navbar";
 import Shape from "../../components/Shape/Shape";
 import useSmoothScroll from "../../hooks/useSmoothScroll";
-import Envelope from "../../sections/ContactMe/Envelope";
 import InkStamp from "../../sections/ThankYou/InkStamp";
 import Signature from "../../sections/ThankYou/Signature";
 import PostButtons from "../../sections/ThankYou/PostButtons";
@@ -74,18 +72,12 @@ function ThankYou() {
   const { state } = useLocation();
   const sent = !!state?.sent;
   const words = sent ? copy.sent : copy.empty;
-  const start = sent ? 0.9 : 0.3;
-  const [open, setOpen] = useState(false);
+  const card = sent ? 0.7 : 0.2;
 
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
   const rotateX = useSpring(tiltX, { stiffness: 80, damping: 15 });
   const rotateY = useSpring(tiltY, { stiffness: 80, damping: 15 });
-
-  useEffect(() => {
-    const timer = setTimeout(() => setOpen(true), start * 1000);
-    return () => clearTimeout(timer);
-  }, [start]);
 
   const tilt = (e) => {
     if (e.pointerType !== "mouse") return;
@@ -93,8 +85,7 @@ function ThankYou() {
     tiltY.set((e.clientX / window.innerWidth - 0.5) * 6);
   };
 
-  const card = start + 1.3;
-  const inside = card + 0.6;
+  const inside = card + 0.7;
 
   return (
     <main className="ty" onPointerMove={tilt}>
@@ -116,27 +107,13 @@ function ThankYou() {
       <Title words={words.title} delay={card + 0.2} />
 
       <div className="ty-stage">
-        <motion.div
-          className="ty-envelope"
-          aria-hidden="true"
-          initial={{ y: 40, rotate: -4, opacity: 0 }}
-          animate={{
-            y: [40, 0, 0, 260],
-            rotate: [-4, 0, 0, 6],
-            opacity: [0, 1, 1, 0],
-          }}
-          transition={{ duration: card + 0.3, times: [0, 0.25, 0.8, 1], ease: "easeInOut" }}
-        >
-          <Envelope open={open} />
-        </motion.div>
-
         <motion.div className="ty-tilt" style={{ rotateX, rotateY }}>
           <motion.article
             className="postcard"
-            initial={{ y: 30, scale: 0.4, rotate: -6, opacity: 0 }}
-            animate={{ y: 0, scale: 1, rotate: 0, opacity: 1 }}
+            initial={{ scale: 0.2, rotate: -20, rotateY: -540, opacity: 0 }}
+            animate={{ scale: 1, rotate: 0, rotateY: 0, opacity: 1 }}
             transition={{
-              default: { type: "spring", stiffness: 90, damping: 15, delay: card },
+              default: { duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: card },
               opacity: { duration: 0.2, delay: card },
             }}
           >

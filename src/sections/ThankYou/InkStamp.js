@@ -13,8 +13,8 @@ function InkStamp({ text, delay = 0 }) {
       viewBox="0 0 220 110"
       role="img"
       aria-label={`${text} ${today()}`}
-      initial={{ scale: 2.6, rotate: -2, opacity: 0 }}
-      animate={{ scale: [2.6, 0.94, 1], rotate: -8, opacity: [0, 1, 1] }}
+      initial={{ scale: 1.6, rotate: -2, opacity: 0 }}
+      animate={{ scale: [1.6, 0.94, 1], rotate: -6, opacity: [0, 1, 1] }}
       transition={{ duration: 0.45, times: [0, 0.75, 1], ease: "easeIn", delay }}
       whileHover={{ rotate: -4, scale: 1.04 }}
     >

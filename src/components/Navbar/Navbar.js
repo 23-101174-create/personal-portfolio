@@ -5,10 +5,11 @@ import Logo from "../Logo/Logo";
 import profile from "../../data/profile";
 import "./Navbar.css";
 
-const links = ["Home", "About", "Projects", "Work", "Services", "Archive", "Contact"];
+const links = ["Home", "About", "Projects", "Categories", "Contact"];
 const pages = {
   about: { path: "/about", top: "about-me" },
   projects: { path: "/projects", top: "all-projects" },
+  categories: { path: "/categories", top: "categories-page" },
   contact: { path: "/contact", top: "contact-me" },
 };
 

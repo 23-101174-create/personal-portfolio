@@ -6,6 +6,7 @@ import Preloader from "./components/Preloader/Preloader";
 import Home from "./pages/Home/Home";
 import AboutMe from "./pages/AboutMe/AboutMe";
 import Projects from "./pages/Projects/Projects";
+import Categories from "./pages/Categories/Categories";
 import ProjectDetails from "./pages/ProjectDetails/ProjectDetails";
 import CaseStudy from "./pages/CaseStudy/CaseStudy";
 import ContactMe from "./pages/ContactMe/ContactMe";
@@ -24,6 +25,7 @@ function App() {
           <Routes location={location} key={location.pathname}>
             <Route path="/about" element={<AboutMe />} />
             <Route path="/projects" element={<Projects />} />
+            <Route path="/categories" element={<Categories />} />
             <Route path="/projects/:slug" element={<ProjectDetails />} />
             <Route path="/projects/:slug/case-study" element={<CaseStudy />} />
             <Route path="/contact" element={<ContactMe />} />

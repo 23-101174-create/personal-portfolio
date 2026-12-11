@@ -57,7 +57,7 @@ function Envelope({ open, letter, className = "" }) {
         <motion.span
           className="env-letter"
           initial={false}
-          animate={{ y: open ? "-48%" : "8%" }}
+          animate={{ y: open ? "-48%" : "0%" }}
           transition={{ duration: 0.8, delay: open ? 1 : 0, ease: [0.22, 1, 0.36, 1] }}
         >
           {letter}
