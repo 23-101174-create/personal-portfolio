@@ -176,7 +176,7 @@
 .menu-links {
   display: flex;
   flex-direction: column;
-  gap: clamp(6px, 1.8vh, 20px);
+  gap: clamp(0px, 0.6vh, 8px);
   list-style: none;
 }
 
@@ -187,7 +187,8 @@
 .menu-links a {
   display: inline-block;
   font-family: var(--font-display);
-  font-size: clamp(46px, min(10vh, 16vw), 120px);
+  padding: 0.04em 0 0.12em;
+  font-size: clamp(38px, min(7.6vh, 13vw), 92px);
   line-height: 1;
   text-decoration: none;
   transition:

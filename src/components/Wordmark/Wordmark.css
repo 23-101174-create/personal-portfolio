@@ -2,7 +2,6 @@
   display: flex;
   align-items: flex-end;
   width: 100%;
-  aspect-ratio: 1529 / 412;
   overflow: hidden;
   cursor: default;
   touch-action: pan-y;
@@ -17,7 +16,7 @@
 
 .wordmark-lift {
   position: absolute;
-  left: 50%;
+  left: 0;
   bottom: 0;
   display: block;
 }

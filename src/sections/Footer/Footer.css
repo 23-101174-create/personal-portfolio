@@ -14,6 +14,11 @@
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 36px clamp(24px, 4vw, 64px);
   padding-bottom: clamp(18px, 2.4vw, 34px);
+  padding-left: 1.9%;
+}
+
+.footer-col + .footer-col {
+  padding-left: clamp(16px, 4vw, 64px);
 }
 
 .footer-col-title {
@@ -142,6 +147,10 @@ a:focus-visible > .footer-swap > span + span {
 @media (max-width: 800px) {
   .footer-top {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-col + .footer-col {
+    padding-left: 0;
   }
 
   .footer-top > :first-child {

@@ -11,6 +11,7 @@ import ProjectDetails from "./pages/ProjectDetails/ProjectDetails";
 import CaseStudy from "./pages/CaseStudy/CaseStudy";
 import ContactMe from "./pages/ContactMe/ContactMe";
 import ThankYou from "./pages/ThankYou/ThankYou";
+import NotFound from "./pages/NotFound/NotFound";
 
 function App() {
   const location = useLocation();
@@ -30,7 +31,8 @@ function App() {
             <Route path="/projects/:slug/case-study" element={<CaseStudy />} />
             <Route path="/contact" element={<ContactMe />} />
             <Route path="/thank-you" element={<ThankYou />} />
-            <Route path="*" element={<Home />} />
+            <Route path="/" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         )}
       </AnimatePresence>

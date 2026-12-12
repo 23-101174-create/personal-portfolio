@@ -5,12 +5,13 @@ import Logo from "../Logo/Logo";
 import profile from "../../data/profile";
 import "./Navbar.css";
 
-const links = ["Home", "About", "Projects", "Categories", "Contact"];
+const links = ["Home", "About", "Projects", "Categories", "Contact", "Blog"];
 const pages = {
   about: { path: "/about", top: "about-me" },
   projects: { path: "/projects", top: "all-projects" },
   categories: { path: "/categories", top: "categories-page" },
   contact: { path: "/contact", top: "contact-me" },
+  blog: { path: "/blog", top: "not-found" },
 };
 
 const pathOf = (id) => (pages[id] ? pages[id].path : `/#${id}`);

@@ -1,0 +1,138 @@
+.nf-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: clamp(90px, 12vh, 120px) clamp(20px, 4vw, 64px) clamp(28px, 5vh, 52px);
+  text-align: center;
+}
+
+.nf-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.nf-mask > span {
+  display: block;
+}
+
+.nf-num {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  gap: 0.03em;
+  padding-bottom: 0.32em;
+  font-family: var(--font-display);
+  font-size: min(34vw, max(170px, calc(100vh - 470px)));
+  line-height: 0.84;
+  color: var(--milkshake);
+  user-select: none;
+}
+
+.nf-num > .nf-mask {
+  padding-top: 0.04em;
+}
+
+.nf-gap {
+  position: relative;
+  padding-top: 0.04em;
+}
+
+.nf-slot {
+  display: block;
+  color: rgba(116, 30, 49, 0.35);
+  -webkit-text-stroke: 3px var(--milkshake);
+  opacity: 0.6;
+}
+
+.nf-zero {
+  position: absolute;
+  left: 0;
+  top: 0.04em;
+  z-index: 2;
+  display: block;
+  color: var(--smoothie);
+  -webkit-text-stroke: 3px var(--milkshake);
+  cursor: grab;
+  touch-action: none;
+  transition:
+    color 0.4s,
+    -webkit-text-stroke-color 0.4s;
+}
+
+.nf-zero:active {
+  cursor: grabbing;
+}
+
+.nf-placed .nf-zero {
+  color: var(--milkshake);
+  cursor: default;
+}
+
+.nf-note {
+  position: absolute;
+  left: 100%;
+  bottom: 16%;
+  z-index: 3;
+  white-space: nowrap;
+  font-family: var(--font-script);
+  font-size: clamp(22px, 2.2vw, 34px);
+  color: var(--milkshake);
+  rotate: -6deg;
+  pointer-events: none;
+}
+
+.nf-text {
+  position: relative;
+  z-index: 3;
+}
+
+.nf-tag {
+  display: inline-block;
+  padding: 0.14em 0.5em 0.1em;
+  border-radius: 14px;
+  background: var(--milkshake);
+  box-shadow: 0 6px 0 var(--smoothie);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 3.4vw, 56px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--bg);
+}
+
+.nf-text p {
+  max-width: 440px;
+  margin: 22px auto 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--sorbet);
+}
+
+.nf-text strong {
+  font-weight: 700;
+  color: var(--milkshake);
+}
+
+.nf-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+@media (max-width: 800px) {
+  .nf-num {
+    font-size: 46vw;
+  }
+
+  .nf-note {
+    left: auto;
+    right: 0;
+    bottom: auto;
+    top: -14%;
+  }
+}

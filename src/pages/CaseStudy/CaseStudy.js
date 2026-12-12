@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import Curtain from "../../components/Curtain/Curtain";
 import Navbar from "../../components/Navbar/Navbar";
-import Pill from "../../components/Pill/Pill";
 import { Arrival, useSweep } from "../../components/Sweep/Sweep";
 import useSmoothScroll from "../../hooks/useSmoothScroll";
 import Footer from "../../sections/Footer/Footer";
@@ -17,6 +16,7 @@ import Outcome from "../../sections/Case/Outcome";
 import NextChapter from "../../sections/Case/NextChapter";
 import projects, { shotOf } from "../../data/projects";
 import details, { imagesOf } from "../../data/details";
+import NotFound from "../NotFound/NotFound";
 import "./CaseStudy.css";
 
 const kinds = { Branding: "brand", "Web Design": "web", "UI/UX Design": "ui", "3D Modeling & Art": "3d" };
@@ -45,20 +45,7 @@ function CaseStudy() {
     setTarget({ left: box.left, top: box.top, width: box.width, height: box.height });
   }, [swept]);
 
-  if (!project) {
-    return (
-      <main className="case">
-        <Curtain />
-        <Navbar lenis={lenis} />
-        <section className="case-missing">
-          <h1>This case study doesn't exist.</h1>
-          <p>Have a look at the projects instead.</p>
-          <Pill text="See all projects" to="/projects" arrow="right" />
-        </section>
-        <Footer />
-      </main>
-    );
-  }
+  if (!project) return <NotFound />;
 
   const shot = shotOf(project);
   const info = details[project.slug] || {};

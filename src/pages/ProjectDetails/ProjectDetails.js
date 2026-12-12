@@ -14,6 +14,7 @@ import projects, { shotOf } from "../../data/projects";
 import details, { imagesOf } from "../../data/details";
 import stageBox from "../../data/stage";
 import Arrow from "../../components/Arrow/Arrow";
+import NotFound from "../NotFound/NotFound";
 import "./ProjectDetails.css";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -116,20 +117,7 @@ function ProjectDetails() {
     return () => window.removeEventListener("resize", resize);
   }, [shot]);
 
-  if (!project) {
-    return (
-      <main className="details">
-        <Curtain />
-        <Navbar lenis={lenis} />
-        <section className="details-missing">
-          <h1>Hmm, that project isn't here.</h1>
-          <p>It may have moved. Have a look at everything else instead.</p>
-          <Pill text="See all projects" to="/projects" arrow="right" />
-        </section>
-        <Footer />
-      </main>
-    );
-  }
+  if (!project) return <NotFound />;
 
   const info = details[project.slug] || {};
   const images = imagesOf(project, info);
