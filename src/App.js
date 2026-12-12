@@ -8,6 +8,7 @@ import AboutMe from "./pages/AboutMe/AboutMe";
 import Projects from "./pages/Projects/Projects";
 import Categories from "./pages/Categories/Categories";
 import Gallery from "./pages/Gallery/Gallery";
+import UxCase from "./pages/UxCase/UxCase";
 import ProjectDetails from "./pages/ProjectDetails/ProjectDetails";
 import CaseStudy from "./pages/CaseStudy/CaseStudy";
 import ContactMe from "./pages/ContactMe/ContactMe";
@@ -29,6 +30,7 @@ function App() {
             <Route path="/projects" element={<Projects />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/gallery" element={<Gallery />} />
+            <Route path="/ux-case-study" element={<UxCase />} />
             <Route path="/projects/:slug" element={<ProjectDetails />} />
             <Route path="/projects/:slug/case-study" element={<CaseStudy />} />
             <Route path="/contact" element={<ContactMe />} />

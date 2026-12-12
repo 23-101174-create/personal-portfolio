@@ -1,0 +1,257 @@
+.ux-empathy {
+  height: 340vh;
+}
+
+.ux-empathy-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+}
+
+.ux-empathy h2 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5.2vh;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 3.6vw, 68px);
+  line-height: 1.1;
+  text-align: center;
+}
+
+.ux-fold {
+  --l: min(70vh, 46vw);
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: var(--l);
+  height: var(--l);
+  margin: calc(var(--l) / -2) 0 0 calc(var(--l) / -2);
+  perspective: 1800px;
+  rotate: -13deg;
+  transition: rotate 1.6s;
+  filter: drop-shadow(0 18px 26px rgba(15, 6, 6, 0.45));
+}
+
+.ux-fold.is-straight {
+  rotate: 0deg;
+}
+
+.ux-fold-middle {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.ux-fold > img {
+  position: absolute;
+  left: 21%;
+  top: 21%;
+  width: 58%;
+  height: auto;
+  clip-path: circle(47.5% at 50% 50.4%);
+}
+
+.ux-flap {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.ux-flap.is-tl {
+  transform-origin: 25% 25%;
+}
+
+.ux-flap.is-tr {
+  transform-origin: 75% 25%;
+}
+
+.ux-flap.is-bl {
+  transform-origin: 25% 75%;
+}
+
+.ux-flap.is-br {
+  transform-origin: 75% 75%;
+}
+
+.ux-flap.is-tl.is-closed,
+.ux-flap.is-br.is-closed {
+  transform: rotate3d(1, -1, 0, 180deg);
+}
+
+.ux-flap.is-tr.is-closed,
+.ux-flap.is-bl.is-closed {
+  transform: rotate3d(1, 1, 0, 180deg);
+}
+
+.ux-flap-in,
+.ux-flap-out {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  backface-visibility: hidden;
+}
+
+.ux-flap-out {
+  transform: rotateY(180deg);
+}
+
+.is-tl .ux-flap-in,
+.is-tr .ux-flap-out {
+  clip-path: polygon(0 0, 50.2% 0, 0 50.2%);
+}
+
+.is-tr .ux-flap-in,
+.is-tl .ux-flap-out {
+  clip-path: polygon(100% 0, 100% 50.2%, 49.8% 0);
+}
+
+.is-bl .ux-flap-in,
+.is-br .ux-flap-out {
+  clip-path: polygon(0 100%, 0 49.8%, 50.2% 100%);
+}
+
+.is-br .ux-flap-in,
+.is-bl .ux-flap-out {
+  clip-path: polygon(100% 100%, 49.8% 100%, 100% 49.8%);
+}
+
+.is-tl .ux-flap-out,
+.is-br .ux-flap-out {
+  background: var(--milkshake);
+}
+
+.is-tr .ux-flap-out,
+.is-bl .ux-flap-out {
+  background: #e79fc1;
+}
+
+.ux-flap-in {
+  background: var(--sorbet);
+  color: var(--smoothie);
+  transition:
+    background-color 0.35s,
+    color 0.35s;
+}
+
+.ux-flap.is-on .ux-flap-in {
+  background: var(--smoothie);
+  color: var(--milkshake);
+}
+
+.ux-flap h3 {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(var(--l) * 0.075);
+  line-height: 1;
+}
+
+.is-tl h3,
+.is-bl h3 {
+  left: 4.5%;
+}
+
+.is-tr h3,
+.is-br h3 {
+  right: 4.5%;
+}
+
+.is-tl h3,
+.is-tr h3 {
+  top: 4.5%;
+}
+
+.is-bl h3,
+.is-br h3 {
+  bottom: 4.5%;
+}
+
+.ux-voice {
+  --gap: calc(50% + min(35vh, 23vw) + 34px);
+  position: absolute;
+  width: calc(50vw - min(35vh, 23vw) - 34px - var(--side));
+  list-style: none;
+  transition: opacity 0.6s 0.3s;
+  font-size: clamp(17px, 1.35vw, 25px);
+  line-height: 1.32;
+}
+
+.ux-voice.is-closed {
+  opacity: 0;
+}
+
+.ux-voice li + li {
+  margin-top: 0.62em;
+}
+
+.ux-voice li {
+  transition: color 0.35s;
+}
+
+.ux-voice.is-on li {
+  color: var(--milkshake);
+}
+
+.ux-voice.is-tl,
+.ux-voice.is-bl {
+  right: var(--gap);
+  text-align: right;
+}
+
+.ux-voice.is-tr,
+.ux-voice.is-br {
+  left: var(--gap);
+}
+
+.ux-voice.is-tl,
+.ux-voice.is-tr {
+  top: calc(56% - min(35vh, 23vw));
+}
+
+.ux-voice.is-bl,
+.ux-voice.is-br {
+  bottom: calc(44% - min(35vh, 23vw));
+}
+
+@media (max-width: 899px) {
+  .ux-empathy h2 {
+    top: 11vh;
+  }
+
+  .ux-fold {
+    --l: min(86vw, 50vh);
+    top: 45%;
+  }
+
+  .ux-voice:nth-child(n) {
+    left: var(--side);
+    right: var(--side);
+    top: auto;
+    bottom: 5vh;
+    width: auto;
+    height: 18vh;
+    text-align: center;
+    font-size: 17px;
+  }
+
+  .ux-voice li + li {
+    margin-top: 5px;
+  }
+
+  .ux-voice:not(.is-on) {
+    opacity: 0;
+    transition: none;
+  }
+
+  .ux-voice.is-on li {
+    color: inherit;
+  }
+}

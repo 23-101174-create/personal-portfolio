@@ -1,0 +1,102 @@
+.ux-problem {
+  padding: 18vh var(--side) 20vh;
+}
+
+.ux-problem-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 6vw;
+}
+
+.ux-problem h2 {
+  max-width: 9em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(40px, 5vw, 92px);
+  line-height: 1.06;
+}
+
+.ux-problem-row p {
+  max-width: 480px;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.ux-notes {
+  display: flex;
+  gap: 26px;
+  margin: 60px 0 18vh;
+  list-style: none;
+}
+
+.ux-notes li {
+  flex: 1;
+  min-height: 270px;
+  padding: 26px 24px;
+  background: var(--milkshake);
+  color: var(--bg);
+  cursor: grab;
+}
+
+.ux-notes.is-needs {
+  margin-bottom: 0;
+}
+
+.ux-notes.is-needs li {
+  background: var(--sorbet);
+}
+
+.ux-notes li:nth-child(odd) {
+  rotate: -2deg;
+}
+
+.ux-notes li:nth-child(even) {
+  rotate: 2deg;
+  margin-top: 30px;
+}
+
+.ux-notes h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 2.5vw, 44px);
+  line-height: 1.1;
+}
+
+.ux-notes p {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+@media (max-width: 899px) {
+  .ux-problem-row {
+    display: block;
+  }
+
+  .ux-problem-row p {
+    margin-top: 16px;
+  }
+
+  .ux-notes {
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 40px 0 110px;
+  }
+
+  .ux-notes li {
+    flex: 1 1 40%;
+    min-height: 210px;
+    padding: 18px 16px;
+    touch-action: pan-y;
+  }
+
+  .ux-notes h3 {
+    font-size: 25px;
+  }
+
+  .ux-notes p {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+}

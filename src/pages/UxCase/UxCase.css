@@ -1,0 +1,149 @@
+.ux-page {
+  --side: clamp(18px, 4.6vw, 84px);
+  --paper: #fbf1f1;
+  background-color: var(--bg);
+  color: var(--sorbet);
+  overflow-x: clip;
+}
+
+.ux-page section {
+  position: relative;
+}
+
+.ux-page button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ux-page button:focus-visible,
+.ux-page [tabindex]:focus-visible {
+  outline: 3px solid var(--milkshake);
+  outline-offset: 4px;
+}
+
+.ux-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.ux-mask > span {
+  display: block;
+}
+
+.ux-phone {
+  display: block;
+  width: 100%;
+  padding: 3.2%;
+  border: 0;
+  border-radius: 15% / 7%;
+  background: #140a0b;
+  box-shadow: 0 0 0 1.5px rgba(241, 211, 223, 0.3);
+}
+
+.ux-phone > span {
+  position: relative;
+  display: block;
+}
+
+.ux-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 13% / 6%;
+}
+
+.ux-roll {
+  display: inline-grid;
+  overflow: hidden;
+}
+
+.ux-roll > span {
+  grid-area: 1 / 1;
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.ux-roll > span + span {
+  transform: translateY(105%);
+}
+
+button:hover .ux-roll > span,
+button:focus-visible .ux-roll > span {
+  transform: translateY(-105%);
+}
+
+button:hover .ux-roll > span + span,
+button:focus-visible .ux-roll > span + span {
+  transform: none;
+}
+
+.ux-page .ux-link {
+  padding: 4px 0;
+  border: 0;
+  background: linear-gradient(currentColor, currentColor) 100% 100% / 100% 2px no-repeat;
+  font-weight: 800;
+  font-size: 16px;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ux-link:hover {
+  background-size: 0 2px;
+}
+
+.ux-box {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 4vw;
+  background: rgba(20, 10, 11, 0.94);
+  overflow: auto;
+}
+
+.ux-box img {
+  max-width: 100%;
+  max-height: 90vh;
+}
+
+.ux-box-close {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--milkshake);
+}
+
+.ux-box-close span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 2.5px;
+  margin: -1.25px 0 0 -10px;
+  background: var(--bg);
+  rotate: 45deg;
+  transition: rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ux-box-close span + span {
+  rotate: -45deg;
+}
+
+.ux-box-close:hover span {
+  rotate: 135deg;
+}
+
+.ux-box-close:hover span + span {
+  rotate: 45deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ux-page * {
+    animation: none;
+    transition: none;
+  }
+}

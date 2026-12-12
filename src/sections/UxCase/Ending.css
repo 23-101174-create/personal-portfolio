@@ -1,0 +1,69 @@
+.ux-outcome {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: end;
+  gap: 6vw;
+  padding: 22vh var(--side) 16vh;
+}
+
+.ux-outcome p {
+  font-size: clamp(17px, 1.4vw, 23px);
+  line-height: 1.55;
+}
+
+.ux-outcome p + p {
+  font-size: clamp(30px, 4vw, 74px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.ux-outcome strong {
+  font-weight: inherit;
+  color: var(--milkshake);
+}
+
+.ux-closing {
+  padding: 8vh var(--side) 20vh;
+  overflow-x: clip;
+}
+
+.ux-closing h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: min(10.8vw, 23vh);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.ux-closing h2 > span > span {
+  display: block;
+  width: max-content;
+}
+
+.ux-closing-word {
+  color: var(--milkshake);
+}
+
+.ux-closing-word img {
+  display: inline-block;
+  width: auto;
+  height: 0.86em;
+  margin: 0 0.05em;
+  border-radius: 0.06em;
+  vertical-align: -0.02em;
+  transform-origin: 50% 100%;
+}
+
+.ux-closing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 7vh;
+}
+
+@media (max-width: 899px) {
+  .ux-outcome {
+    grid-template-columns: 1fr;
+  }
+}

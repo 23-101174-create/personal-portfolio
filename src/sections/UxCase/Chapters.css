@@ -1,0 +1,70 @@
+.ux-chapters {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  z-index: 40;
+  translate: 0 -50%;
+}
+
+.ux-chapters-line {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: currentColor;
+  transform-origin: 50% 0;
+}
+
+.ux-chapters ul {
+  list-style: none;
+}
+
+.ux-page .ux-chapters button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 34px;
+  height: 34px;
+  padding: 0 9px 0 0;
+  border: 0;
+  background: none;
+}
+
+.ux-chapters i {
+  flex: none;
+  width: 10px;
+  height: 3px;
+  background: currentColor;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ux-chapters button:hover i,
+.ux-chapters button[aria-current] i {
+  width: 22px;
+}
+
+.ux-chapters button span {
+  flex: none;
+  margin-right: 10px;
+  padding: 5px 10px;
+  background: var(--milkshake);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  clip-path: inset(0 0 0 100%);
+  pointer-events: none;
+  transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ux-chapters button:hover span,
+.ux-chapters button:focus-visible span {
+  clip-path: inset(0);
+}
+
+@media (max-width: 899px) {
+  .ux-chapters {
+    display: none;
+  }
+}
