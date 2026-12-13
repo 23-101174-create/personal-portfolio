@@ -14,6 +14,7 @@ import ProjectDetails from "./pages/ProjectDetails/ProjectDetails";
 import CaseStudy from "./pages/CaseStudy/CaseStudy";
 import ContactMe from "./pages/ContactMe/ContactMe";
 import ThankYou from "./pages/ThankYou/ThankYou";
+import Sitemap from "./pages/Sitemap/Sitemap";
 import NotFound from "./pages/NotFound/NotFound";
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
             <Route path="/projects/:slug/case-study" element={<CaseStudy />} />
             <Route path="/contact" element={<ContactMe />} />
             <Route path="/thank-you" element={<ThankYou />} />
+            <Route path="/sitemap" element={<Sitemap />} />
             <Route path="/" element={<Home />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

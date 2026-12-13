@@ -14,6 +14,7 @@ const links = [
   "Categories",
   "UX Study",
   "Contact",
+  "Sitemap",
   "Blog",
 ];
 const pages = {
@@ -24,6 +25,7 @@ const pages = {
   categories: { path: "/categories", top: "categories-page" },
   "ux study": { path: "/ux-case-study", top: "ux-case-study" },
   contact: { path: "/contact", top: "contact-me" },
+  sitemap: { path: "/sitemap", top: "sitemap-page" },
   blog: { path: "/blog", top: "not-found" },
 };
 
@@ -140,7 +142,7 @@ function Navbar({ lenis }) {
                   <motion.a
                     href={pathOf(link.toLowerCase())}
                     onClick={(e) => go(e, link.toLowerCase())}
-                    initial={{ y: "110%", rotate: 6 }}
+                    initial={{ y: "135%", rotate: 6 }}
                     animate={{ y: 0, rotate: 0 }}
                     transition={{ duration: 0.7, delay: 0.25 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
                   >

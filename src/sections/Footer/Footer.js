@@ -20,8 +20,20 @@ const pages = {
   categories: "/categories",
   "ux study": "/ux-case-study",
   contact: "/contact",
+  sitemap: "/sitemap",
 };
-const links = ["Home", "About", "Projects", "Categories", "Gallery", "UX Study", "Work", "Services", "Contact"];
+const links = [
+  "Home",
+  "About",
+  "Projects",
+  "Categories",
+  "Gallery",
+  "UX Study",
+  "Work",
+  "Services",
+  "Contact",
+  "Sitemap",
+];
 const ease = [0.22, 1, 0.36, 1];
 
 function Column({ title, index, children }) {

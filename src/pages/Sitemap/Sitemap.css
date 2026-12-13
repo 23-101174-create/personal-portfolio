@@ -1,0 +1,232 @@
+.map {
+  display: grid;
+  grid-template-columns: minmax(0, 0.56fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(40px, 5vw, 96px);
+  padding: clamp(120px, 10vw, 160px) clamp(20px, 4vw, 64px) clamp(72px, 7vw, 112px);
+}
+
+.map-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(84px, 13.6vw, 260px);
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: var(--sorbet);
+}
+
+.map-word,
+.map-script {
+  display: block;
+  overflow: hidden;
+}
+
+.map-word {
+  margin-top: -0.1em;
+  padding-top: 0.08em;
+}
+
+.map-word + .map-word {
+  margin-top: -0.06em;
+}
+
+.map-word > span,
+.map-script > span {
+  display: block;
+}
+
+.map-script {
+  padding: 0.1em 0.1em 0.16em;
+  margin-left: -0.1em;
+  font-family: var(--font-script);
+  font-size: 0.42em;
+  line-height: 1.15;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--milkshake);
+}
+
+.map-list {
+  display: grid;
+  grid-template-rows: repeat(var(--rows), auto);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  column-gap: clamp(28px, 3vw, 56px);
+  list-style: none;
+}
+
+.map-item {
+  position: relative;
+}
+
+.map-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(241, 211, 223, 0.32);
+  transform-origin: 0 50%;
+}
+
+.map-row {
+  display: grid;
+  grid-template-columns: clamp(34px, 3vw, 52px) auto 1fr;
+  align-items: center;
+  min-height: clamp(58px, 4.9vw, 88px);
+  color: var(--sorbet);
+  text-decoration: none;
+}
+
+.map-num {
+  overflow: hidden;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  color: var(--milkshake);
+}
+
+.map-num > span {
+  display: block;
+}
+
+.map-name {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(25px, 1.95vw, 36px);
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.map-roll {
+  display: grid;
+}
+
+.map-roll > span {
+  grid-area: 1 / 1;
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.map-roll > span + span {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 0.94em;
+  line-height: 1.49;
+  text-transform: none;
+  color: var(--milkshake);
+  transform: translateY(105%);
+}
+
+.map-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-left: 12px;
+  text-align: right;
+}
+
+.map-note {
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.map-end .arrow {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s;
+}
+
+.is-state .map-name,
+.is-state .map-num,
+.is-state .map-note {
+  color: rgba(241, 211, 223, 0.62);
+}
+
+.is-here .map-name {
+  color: var(--cream);
+}
+
+.map-row:focus-visible {
+  outline: 2px solid var(--milkshake);
+  outline-offset: -2px;
+}
+
+a.map-row:focus-visible .map-roll > span {
+  transform: translateY(-105%);
+}
+
+a.map-row:focus-visible .map-roll > span + span {
+  transform: none;
+}
+
+a.map-row:focus-visible .arrow {
+  color: var(--milkshake);
+  transform: translateX(8px);
+}
+
+@media (hover: hover) {
+  a.map-row:hover .map-roll > span {
+    transform: translateY(-105%);
+  }
+
+  a.map-row:hover .map-roll > span + span {
+    transform: none;
+  }
+
+  a.map-row:hover .arrow {
+    color: var(--milkshake);
+    transform: translateX(8px);
+  }
+}
+
+@media (max-width: 1240px) {
+  .map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-title {
+    font-size: clamp(84px, 17vw, 180px);
+  }
+
+  .map-row {
+    min-height: 64px;
+  }
+
+  .map-name {
+    font-size: min(27px, 6.2vw);
+  }
+}
+
+@media (max-width: 760px) {
+  .map {
+    gap: 36px;
+    padding-top: 112px;
+  }
+
+  .map-title {
+    font-size: min(29vw, 150px);
+  }
+
+  .map-list {
+    display: block;
+  }
+
+  .map-row {
+    min-height: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-roll > span,
+  .map-end .arrow {
+    transition: none;
+  }
+}
