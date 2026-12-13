@@ -107,7 +107,7 @@
   font-stretch: 75%;
   font-weight: 700;
   font-size: clamp(17px, 1.5vw, 22px);
-  color: var(--smoothie);
+  color: var(--milkshake);
 }
 
 .journey-about {

@@ -1,5 +1,6 @@
 .cab {
   position: relative;
+  overflow-x: clip;
   padding: 0 clamp(24px, 4vw, 64px);
 }
 

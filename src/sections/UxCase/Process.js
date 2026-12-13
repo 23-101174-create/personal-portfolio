@@ -106,9 +106,9 @@ function HomeSheet({ p, g }) {
   const x = useTransform(
     p,
     [0, 0.09, 0.15, 0.25, 0.43, 0.49],
-    [g.w * (spot.x + 0.1), g.w * spot.x, g.w * spot.x, g.sketchX, g.sketchX, -width],
+    [g.w * (spot.x + 0.1), g.w * spot.x, g.w * spot.x, g.sketchX, g.sketchX, g.wide ? g.sketchX : -width],
   );
-  const y = useTransform(p, [0.15, 0.25], [g.h * spot.y, g.cy]);
+  const y = useTransform(p, [0.15, 0.25, 0.43, 0.49], [g.h * spot.y, g.cy, g.cy, g.wide ? -height : g.cy]);
   const rotate = useTransform(p, [0, 0.09, 0.15, 0.25, 0.43, 0.49], [14, spot.turn, spot.turn, 0, 0, -8]);
   const scale = useTransform(p, [0.15, 0.2, 0.25], [rest, Math.max(rest, 1) * 1.06, 1]);
 

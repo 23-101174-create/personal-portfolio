@@ -46,6 +46,9 @@
 
 .closing-blue .closing-bar {
   background: var(--smoothie);
+}
+
+.closing-blue .closing-text {
   color: var(--sorbet);
 }
 

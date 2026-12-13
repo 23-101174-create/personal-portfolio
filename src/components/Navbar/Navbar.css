@@ -188,7 +188,7 @@
   display: inline-block;
   font-family: var(--font-display);
   padding: 0.04em 0 0.12em;
-  font-size: clamp(38px, min(7.6vh, 13vw), 92px);
+  font-size: clamp(32px, min(6.7vh, 13vw), 92px);
   line-height: 1;
   text-decoration: none;
   transition:
@@ -251,13 +251,17 @@
   }
 
   .menu-logo {
-    left: 24px;
+    left: auto;
     right: 24px;
     bottom: 120px;
-    width: auto;
+    width: 42vw;
   }
 
   .menu {
     padding: 90px 24px 24px;
+  }
+
+  .menu-links a {
+    font-size: min(5.8vh, 13vw);
   }
 }

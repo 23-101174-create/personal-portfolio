@@ -236,3 +236,9 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+@media (max-width: 700px) {
+  .reach {
+    overflow-x: clip;
+  }
+}

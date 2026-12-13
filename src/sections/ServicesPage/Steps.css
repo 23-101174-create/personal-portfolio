@@ -1,0 +1,67 @@
+.sv-steps {
+  padding: 16vh var(--side) 10vh;
+}
+
+.sv-steps h2 {
+  font-size: clamp(40px, 9vw, 168px);
+  line-height: 1;
+}
+
+.sv-steps h2 .sv-line + .sv-line {
+  color: var(--milkshake);
+}
+
+.sv-path {
+  position: relative;
+  margin-top: 5vh;
+}
+
+.sv-path svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.sv-path path {
+  fill: none;
+  stroke: var(--milkshake);
+  stroke-width: 18;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sv-path ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3vw;
+  list-style: none;
+}
+
+.sv-path h3 {
+  font-size: clamp(34px, 4vw, 72px);
+  line-height: 1.04;
+}
+
+.sv-path li p {
+  max-width: 19em;
+  margin-top: 10px;
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.5;
+}
+
+@media (max-width: 899px) {
+  .sv-path {
+    display: grid;
+    grid-template-columns: 28vw 1fr;
+    gap: 6vw;
+  }
+
+  .sv-path ol {
+    grid-template-columns: 1fr;
+    align-items: center;
+  }
+
+  .sv-path path {
+    stroke-width: 9;
+  }
+}

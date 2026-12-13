@@ -77,6 +77,7 @@ function Exhibition({ lenis }) {
       setReady(true);
 
       const tick = () => {
+        if (!section.current) return;
         const state = live.current;
         state.sway.x += (state.aim.x - state.sway.x) * 0.05;
         state.sway.y += (state.aim.y - state.sway.y) * 0.05;

@@ -75,6 +75,10 @@
   line-height: 1;
 }
 
+.work-info .pill-btn {
+  flex-shrink: 0;
+}
+
 .work-sticker {
   position: absolute;
   left: -46px;

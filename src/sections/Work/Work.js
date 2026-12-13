@@ -14,15 +14,18 @@ function Work() {
   const [open, setOpen] = useState(null);
 
   useLayoutEffect(() => {
-    const measure = () => setDistance(rowRef.current.scrollWidth - window.innerWidth);
+    const row = rowRef.current;
+    const measure = () => setDistance(Math.max(0, row.offsetWidth - row.parentElement.clientWidth));
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    observer.observe(row.parentElement);
     measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    return () => observer.disconnect();
   }, []);
 
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
   const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-  const x = useTransform(smooth, (value) => -value * distance);
+  const x = useTransform(smooth, (value) => -Math.min(value / 0.9, 1) * distance);
 
   return (
     <section id="work" className="work" ref={trackRef}>
@@ -47,7 +50,13 @@ function Work() {
                 <span>{project.category}</span>
               </Shape>
               <div className="work-image">
-                <img src={project.src} alt={project.alt} draggable="false" />
+                <img
+                  src={project.src}
+                  alt={project.alt}
+                  width={project.width}
+                  height={project.height}
+                  draggable="false"
+                />
               </div>
               <div className="work-info">
                 <h3>{project.alt}</h3>

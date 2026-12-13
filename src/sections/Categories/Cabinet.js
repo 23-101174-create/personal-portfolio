@@ -27,7 +27,7 @@ function Slot({ index, total, unfold, spread, lift, wide, away, children }) {
   const y = useTransform(unfold, (v) => (1 - smooth(v)) * (pile.y + lift));
   const rotate = useTransform(unfold, (v) => (1 - smooth(v)) * pile.r);
   const scale = useTransform(unfold, (v) => 1 + (1 - smooth(v)) * 0.04);
-  const start = { y: 520, rotate: pile.r * 3, opacity: 0 };
+  const start = { y: wide ? 520 : 80, rotate: wide ? pile.r * 3 : pile.r, opacity: 0 };
   const rest = { y: 0, rotate: 0, opacity: 1 };
   const gone = { y: "130vh", rotate: pile.r * 4, opacity: 1 };
 

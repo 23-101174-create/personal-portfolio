@@ -12,8 +12,16 @@ const icons = {
   Behance: FaBehance,
   YouTube: FaYoutube,
 };
-const pages = { about: "/about", projects: "/projects", categories: "/categories", contact: "/contact" };
-const links = ["Home", "About", "Projects", "Categories", "Work", "Services", "Contact"];
+const pages = {
+  about: "/about",
+  projects: "/projects",
+  services: "/services",
+  gallery: "/gallery",
+  categories: "/categories",
+  "ux study": "/ux-case-study",
+  contact: "/contact",
+};
+const links = ["Home", "About", "Projects", "Categories", "Gallery", "UX Study", "Work", "Services", "Contact"];
 const ease = [0.22, 1, 0.36, 1];
 
 function Column({ title, index, children }) {

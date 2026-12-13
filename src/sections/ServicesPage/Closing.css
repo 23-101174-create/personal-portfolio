@@ -1,0 +1,39 @@
+.sv-closing {
+  position: relative;
+  padding: 10vh var(--side) 14vh;
+}
+
+.sv-closing h2 {
+  font-size: clamp(64px, 15.4vw, 290px);
+  line-height: 0.98;
+}
+
+.sv-closing .sv-form {
+  margin: 30px auto 0;
+}
+
+.sv-closing-end p {
+  max-width: 24em;
+  margin: 34px 0 24px;
+  font-size: clamp(17px, 1.5vw, 24px);
+  line-height: 1.45;
+}
+
+.sv-closing-end > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .sv-closing .sv-form {
+    position: absolute;
+    right: 5vw;
+    top: calc(10vh + 27vw);
+    margin: 0;
+  }
+
+  .sv-closing-end {
+    width: 32vw;
+  }
+}
