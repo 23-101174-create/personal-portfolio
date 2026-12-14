@@ -1,0 +1,64 @@
+.cv-portrait {
+  position: relative;
+  margin-bottom: clamp(8px, 1.1vw, 16px);
+  aspect-ratio: 567 / 697;
+}
+
+.cv-portrait-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.cv-portrait-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cv-portrait-blob {
+  fill: var(--milkshake);
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+}
+
+.cv-portrait-orbit,
+.cv-portrait-stroke {
+  fill: none;
+  stroke: var(--smoothie);
+  stroke-linecap: round;
+}
+
+.cv-portrait-orbit {
+  stroke-width: 3;
+}
+
+.cv-portrait-stroke {
+  stroke-width: 9;
+}
+
+.cv-portrait-star {
+  fill: var(--smoothie);
+}
+
+.cv-portrait-ring,
+.cv-portrait-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cv-portrait-ring {
+  filter: url(#cv-portrait-ring);
+}
+
+@media (max-width: 600px) {
+  .cv-portrait-stroke {
+    display: none;
+  }
+}

@@ -1,0 +1,39 @@
+.cv-close {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px 40px;
+  padding: clamp(84px, 9vw, 150px) clamp(20px, 4vw, 64px) clamp(56px, 6vw, 96px);
+}
+
+.cv-close-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(46px, 6.6vw, 124px);
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: var(--sorbet);
+}
+
+.cv-close-line {
+  display: block;
+  overflow: hidden;
+  margin-top: -0.08em;
+  padding-top: 0.08em;
+}
+
+.cv-close-line > span {
+  display: block;
+}
+
+.cv-close-line + .cv-close-line {
+  color: var(--milkshake);
+}
+
+.cv-close-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 0.6em;
+}

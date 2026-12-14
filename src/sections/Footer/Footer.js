@@ -19,6 +19,7 @@ const pages = {
   gallery: "/gallery",
   categories: "/categories",
   "ux study": "/ux-case-study",
+  resume: "/resume",
   contact: "/contact",
   sitemap: "/sitemap",
 };
@@ -31,6 +32,7 @@ const links = [
   "UX Study",
   "Work",
   "Services",
+  "Resume",
   "Contact",
   "Sitemap",
 ];
