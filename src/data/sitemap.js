@@ -1,6 +1,6 @@
-import projects from "./projects";
+import { findProject } from "./projects";
 
-const sample = projects.find((project) => project.slug === "mimix");
+const sample = findProject("mimix");
 
 const sitemap = [
   { name: "Preloader", note: "plays before home" },

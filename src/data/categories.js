@@ -1,3 +1,4 @@
+import content from "./content";
 import projects, { shotOf } from "./projects";
 
 const info = {
@@ -23,17 +24,22 @@ const info = {
   },
 };
 
-const plain = { about: "", picks: [], tone: info["UI/UX Design"].tone };
+const tones = Object.values(info).map((item) => item.tone);
 
-const categories = [...new Set(projects.map((project) => project.category))].map((name) => {
+const names = content.categories
+  ? content.categories.map((row) => row.name).filter((name) => projects.some((project) => project.category === name))
+  : [...new Set(projects.map((project) => project.category))];
+
+const categories = names.map((name, i) => {
   const list = projects.filter((project) => project.category === name);
-  const extra = info[name] || plain;
+  const row = content.categories?.find((item) => item.name === name);
+  const extra = { about: "", picks: [], tone: tones[i % tones.length], ...info[name] };
   const chosen = extra.picks.map((slug) => list.find((project) => project.slug === slug)).filter(Boolean);
   const previews = (chosen.length ? chosen : list.slice(0, 3)).map((project) => ({
     ...shotOf(project),
     title: project.title,
   }));
-  return { name, about: extra.about, tone: extra.tone, count: list.length, previews };
+  return { name, about: row ? row.description || "" : extra.about, tone: extra.tone, count: list.length, previews };
 });
 
 export const linkOf = (name) => `/projects?category=${encodeURIComponent(name)}`;

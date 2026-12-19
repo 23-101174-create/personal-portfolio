@@ -17,6 +17,7 @@ import ThankYou from "./pages/ThankYou/ThankYou";
 import Sitemap from "./pages/Sitemap/Sitemap";
 import Resume from "./pages/Resume/Resume";
 import NotFound from "./pages/NotFound/NotFound";
+import "./styles/global.css";
 
 function App() {
   const location = useLocation();

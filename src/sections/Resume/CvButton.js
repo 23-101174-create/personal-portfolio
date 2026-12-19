@@ -60,7 +60,7 @@ function CvButton() {
   }
 
   return (
-    <a className="cv-get" href={resume.cv} download={resume.file}>
+    <a className="cv-get" href={resume.download} download={resume.file}>
       <span className="cv-get-paper" aria-hidden="true" />
       <Label text="Download CV" />
       <Icon />

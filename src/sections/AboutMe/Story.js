@@ -1,10 +1,8 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import eui from "../../assets/images/eui-logo.png";
+import profile from "../../data/profile";
 import "./Story.css";
-
-const text =
-  "I'm Rawda Ehab, a creative designer and developer studying at Egypt University of Informatics. I love exploring where design, technology and people meet. I design digital products, shape visual identities and build interactive websites that feel expressive and purposeful. My work mixes creativity, problem-solving and attention to detail, from the first idea to the final experience.";
 
 const marks = {
   design: "pink",
@@ -16,7 +14,7 @@ const marks = {
 
 const facts = [
   { label: "Based in", value: "Egypt" },
-  { label: "Studying at", value: "Egypt University of Informatics", logo: true },
+  { label: "Studying at", value: profile.university, logo: profile.university.includes("Informatics") },
   { label: "Working across", value: "UI/UX, visual identity & front-end" },
 ];
 
@@ -34,7 +32,7 @@ function Word({ word, range, progress }) {
 function Story() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.55"] });
-  const words = text.split(" ");
+  const words = profile.bio.split(" ");
 
   return (
     <section className="story">

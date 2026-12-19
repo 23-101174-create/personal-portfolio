@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import logo from "../../data/logo";
+import profile from "../../data/profile";
 import "./Goals.css";
 
 function Goals() {
@@ -36,10 +37,7 @@ function Goals() {
           variants={{ hidden: { y: 50, opacity: 0, rotate: -2 }, shown: { y: 0, opacity: 1, rotate: 0 } }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          My goal is to keep growing as a multidisciplinary designer, creating meaningful digital experiences
-          that bring together thoughtful design, creativity and technology. I want to keep finding new ways to
-          solve problems through design, and build things that make a real difference for the people who use
-          them.
+          {profile.goal}
         </motion.p>
 
         <motion.span

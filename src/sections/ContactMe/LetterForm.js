@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { sendLetter } from "../../data/content";
 import { skipCurtain } from "../../components/Curtain/Curtain";
 import Shape from "../../components/Shape/Shape";
 import Magnet from "../../components/Magnet/Magnet";
 import Envelope from "./Envelope";
 import "./LetterForm.css";
 
-const endpoint = process.env.REACT_APP_FORM_ENDPOINT;
 const types = [
   "UI/UX Design",
   "Branding & Visual Identity",
@@ -22,7 +22,7 @@ const empty = { name: "", email: "", type: types[0], subject: "", message: "" };
 
 const check = (form) => {
   const errors = {};
-  if (!form.name.trim()) errors.name = "I'd love to know your name.";
+  if (form.name.trim().length < 2) errors.name = "I'd love to know your name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = "This email doesn't look right.";
   if (!form.subject.trim()) errors.subject = "Give your letter a subject.";
   if (form.message.trim().length < 10) errors.message = "Tell me a little more (10 letters at least).";
@@ -243,22 +243,17 @@ function LetterForm() {
       return;
     }
 
-    if (!endpoint) {
+    if (e.currentTarget.elements.website.value) {
       setStatus("fold");
       return;
     }
 
     setStatus("sending");
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(form),
-      });
-      if (!response.ok) throw new Error(response.status);
+      await sendLetter(form);
       setStatus("fold");
-    } catch {
-      setStatus("error");
+    } catch (error) {
+      setStatus(error.message === "slow" ? "slow" : "error");
     }
   };
 
@@ -290,6 +285,7 @@ function LetterForm() {
                 value={form.name}
                 onChange={change}
                 placeholder="Your full name"
+                maxLength={80}
                 autoComplete="name"
                 aria-invalid={!!errors.name}
                 aria-describedby={errors.name ? "name-error" : undefined}
@@ -305,6 +301,7 @@ function LetterForm() {
                 value={form.email}
                 onChange={change}
                 placeholder="Your email address"
+                maxLength={120}
                 autoComplete="email"
                 aria-invalid={!!errors.email}
                 aria-describedby={errors.email ? "email-error" : undefined}
@@ -343,6 +340,7 @@ function LetterForm() {
                 value={form.subject}
                 onChange={change}
                 placeholder="A few words"
+                maxLength={120}
                 aria-invalid={!!errors.subject}
                 aria-describedby={errors.subject ? "subject-error" : undefined}
               />
@@ -354,6 +352,7 @@ function LetterForm() {
                 id="ask-message"
                 name="message"
                 rows={4}
+                maxLength={3000}
                 value={form.message}
                 onChange={change}
                 placeholder="Your idea, your question, or just hello…"
@@ -364,10 +363,12 @@ function LetterForm() {
             </Question>
           </div>
 
+          <input className="letter-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
           <div className="letter-foot">
             <SendButton busy={status === "sending"} />
             <AnimatePresence>
-              {status === "error" && (
+              {["error", "slow"].includes(status) && (
                 <motion.p
                   key="error"
                   className="letter-note letter-note-error"
@@ -376,7 +377,9 @@ function LetterForm() {
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ opacity: 0 }}
                 >
-                  Your letter couldn't be sent. Everything you wrote is still here, so please try again.
+                  {status === "slow"
+                    ? "I got your last letters. Everything you wrote is still here, so please try again in ten minutes."
+                    : "Your letter couldn't be sent. Everything you wrote is still here, so please try again."}
                 </motion.p>
               )}
             </AnimatePresence>

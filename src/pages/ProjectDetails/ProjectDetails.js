@@ -388,7 +388,7 @@ function ProjectDetails() {
         )}
       </motion.section>
 
-      {images.length > 0 && (
+      {(images.length > 0 || info.links) && (
         <section className="details-show">
           <motion.h2
             className="details-heading"

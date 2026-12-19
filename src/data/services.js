@@ -1,4 +1,5 @@
-import projects, { shotOf } from "./projects";
+import content from "./content";
+import projects, { findProject, shotOf } from "./projects";
 import { layers, screens } from "./campus";
 import { linkOf } from "./categories";
 import profile from "./profile";
@@ -13,9 +14,9 @@ import house5 from "../assets/images/3d/house-5.jpg";
 import house6 from "../assets/images/3d/house-6.jpg";
 import house7 from "../assets/images/3d/house-7.jpg";
 
-const github = profile.socials.find((social) => social.name === "GitHub").url;
+const github = profile.socials.find((social) => social.name === "GitHub")?.url;
 
-const services = [
+const local = [
   {
     id: "ui-ux",
     name: "UI/UX Design",
@@ -105,7 +106,41 @@ const services = [
   },
 ];
 
-const find = (slug) => projects.find((project) => project.slug === slug);
+const alive = (item) => {
+  const slug = item.to.split("/projects/")[1];
+  return !slug || projects.some((project) => project.slug === slug);
+};
+
+const fromRow = (row) => {
+  const own = local.find((service) => service.id === row.slug);
+  const inside = row.link_url?.startsWith("/");
+  const related = projects
+    .filter((project) => project.category === row.categories?.name)
+    .slice(0, 3)
+    .map(({ title, slug }) => ({ title, to: `/projects/${slug}` }));
+
+  return {
+    id: row.slug,
+    look: own ? row.slug : "web",
+    name: row.name,
+    title: row.title_lines.length ? row.title_lines : [row.name],
+    text: row.description,
+    list: row.deliverables,
+    work: row.link_url && {
+      text: row.link_label || "View related work",
+      ...(inside ? { to: row.link_url } : { href: row.link_url }),
+    },
+    related: own ? own.related : related,
+    category: row.categories?.name,
+  };
+};
+
+const services = (content.services?.map(fromRow) || local).map((service) => ({
+  ...service,
+  related: service.related.filter(alive),
+}));
+
+const find = findProject;
 
 const image = (slug, w, shot = find(slug)) => ({
   type: "image",
@@ -113,7 +148,7 @@ const image = (slug, w, shot = find(slug)) => ({
   w,
   h: (w * shot.height) / shot.width,
   title: find(slug).title,
-  to: `/projects/${slug}`,
+  to: `/projects/${find(slug).slug}`,
 });
 
 const site = (slug, w) => {
@@ -180,7 +215,7 @@ const stripY = (i) => (phone.h * ((cuts[i] + cuts[i + 1]) / 2 - 50)) / 100 + (i 
 
 export const turns = [house4, house1, house6, house7, house3, house2, house5];
 
-export const scenes = [
+const views = [
   {
     faces: [
       { type: "phone", src: screens.home.src, w: 12.4, h: 27 },
@@ -333,6 +368,21 @@ export const scenes = [
     small: [0],
   },
 ];
+
+const [hello, ...boards] = views;
+const places = [36, 25, 25, 28, 24, 22];
+
+const boardOf = (service) => {
+  const index = local.findIndex((item) => item.id === service.id);
+  if (index >= 0) return boards[index];
+  const list = [
+    ...projects.filter((project) => project.category === service.category),
+    ...projects.filter((project) => project.category !== service.category),
+  ];
+  return { ...boards[2], faces: places.map((w, i) => site(list[i % list.length].slug, w)) };
+};
+
+export const scenes = [hello, ...services.map(boardOf)];
 
 export const stages = [
   ["Discover", "Understand the problem, the people it's for and what the project really needs."],

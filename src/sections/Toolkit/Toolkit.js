@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import Pit from "../../components/Pit/Pit";
-import tools from "../../data/tools";
+import tools, { addedTools, hasTool } from "../../data/tools";
 import "./Toolkit.css";
 
 const picks = [
@@ -14,6 +14,7 @@ const picks = [
   "html",
   "css",
 ];
+const shown = [...picks.filter(hasTool), ...addedTools.filter((row) => row.icon_url).map((row) => row.slug)];
 const colors = ["cream", "pink", "sorbet"];
 
 function Icon({ tool }) {
@@ -77,7 +78,7 @@ const ground = [
 ];
 
 function Toolkit() {
-  const items = picks.map((id, i) => ({
+  const items = shown.map((id, i) => ({
     key: id,
     className: `kit kit-${colors[i % colors.length]}`,
     content: (

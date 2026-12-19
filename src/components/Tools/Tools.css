@@ -109,3 +109,9 @@
     rotate: 360deg;
   }
 }
+
+.tool-letters {
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 34px;
+}

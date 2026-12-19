@@ -76,9 +76,11 @@ export function Info({ service, number, show }) {
             ))}
           </ul>
         )}
-        <Magnet strength={0.2}>
-          <Pill text={service.work.text} to={service.work.to} href={service.work.href} arrow="up-right" />
-        </Magnet>
+        {service.work && (
+          <Magnet strength={0.2}>
+            <Pill text={service.work.text} to={service.work.to} href={service.work.href} arrow="up-right" />
+          </Magnet>
+        )}
       </div>
     </div>
   );

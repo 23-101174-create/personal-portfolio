@@ -53,8 +53,12 @@ function Tools({ list }) {
                   <span className="tool-icon">
                     {Icon ? (
                       <Icon color={tool.color} aria-hidden="true" />
-                    ) : (
+                    ) : tool.src ? (
                       <img src={tool.src} alt="" width="64" height="64" />
+                    ) : (
+                      <span className="tool-letters" aria-hidden="true">
+                        {tool.letters}
+                      </span>
                     )}
                   </span>
                 </span>

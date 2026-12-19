@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import projects from "../../data/projects";
+import projects, { findProject } from "../../data/projects";
 import "./Archive.css";
 
 const pick = (name) => projects.find((project) => project.alt === name);
@@ -45,7 +45,7 @@ function Archive() {
   const fill = useTransform(enter, [0.35, 0.95], ["0% 0%", "0% 100%"]);
   const mainY = useTransform(scrollYProgress, [0, 0.2], ["100vh", "0vh"]);
   const mainScale = useTransform(scrollYProgress, [0, 0.2, 0.58, 1], [0.9, 1, 1.05, 1.12]);
-  const main = pick("Netflix profiles");
+  const main = findProject("netflix-profiles");
 
   return (
     <section id="archive" className="archive" ref={ref}>
@@ -55,7 +55,7 @@ function Archive() {
         </motion.h2>
 
         <div className="archive-stage">
-          {spots.map((spot, i) => (
+          {spots.filter((spot) => pick(spot.name)).map((spot, i) => (
             <Photo key={spot.name} spot={spot} progress={scrollYProgress} index={i} />
           ))}
           <motion.figure

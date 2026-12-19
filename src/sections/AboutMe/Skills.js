@@ -11,10 +11,12 @@ import {
   SiWordpress,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
+import content from "../../data/content";
+import { addedTools, hasTool } from "../../data/tools";
 import Shape from "../../components/Shape/Shape";
 import "./Skills.css";
 
-const groups = [
+const defaults = [
   {
     name: "Design",
     color: "pink",
@@ -32,9 +34,22 @@ const groups = [
   },
 ];
 
+const colors = ["pink", "blue", "lavender"];
+const rows = content.skills?.filter((row) => row.page === "about");
+const groups = rows
+  ? [...new Set(rows.map((row) => row.category))].map((name, i) => ({
+      name,
+      color: colors[i % colors.length],
+      skills: rows.filter((row) => row.category === name).map((row) => row.name),
+    }))
+  : defaults;
+
 const letters = (text) => <span className="skills-letters">{text}</span>;
 
+const slugOf = (name) => name.toLowerCase().replace(/(html|css)\d/, "$1").replace(" ", "-");
+
 const tools = [
+  ...[
   { name: "Figma", icon: <SiFigma /> },
   { name: "Illustrator", icon: letters("Ai") },
   { name: "Photoshop", icon: letters("Ps") },
@@ -47,6 +62,11 @@ const tools = [
   { name: "HTML5", icon: <SiHtml5 /> },
   { name: "CSS3", icon: <SiCss /> },
   { name: "JavaScript", icon: <SiJavascript /> },
+  ].filter((tool) => hasTool(slugOf(tool.name))),
+  ...addedTools.map((row) => ({
+    name: row.name,
+    icon: row.icon_url ? <img src={row.icon_url} alt="" /> : letters(row.name.slice(0, 2)),
+  })),
 ];
 
 function Skills() {

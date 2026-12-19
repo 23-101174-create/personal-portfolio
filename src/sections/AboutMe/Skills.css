@@ -204,3 +204,10 @@
     flex-wrap: wrap;
   }
 }
+
+.skills-icon img {
+  display: block;
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+}

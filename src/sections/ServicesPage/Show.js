@@ -6,7 +6,7 @@ import Face from "./Face";
 import { Hello, Info } from "./Words";
 
 const gap = 170;
-const total = gap * 5;
+const total = gap * services.length;
 const startOf = (scene) => (scene === 0 ? 0 : 100 + gap * (scene - 1));
 
 const stops = scenes.flatMap((scene, i) => {
@@ -108,7 +108,7 @@ function Show({ lenis }) {
         {services.map((service, i) => (
           <article
             key={service.id}
-            className={`sv-service is-${service.id} ${reading === i + 1 ? "is-open" : ""}`}
+            className={`sv-service is-${service.look || service.id} ${reading === i + 1 ? "is-open" : ""}`}
             style={{ height: `${gap}vh` }}
           >
             <div className="sv-board">

@@ -1,3 +1,4 @@
+import content, { fileOf } from "./content";
 import project01 from "../assets/images/projects/project-01.png";
 import project02 from "../assets/images/projects/project-02.png";
 import project03 from "../assets/images/projects/project-03.png";
@@ -31,7 +32,8 @@ import robotCard from "../assets/images/3d/robot-card.png";
 import carCard from "../assets/images/3d/car-card.jpg";
 import houseCard from "../assets/images/3d/house-card.png";
 import boothCard from "../assets/images/3d/booth-card.png";
-const projects = [
+
+const originals = [
   {
     src: project01,
     width: 826,
@@ -326,6 +328,36 @@ const projects = [
       "An exhibition booth for a luxury brand, with curved arches, a lounge, a reception desk and a screen stand.",
   },
 ];
+
+const fromRow = (row) => {
+  const card = row.project_images.find((image) => image.is_cover);
+  return {
+    src: fileOf(row.image_url),
+    width: row.image_width,
+    height: row.image_height,
+    cover:
+      card && card.image_url !== row.image_url
+        ? { src: fileOf(card.image_url), width: card.width, height: card.height }
+        : undefined,
+    alt: row.alt_text || row.title,
+    title: row.title,
+    slug: row.slug,
+    category: row.categories.name,
+    place: row.home_section,
+    description: row.short_description || "",
+  };
+};
+
+const projects = content.projects?.map(fromRow) || originals;
+
+export const findProject = (slug) => {
+  const original = originals.find((project) => project.slug === slug);
+  return (
+    projects.find((project) => project.slug === slug) ||
+    projects.find((project) => project.category === original?.category) ||
+    projects[0]
+  );
+};
 
 export const shotOf = (project) => project.cover || project;
 

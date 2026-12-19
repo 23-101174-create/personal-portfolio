@@ -8,7 +8,7 @@ import resume from "../../data/resume";
 import Portrait from "./Portrait";
 import "./Sheet.css";
 
-const { internship, campus, simulation, school } = resume;
+const { experiences, schools } = resume;
 
 function Block({ title, children, className = "" }) {
   return (
@@ -41,7 +41,7 @@ function Masthead() {
           <span>Rawda</span>
           <span className="cv-head-last">
             Ehab
-            <span className="cv-head-role">ui/ux designer</span>
+            <span className="cv-head-role">{resume.title.toLowerCase()}</span>
           </span>
         </h2>
         <Portrait className="cv-head-photo" />
@@ -49,7 +49,7 @@ function Masthead() {
       <dl className="cv-head-facts">
         <div>
           <dt>Studying at</dt>
-          <dd>{school.place}</dd>
+          <dd>{schools[0]?.place || profile.university}</dd>
         </div>
         <div>
           <dt>Working across</dt>
@@ -61,9 +61,11 @@ function Masthead() {
             <a className="cv-link" href={`mailto:${profile.email}`}>
               {profile.email}
             </a>
-            <a className="cv-link" href={`tel:${resume.phone.replace(/\s/g, "")}`}>
-              {resume.phone}
-            </a>
+            {resume.phone && (
+              <a className="cv-link" href={`tel:${resume.phone.replace(/\s/g, "")}`}>
+                {resume.phone}
+              </a>
+            )}
           </dd>
         </div>
         <div>
@@ -97,53 +99,32 @@ function Profile() {
 function Experience() {
   return (
     <Block title="Experience">
-      <article className="cv-entry">
-        <div className="cv-entry-meta">
-          <span className="cv-date">{internship.when}</span>
-          <span>Internship</span>
-        </div>
-        <div className="cv-entry-body">
-          <h3 className="cv-entry-title">{internship.role}</h3>
-          <p className="cv-entry-place">{internship.place}</p>
-          <p>{internship.about}</p>
-          <ul className="cv-list">
-            {internship.did.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <Practised items={internship.learned} />
-        </div>
-      </article>
-      <article className="cv-entry cv-entry-sub">
-        <div className="cv-entry-meta">
-          <span className="cv-date">{campus.when}</span>
-        </div>
-        <div className="cv-entry-body">
-          <h3 className="cv-entry-title">{campus.place}</h3>
-          <p className="cv-entry-place">{campus.role}</p>
-          <p>{campus.about}</p>
-          <ul className="cv-list">
-            {campus.did.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <Practised items={campus.learned} />
-          <Link to="/ux-case-study" className="cv-link cv-link-go">
-            Read the case study <Arrow dir="up-right" />
-          </Link>
-        </div>
-      </article>
-      <article className="cv-entry cv-entry-sub">
-        <div className="cv-entry-meta">
-          <span className="cv-date">{simulation.when}</span>
-          <span>Internship</span>
-        </div>
-        <div className="cv-entry-body">
-          <h3 className="cv-entry-title">{simulation.role}</h3>
-          <p className="cv-entry-place">{simulation.place}</p>
-          <p>{simulation.about}</p>
-        </div>
-      </article>
+      {experiences.map((item, i) => (
+        <article key={`${item.place}${item.role}`} className={i ? "cv-entry cv-entry-sub" : "cv-entry"}>
+          <div className="cv-entry-meta">
+            <span className="cv-date">{item.when}</span>
+            {item.kind && <span>{item.kind}</span>}
+          </div>
+          <div className="cv-entry-body">
+            <h3 className="cv-entry-title">{item.role}</h3>
+            <p className="cv-entry-place">{item.place}</p>
+            <p>{item.about}</p>
+            {item.did.length > 0 && (
+              <ul className="cv-list">
+                {item.did.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            )}
+            {item.learned.length > 0 && <Practised items={item.learned} />}
+            {item.link && (
+              <Link to={item.link} className="cv-link cv-link-go">
+                Read the case study <Arrow dir="up-right" />
+              </Link>
+            )}
+          </div>
+        </article>
+      ))}
     </Block>
   );
 }
@@ -151,29 +132,35 @@ function Experience() {
 function Education() {
   return (
     <Block title="Education">
-      <article className="cv-entry">
-        <div className="cv-entry-meta">
-          <span className="cv-date">{school.when}</span>
-          <img className="cv-school-logo" src={eui} alt="" width="256" height="373" loading="lazy" />
-        </div>
-        <div className="cv-entry-body">
-          <h3 className="cv-entry-title">{school.place}</h3>
-          <p className="cv-entry-place">
-            {school.role}
-            <br />
-            {school.major}
-          </p>
-          <p>
-            {school.status}. {school.about}
-          </p>
-          <p className="cv-list-title">Course projects</p>
-          <ul className="cv-list">
-            {school.did.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </article>
+      {schools.map((school) => (
+        <article key={school.place} className="cv-entry">
+          <div className="cv-entry-meta">
+            <span className="cv-date">{school.when}</span>
+            {school.logo && (
+              <img className="cv-school-logo" src={eui} alt="" width="256" height="373" loading="lazy" />
+            )}
+          </div>
+          <div className="cv-entry-body">
+            <h3 className="cv-entry-title">{school.place}</h3>
+            <p className="cv-entry-place">
+              {school.role}
+              <br />
+              {school.major}
+            </p>
+            <p>{[school.status, school.about].filter(Boolean).join(". ")}</p>
+            {school.did.length > 0 && (
+              <>
+                <p className="cv-list-title">Course projects</p>
+                <ul className="cv-list">
+                  {school.did.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </article>
+      ))}
     </Block>
   );
 }

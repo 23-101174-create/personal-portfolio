@@ -1,3 +1,4 @@
+import content, { fileOf } from "./content";
 import projects, { shotOf } from "./projects";
 import stories from "./stories";
 import car1 from "../assets/images/3d/car-1.jpg";
@@ -208,8 +209,54 @@ export const imagesOf = (project, info) =>
     })
     .filter((image) => image.src !== shotOf(project).src);
 
-const details = Object.fromEntries(
-  projects.map((project) => [project.slug, { ...stories[project.slug], ...extras[project.slug] }]),
-);
+const filled = (list) => (list?.length ? list : undefined);
+
+const fromRow = (row) => {
+  const { typography, links = [], ...rest } = row.case_study || {};
+  const more = [
+    { label: "See it live", href: row.live_url },
+    { label: "See the code", href: row.github_url },
+    { label: "See more", href: row.external_url },
+  ].filter((link) => link.href && !links.some((other) => other.href === link.href));
+  const own = stories[row.slug];
+  const tools = row.project_tools
+    .map((item) => item.tools)
+    .sort((a, b) => a.display_order - b.display_order)
+    .map((tool) => tool.slug);
+  const series = row.series && content.projects.filter((other) => other.series === row.series);
+
+  return {
+    ...rest,
+    intro: row.intro,
+    what: row.overview,
+    why: row.purpose,
+    audience: row.target_audience,
+    role: row.role,
+    outcome: row.outcome,
+    goals: filled(row.goals),
+    links: filled([...links, ...more]),
+    group: series?.map((other) => other.slug),
+    tools: own && !own.tools && tools.length < 2 ? undefined : filled(tools),
+    type: typography && { ...typography, src: fileOf(typography.src) },
+    research: rest.research && { ...rest.research, src: fileOf(rest.research.src) },
+    reference: rest.reference && { ...rest.reference, src: fileOf(rest.reference.src) },
+    gallery: [...row.project_images]
+      .sort((a, b) => a.display_order - b.display_order)
+      .map((image) => ({
+        src: fileOf(image.image_url),
+        width: image.width,
+        height: image.height,
+        caption: image.caption || row.title,
+        final: image.is_final,
+        logo: Boolean(rest.palette) && /^logo/i.test(image.caption),
+      })),
+  };
+};
+
+const details = content.projects
+  ? Object.fromEntries(content.projects.map((row) => [row.slug, fromRow(row)]))
+  : Object.fromEntries(
+      projects.map((project) => [project.slug, { ...stories[project.slug], ...extras[project.slug] }]),
+    );
 
 export default details;

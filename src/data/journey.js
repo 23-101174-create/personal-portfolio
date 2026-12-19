@@ -1,4 +1,6 @@
-const journey = [
+import content from "./content";
+
+const local = [
   {
     when: "Jul – Aug 2026",
     place: "CyShield",
@@ -51,5 +53,36 @@ const journey = [
     logo: true,
   },
 ];
+
+const campus = local[1];
+
+const experiences = content.experiences
+  ?.filter((row) => row.highlights.length)
+  .map((row) =>
+    row.case_study_id
+      ? campus
+      : {
+          when: row.period,
+          place: row.organization,
+          role: row.role.replace(" – ", " · "),
+          about: row.summary,
+          did: row.highlights,
+          learned: row.skills,
+        },
+  );
+
+const schools = content.education?.map((row) => ({
+  when: "Currently",
+  place: row.institution.replace(/ \(.*\)$/, ""),
+  role: "Student",
+  about: row.summary,
+  did: row.course_projects,
+  learned: row.skills,
+  logo: row.institution.includes("(EUI)"),
+}));
+
+const journey = experiences ? [...experiences, ...schools] : local;
+
+export const [cyshield, campusConnect, eui] = local;
 
 export default journey;

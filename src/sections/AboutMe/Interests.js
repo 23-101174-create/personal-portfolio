@@ -1,22 +1,20 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useSpring } from "framer-motion";
 import Shape from "../../components/Shape/Shape";
-import projects from "../../data/projects";
+import { findProject } from "../../data/projects";
 import "./Interests.css";
 
-const pick = (alt) => projects.find((project) => project.alt === alt);
-
 const interests = [
-  { name: "UI/UX Design", note: "Screens that feel easy and look good", project: pick("Leo game") },
-  { name: "Visual Identity", note: "Logos, colours and the little details", project: pick("El Gouna cap") },
-  { name: "Creative Web Design", note: "Websites with personality", project: pick("Egypt Wonders Tours") },
+  { name: "UI/UX Design", note: "Screens that feel easy and look good", project: findProject("leo-game") },
+  { name: "Visual Identity", note: "Logos, colours and the little details", project: findProject("el-gouna-cap") },
+  { name: "Creative Web Design", note: "Websites with personality", project: findProject("egypt-wonders-tours") },
   {
     name: "Front-End Development",
     note: "Turning designs into real code",
-    project: pick("Grills and Casseroles"),
+    project: findProject("grills-and-casseroles"),
   },
-  { name: "UX Research", note: "Listening before designing", project: pick("Book your trip") },
-  { name: "Digital Experiences", note: "Things people enjoy using", project: pick("TV home screen") },
+  { name: "UX Research", note: "Listening before designing", project: findProject("book-your-trip") },
+  { name: "Digital Experiences", note: "Things people enjoy using", project: findProject("tv-home-screen") },
 ];
 
 function Interests() {

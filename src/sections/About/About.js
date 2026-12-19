@@ -2,10 +2,8 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Stretch from "../../components/Stretch/Stretch";
 import logo from "../../data/logo";
+import profile from "../../data/profile";
 import "./About.css";
-
-const text =
-  "I'm Rawda Ehab, a creative designer and developer exploring the intersection of design, technology, and human experiences. I create thoughtful digital products, expressive visual identities, and interactive websites that combine creativity with purpose.";
 
 function About() {
   const trackRef = useRef(null);
@@ -29,7 +27,7 @@ function About() {
       </div>
 
       <div className="about-body">
-        <Stretch className="about-text" text={text} />
+        <Stretch className="about-text" text={profile.intro} />
       </div>
     </section>
   );
