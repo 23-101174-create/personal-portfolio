@@ -11,6 +11,7 @@ const sitemap = [
   { name: "Project Details", path: `/projects/${sample.slug}`, note: sample.title },
   { name: "Project Case Study", path: `/projects/${sample.slug}/case-study`, note: sample.title },
   { name: "Project Gallery", path: "/gallery" },
+  { name: "VR Museum", path: "/vr", note: "Beyond the Frame" },
   { name: "UX Case Study", path: "/ux-case-study" },
   { name: "Services", path: "/services" },
   { name: "Resume / CV", path: "/resume" },
