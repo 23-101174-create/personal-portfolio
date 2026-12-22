@@ -427,6 +427,17 @@
   transform: translateZ(1px);
 }
 
+@supports (font: -apple-system-body) {
+  .sv-face {
+    -webkit-backface-visibility: hidden;
+    transform: rotateX(0.01deg);
+  }
+
+  .sv-face.is-button {
+    transform: translateZ(1px) rotateX(0.01deg);
+  }
+}
+
 .sv-face.is-button .magnet,
 .sv-face.is-button .pill-btn {
   width: 100%;
