@@ -5,6 +5,7 @@ import { addBlocker, blockers, doorHeight, hallFrames, halls, hubFrame, hubHeigh
 import { arcWall, createKit, matrix, prepare, ringStrip, sector, strip } from "./bake";
 import { at, metals, slab } from "./devices";
 import { face, furnish, roomLamps, roomLooks, roomPlan, tone, wall } from "./rooms";
+import { createCockpit } from "./cockpit";
 import { createOrbit, orbitRings } from "./orbit";
 import { wings } from "./exhibit";
 import {
@@ -19,6 +20,7 @@ import {
   plasterTexture,
   ringTexture,
   shadowTexture,
+  studioTexture,
   toTexture,
   wrap,
 } from "./paint";
@@ -123,6 +125,7 @@ export function createWorld({ calm, max, upload }) {
     solid(new THREE.CylinderGeometry(r, r, height, 40, 1, true, from, length), x, y + height / 2, z);
 
   const arts = [];
+  let cabin = null;
   const tables = [];
   const loads = [[], [], [], [], []];
 
@@ -334,7 +337,7 @@ export function createWorld({ calm, max, upload }) {
           "Left stick to walk, right stick to turn",
           "Point at the floor and press to jump there",
           "Point at a piece and press the trigger to open it",
-          "The menu button stays on your right",
+          "The menu button stays in front of you",
           "On a computer: W A S D to walk, drag to look around, click to open",
         ].reduce((y, line) => wrap(ctx, line, 0, y, 1380, 70) + 40, 270);
       }),
@@ -521,12 +524,17 @@ export function createWorld({ calm, max, upload }) {
     furnish(wing, kit, list, (i, spec) => {
       const work = add(i, spec);
       if (work.model) lights.push({ work, spec, hit: arts[arts.length - 1] });
+      if (spec.seat) cabin = { work, ...createCockpit({ seat: spec.seat, image: work.images[0], materials, keep, writing, calm }) };
       return work;
     });
     kit.add("floor", sector(frame, 0, radius + 1.1, 0, full, 0), null, look.ground);
 
     const built = finish(kit, loads[wing]);
     const { group } = built;
+    if (cabin && cabin.work.wing === wing) {
+      group.add(cabin.group);
+      loads[wing].push(cabin);
+    }
     const labels = new THREE.Mesh(mergeGeometries(plates), keep(new THREE.MeshBasicMaterial({ map: atlas, toneMapped: false })));
     group.add(labels);
 
@@ -650,11 +658,11 @@ export function createWorld({ calm, max, upload }) {
     });
   };
 
-  const fill = { drone: 2.2, robot: 0.6, "car-game": 0.8, "glass-perfume": 0.2 };
+  const fill = { drone: 2.2, robot: 0.6, "glass-perfume": 0.2 };
   const placeModel = (table, model) => {
     model.traverse((node) => {
       if (!node.isMesh) return;
-      if (node.material.isMeshPhysicalMaterial) {
+      if (node.material.isMeshPhysicalMaterial && !node.material.userData.shine) {
         const old = node.material;
         node.material = new THREE.MeshStandardMaterial({
           color: old.color,
@@ -671,8 +679,9 @@ export function createWorld({ calm, max, upload }) {
       }
       [node.material].flat().forEach((material) => {
         keep(material);
-        material.envMap = scene.environment;
-        material.envMapIntensity = fill[table.work.slug] || 0.42;
+        const { shine } = material.userData;
+        material.envMap = shine ? studioTexture : scene.environment;
+        material.envMapIntensity = shine || fill[table.work.slug] || 0.42;
         if (material.map) keep(material.map);
       });
     });
@@ -691,7 +700,7 @@ export function createWorld({ calm, max, upload }) {
     onReady();
     const loader = new GLTFLoader();
     const jobs = [
-      ...loads.flat().map((item) => () => picture(item)),
+      ...loads.flat().map((item) => () => (item.load ? item.load() : picture(item))),
       ...tables.map((table) => async () => {
         const gltf = await loader.loadAsync(table.source).catch(() => null);
         if (gltf && alive) placeModel(table, gltf.scene);
@@ -718,6 +727,7 @@ export function createWorld({ calm, max, upload }) {
 
   let active = null;
   const update = (time) => {
+    cabin.update(time);
     tables.forEach((table) => {
       if (!calm) table.turn.rotation.y += time * 0.28;
       table.turn.scale.setScalar(table.turn.scale.x + (table.size - table.turn.scale.x) * 0.15);
@@ -753,9 +763,11 @@ export function createWorld({ calm, max, upload }) {
 
   return {
     scene,
+    museum,
     floor,
     solids,
     arts,
+    cabin,
     introLength,
     loadArt,
     write,

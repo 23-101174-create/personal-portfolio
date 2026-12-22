@@ -99,111 +99,141 @@ const card = (ctx, x, y, w, h, r = 36) => {
   ctx.stroke();
 };
 
-export function createMenuButton(state) {
-  const panel = createPanel(0.17, 0.062, 512, true);
-  panel.draw = ({ ctx, w, h, button, area }) => {
-    area({ x: 0, y: 0, w, h });
-    button("open", 6, 6, w - 12, h - 12, "", { on: true });
-    const lit = panel.hover === "open" || panel.press === "open";
-    ctx.fillStyle = lit ? colors.bg : colors.cream;
+export const menuSize = { button: { w: 0.2, h: 0.073 }, bar: { w: 0.98, h: 0.224 } };
+const barPixels = 2048;
+const perMeter = barPixels / menuSize.bar.w;
+const pill = { w: menuSize.button.w * perMeter, h: menuSize.button.h * perMeter };
+
+const pillLabel = (ctx, x, y, lit, text, note, bars) => {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(pill.w / 512, pill.w / 512);
+  ctx.fillStyle = lit ? colors.bg : colors.cream;
+  if (bars) {
     [0, 1, 2].forEach((i) => {
       rounded(ctx, 70, 66 + i * 24, 62, 9, 5);
       ctx.fill();
     });
-    ctx.font = `400 74px ${display}`;
-    ctx.textBaseline = "middle";
-    ctx.fillText("MENU", 172, h / 2 - (state.location ? 14 : 0));
-    ctx.font = `600 27px ${body}`;
-    ctx.fillText(state.location, 174, h / 2 + 46, 290);
-    ctx.textBaseline = "alphabetic";
+  } else {
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = ctx.fillStyle;
+    ctx.beginPath();
+    ctx.moveTo(78, 71);
+    ctx.lineTo(124, 117);
+    ctx.moveTo(124, 71);
+    ctx.lineTo(78, 117);
+    ctx.stroke();
+  }
+  ctx.font = `400 74px ${display}`;
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, 172, 80);
+  ctx.font = `600 27px ${body}`;
+  ctx.fillText(note, 174, 140, 290);
+  ctx.textBaseline = "alphabetic";
+  ctx.restore();
+};
+
+export function createMenuButton(state) {
+  const panel = createPanel(menuSize.button.w, menuSize.button.h, 512, true);
+  panel.draw = ({ ctx, w, h, button, area }) => {
+    area({ x: 0, y: 0, w, h });
+    button("open", 6, 6, w - 12, h - 12, "", { on: true });
+    ctx.save();
+    ctx.scale(512 / pill.w, 512 / pill.w);
+    pillLabel(ctx, 0, 0, panel.hover === "open" || panel.press === "open", "MENU", state.location, true);
+    ctx.restore();
   };
   panel.redraw();
   return panel;
 }
 
 export function createMenu(state) {
-  const panel = createPanel(0.36, 0.585, 640, true);
+  const panel = createPanel(menuSize.bar.w, menuSize.bar.h, barPixels, true);
+
+  const items = () => {
+    if (state.view === "places") {
+      return [
+        ["go-hall", "Welcome", "hall", state.location === "Welcome hall"],
+        ...wings.map((wing) => [`go-${wing.wing}`, wing.name, `${wing.works.length} pieces`, state.location === wing.name]),
+        ["back", "‹  Back", ""],
+      ];
+    }
+    if (state.view === "controls") {
+      return [
+        ["speed", "Walking speed", ["Slow", "Normal", "Fast"][state.speed]],
+        ["turn", "Turn step", `${state.turn}°`],
+        ["vignette", "Comfort vignette", state.vignette ? "On" : "Off", state.vignette],
+        ["back", "‹  Back", ""],
+      ];
+    }
+    return [
+      ["home", "Exhibition", "home"],
+      ["explore", "Explore", "projects"],
+      ["places", "Categories", "›"],
+      ["sound", "Sound", state.sound ? "On" : "Off", state.sound],
+      ["controls", "Controls", "›"],
+      ["reset", "Reset", "position"],
+      ["portfolio", "Portfolio", "home"],
+      ["exit", state.presenting ? "Exit VR" : "Leave", state.presenting ? "" : "the exhibition", true],
+    ];
+  };
 
   panel.draw = ({ ctx, w, h, button, area }) => {
     const p = state.opening;
     if (p <= 0) return;
-    ctx.globalAlpha = p;
-    area({ x: 0, y: 0, w, h });
-    card(ctx, 4, 4, w - 8, h - 8);
-    const shift = (1 - p) * 24;
-    ctx.fillStyle = "rgba(241,211,223,0.75)";
-    ctx.font = `600 22px ${body}`;
-    ctx.fillText("You are in", 38, 66 + shift);
-    ctx.fillStyle = colors.cream;
-    ctx.font = `400 50px ${display}`;
-    ctx.fillText(state.location.toUpperCase(), 38, 126 + shift, 410);
-    button("close", 470, 48, 140, 70, "Close", { size: 26, align: "center" });
+    const cardW = pill.w + (w - 8 - pill.w) * p;
+    const cardH = pill.h + (h - 8 - pill.h) * p;
+    const left = (w - cardW) / 2;
+    const top = h - 4 - cardH;
+    area({ x: left, y: top, w: cardW, h: cardH });
+    ctx.save();
+    card(ctx, left, top, cardW, cardH, 58);
+    ctx.clip();
+    ctx.globalAlpha = Math.max(0, p * 2 - 1);
 
-    const title = (text) => {
-      ctx.fillStyle = colors.milkshake;
-      ctx.font = `400 42px ${display}`;
-      ctx.fillText(text, 38, 222 + shift);
-    };
-
-    const rows = (list, from, step = 98, tall = 84) =>
-      list.forEach(([id, label, extra], i) =>
-        button(id, 30, from + i * step + shift * (i + 1) * 0.4, w - 60, tall, label, { size: 32, ...extra }),
-      );
-
-    if (state.view === "main") {
-      rows(
-        [
-          ["home", "Exhibition home"],
-          ["explore", "Explore projects"],
-          ["places", "Categories  ›"],
-          ["sound", `Sound: ${state.sound ? "on" : "off"}`, { on: state.sound }],
-          ["controls", "Controls  ›"],
-          ["reset", "Reset position"],
-          ["portfolio", "Portfolio home"],
-          ["exit", state.presenting ? "Exit VR" : "Leave the exhibition", { on: true }],
-        ],
-        176,
-        104,
-        90,
-      );
-    }
-
-    if (state.view === "places") {
-      title("CATEGORIES");
-      rows(
-        [
-          ["go-hall", "Welcome hall", { on: state.location === "Welcome hall" }],
-          ...wings.map((wing) => [
-            `go-${wing.wing}`,
-            `${wing.name}  ·  ${wing.works.length}`,
-            { on: state.location === wing.name },
-          ]),
-          ["back", "‹  Back"],
-        ],
-        264,
-      );
-    }
-
+    const pad = 26;
+    const gap = 14;
+    const tall = 246;
+    let start = pad;
     if (state.view === "controls") {
-      title("CONTROLS");
+      start = 890;
       ctx.fillStyle = colors.sorbet;
-      ctx.font = `400 25px ${body}`;
+      ctx.font = `400 34px ${body}`;
       const lines = state.presenting
         ? ["Left stick: walk", "Right stick: turn", "Trigger: choose, or jump to a spot on the floor", "B or Y: open or close this menu"]
         : ["W A S D or arrows: walk and turn", "Drag: look around", "Click: open a piece or walk there", "M: menu   ·   Esc: close"];
-      lines.forEach((line, i) => ctx.fillText(line, 38, 276 + i * 38 + shift, w - 76));
-      const speed = ["Slow", "Normal", "Fast"][state.speed];
-      rows(
-        [
-          ["speed", `Walking speed: ${speed}`],
-          ["turn", `Turn step: ${state.turn}°`],
-          ["vignette", `Comfort vignette: ${state.vignette ? "on" : "off"}`, { on: state.vignette }],
-          ["back", "‹  Back"],
-        ],
-        440,
-      );
+      lines.forEach((line, i) => ctx.fillText(line, 56, 84 + i * 57, 800));
     }
+
+    const list = items();
+    const wide = (w - pad - start - gap * (list.length - 1)) / list.length;
+    list.forEach(([id, label, note, on], i) => {
+      const x = start + i * (wide + gap);
+      button(id, x, pad, wide, tall, "", { on, r: 38 });
+      const lit = panel.hover === id || panel.press === id;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = lit ? colors.bg : on ? colors.cream : colors.sorbet;
+      ctx.font = `600 40px ${body}`;
+      ctx.fillText(label, x + wide / 2, pad + tall / 2 - (note ? 24 : 0), wide - 24);
+      if (note) ctx.fillText(note, x + wide / 2, pad + tall / 2 + 28, wide - 24);
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+    });
+
+    ctx.fillStyle = "rgba(241,211,223,0.75)";
+    ctx.font = `600 28px ${body}`;
+    ctx.fillText("You are in", 56, h - 106);
+    ctx.fillStyle = colors.cream;
+    ctx.font = `400 54px ${display}`;
+    ctx.fillText(state.location.toUpperCase(), 56, h - 44, 660);
     ctx.globalAlpha = 1;
+    const x = (w - pill.w) / 2;
+    const y = h - pill.h;
+    button("close", x + 5, y + 5, pill.w - 10, pill.h - 24, "", { on: true });
+    pillLabel(ctx, x, y - 7, panel.hover === "close" || panel.press === "close", "CLOSE", "Hide the options", false);
+    ctx.restore();
   };
 
   panel.redraw();
@@ -214,17 +244,17 @@ export function createLabel() {
   const panel = createPanel(0.62, 0.15, 1024);
   panel.mesh.renderOrder = 28;
   panel.mesh.material.depthTest = false;
-  panel.show = (work) => {
+  panel.show = (title, note) => {
     panel.draw = ({ ctx, w, h }) => {
       rounded(ctx, 0, 0, w, h, 40);
       ctx.fillStyle = colors.bg;
       ctx.fill();
       ctx.fillStyle = colors.milkshake;
       ctx.font = `400 74px ${display}`;
-      ctx.fillText(work.title.toUpperCase(), 44, 104, w - 88);
+      ctx.fillText(title.toUpperCase(), 44, 104, w - 88);
       ctx.font = `600 36px ${body}`;
       ctx.fillStyle = colors.sorbet;
-      ctx.fillText(`${work.category}   ·   press to open`, 46, 178, w - 92);
+      ctx.fillText(note, 46, 178, w - 92);
     };
     panel.redraw();
   };
@@ -236,6 +266,23 @@ export function createSkip() {
   panel.draw = ({ button, area }) => {
     area({ x: 0, y: 0, w: 512, h: 128 });
     button("skip", 6, 6, 500, 116, "Skip intro", { size: 40, align: "center" });
+  };
+  panel.redraw();
+  return panel;
+}
+
+export function createExitButton() {
+  const panel = createPanel(0.23, menuSize.button.h, 640, true);
+  panel.draw = ({ ctx, w, h, button, area }) => {
+    area({ x: 0, y: 0, w, h });
+    button("get-up", 6, 6, w - 12, h - 12, "", { on: true });
+    ctx.fillStyle = panel.hover === "get-up" || panel.press === "get-up" ? colors.bg : colors.cream;
+    ctx.font = `400 84px ${display}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("EXIT COCKPIT", w / 2, h / 2 + 6);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
   };
   panel.redraw();
   return panel;

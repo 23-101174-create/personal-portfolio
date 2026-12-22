@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { arcWall, cheek, matrix, sector, strip } from "./bake";
 import { addBlocker, hallFrames, halls } from "./plan";
-import { at, cashMachine, cockpit, iphone, laptop, metals, monitor, sheet, slab, tablet, television, watch } from "./devices";
+import { at, cashMachine, iphone, laptop, metals, monitor, sheet, slab, tablet, television, watch } from "./devices";
 import { colors } from "./paint";
 import candies from "../../assets/vr/mimix-print.webp";
 import salonPink from "../../assets/vr/salon-a-logo.webp";
@@ -270,15 +270,13 @@ const screensRoom = {
     });
 
     const drive = frame.at(car, 7.45);
-    kit.add("baked", new THREE.CylinderGeometry(1.25, 1.3, 0.12, 64, 1, true), matrix(drive.x, 0.06, drive.z), tone.night);
-    kit.add("baked", new THREE.CircleGeometry(1.25, 64), matrix(drive.x, 0.12, drive.z, 0, -Math.PI / 2), tone.cocoa);
-    kit.add("glow", new THREE.TorusGeometry(1.27, 0.012, 6, 96), matrix(drive.x, 0.115, drive.z, 0, Math.PI / 2), "#ffc4dd");
-    kit.mark(drive.x, drive.z, 1.3);
-    addBlocker(drive.x, drive.z, 1.25);
+    kit.add("baked", new THREE.CylinderGeometry(1.42, 1.47, 0.12, 72, 1, true), matrix(drive.x, 0.06, drive.z), tone.night);
+    kit.add("baked", new THREE.CircleGeometry(1.42, 72), matrix(drive.x, 0.12, drive.z, 0, -Math.PI / 2), tone.cocoa);
+    kit.add("glow", new THREE.TorusGeometry(1.44, 0.012, 6, 110), matrix(drive.x, 0.115, drive.z, 0, Math.PI / 2), "#ffc4dd");
+    kit.mark(drive.x, drive.z, 1.47);
+    addBlocker(drive.x, drive.z, 1.42);
     const seat = face(frame, car, 7.55, 0.12);
-    cockpit(kit, seat, shots(9)[0]);
-    [-0.7, 0.7].forEach((x) => kit.add("satin", slab(0.1, 0.6, 0.4, 0.03), at(seat, x, 0.31, -0.1), tone.night));
-    add(9, { phi: car, r: 7.45, y: 1.15, w: 2.1, h: 1.5, d: 1, ring: 1.42, plaque: at(face(frame, car, 6.1, 0.62), 0, 0, 0, 0, -0.5), leg: 0.6 });
+    add(9, { seat, phi: car, r: 7.5, y: 0.78, w: 2.05, h: 1.4, d: 1.7, ring: 1.6, ringAt: 7.45, plaque: at(face(frame, car, 6.05, 0.62), -0.85, 0, 0, -0.25, -0.5), leg: 0.6 });
 
     cashMachine(kit, face(frame, atm, 8.98, 0.02), shots(10)[0]);
     const machine = frame.at(atm, 8.9);

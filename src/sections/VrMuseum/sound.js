@@ -145,6 +145,36 @@ export function createSound() {
       note(523.25, 0.45, 0.04);
       note(698.46, 0.6, 0.035, "sine", 0.09);
     },
+    engine() {
+      if (!ctx || !on || ctx.state !== "running") return;
+      const now = ctx.currentTime;
+      const out = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(140, now);
+      filter.frequency.linearRampToValueAtTime(420, now + 0.7);
+      filter.frequency.linearRampToValueAtTime(170, now + 2);
+      out.gain.setValueAtTime(0.0001, now);
+      out.gain.linearRampToValueAtTime(0.05, now + 0.35);
+      out.gain.linearRampToValueAtTime(0.13, now + 0.75);
+      out.gain.linearRampToValueAtTime(0.05, now + 1.9);
+      out.gain.linearRampToValueAtTime(0.0001, now + 4.6);
+      filter.connect(out).connect(main);
+      [
+        [1, "sawtooth"],
+        [1.505, "triangle"],
+        [2.01, "sawtooth"],
+      ].forEach(([step, type]) => {
+        const osc = ctx.createOscillator();
+        osc.type = type;
+        osc.frequency.setValueAtTime(26 * step, now);
+        osc.frequency.linearRampToValueAtTime(74 * step, now + 0.75);
+        osc.frequency.linearRampToValueAtTime(41 * step, now + 1.9);
+        osc.connect(filter);
+        osc.start(now);
+        osc.stop(now + 4.7);
+      });
+    },
     pause() {
       if (!ctx) return;
       const now = ctx;

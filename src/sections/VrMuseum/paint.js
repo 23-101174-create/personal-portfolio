@@ -183,3 +183,30 @@ export const vignetteTexture = paint(512, 512, (ctx) => {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 512, 512);
 });
+
+export const studioTexture = paint(1024, 512, (ctx, w, h) => {
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, "#2a1f22");
+  g.addColorStop(0.3, "#2c1f22");
+  g.addColorStop(0.49, "#66545a");
+  g.addColorStop(0.52, "#1a1011");
+  g.addColorStop(1, "#0b0707");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  ctx.filter = "blur(4px)";
+  ctx.fillStyle = "#ffffff";
+  [
+    [0, 84, 340, 22, 0.8],
+    [512, 84, 340, 22, 0.8],
+    [60, 150, 150, 46, 1],
+    [316, 150, 150, 46, 0.7],
+    [572, 150, 150, 46, 1],
+    [828, 150, 150, 46, 0.7],
+    [150, 214, 230, 22, 0.55],
+    [660, 214, 230, 22, 0.55],
+  ].forEach(([x, y, width, height, alpha]) => {
+    ctx.globalAlpha = alpha;
+    ctx.fillRect(x, y, width, height);
+  });
+});
+studioTexture.mapping = THREE.EquirectangularReflectionMapping;

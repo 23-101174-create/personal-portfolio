@@ -11,6 +11,12 @@ import mono1 from "../../assets/vr/salon-b-1.webp";
 import mono2 from "../../assets/vr/salon-b-2.webp";
 import mono3 from "../../assets/vr/salon-b-3.webp";
 import mono4 from "../../assets/vr/salon-b-4.webp";
+import car1 from "../../assets/vr/car-view-1.webp";
+import car2 from "../../assets/vr/car-view-2.webp";
+import car3 from "../../assets/vr/car-view-3.webp";
+import car4 from "../../assets/vr/car-view-4.webp";
+import car5 from "../../assets/vr/car-view-5.webp";
+import car6 from "../../assets/vr/car-view-6.webp";
 import robot from "../../assets/models/robot.glb";
 import drone from "../../assets/models/drone.glb";
 import car from "../../assets/models/car-game.glb";
@@ -34,7 +40,27 @@ const stationery = ([cards, letter, envelope, large]) => [
   { src: large, width: 1400, height: 933, caption: "Large envelopes" },
 ];
 
+const carViews = [
+  [car1, "Front three-quarter view"],
+  [car2, "Rear three-quarter view"],
+  [car3, "Side profile"],
+  [car4, "Front, headlights on"],
+  [car5, "Rear, taillights on"],
+  [car6, "View from above"],
+].map(([src, view]) => ({ src, width: 1600, height: 900, caption: `VR exhibition model   ·   ${view}` }));
+
+const roles = {
+  "car-game":
+    "For the original game car, I modelled it, set up its materials and lights and rendered it in Blender.",
+};
+
+const overviews = {
+  "car-game":
+    "The sports car model made for this VR exhibition, rendered from six angles. My original low-poly car, modelled in Blender for a 3D car game, is on my portfolio.",
+};
+
 const sharper = {
+  "car-game": carViews,
   "beauty-salon-business-cards": stationery([cards2, cards1, cards3, cards4]),
   "beauty-salon-card-mockup": stationery([mono2, mono1, mono3, mono4]),
 };
@@ -72,7 +98,7 @@ const order = {
     "grills-and-casseroles",
     "macan-restaurant",
   ],
-  "3D Modeling & Art": ["drone", "glass-perfume", "robot", "exhibition-booth", "game-house", "car-game"],
+  "3D Modeling & Art": ["drone", "glass-perfume", "robot", "exhibition-booth", "car-game", "game-house"],
 };
 
 const mainOf = (project) =>
@@ -102,8 +128,8 @@ const fromPortfolio = (project) => {
     flat: { src: project.src, width: project.width, height: project.height },
     main: { src, width, height },
     images,
-    overview: info.intro || project.description || "",
-    role: info.role || "",
+    overview: overviews[project.slug] || info.intro || project.description || "",
+    role: roles[project.slug] || info.role || "",
     tools: (info.tools || []).map((key) => tools[key]?.name).filter(Boolean),
     facts: (info.facts || []).slice(0, 3),
   };

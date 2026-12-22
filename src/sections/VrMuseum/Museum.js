@@ -17,7 +17,7 @@ function Museum() {
   const museum = useRef(null);
   const [ready, setReady] = useState(false);
   const [support, setSupport] = useState("checking");
-  const [view, setView] = useState({ phase: "idle", location: "Welcome hall", sound: true, presenting: false });
+  const [view, setView] = useState({ phase: "idle", location: "Welcome hall", sound: true, presenting: false, seated: false });
   const [work, setWork] = useState(null);
   const [image, setImage] = useState(0);
   const [menu, setMenu] = useState(false);
@@ -35,7 +35,13 @@ function Museum() {
       hooks: {
         onReady: () => alive && setReady(true),
         onState: (next) => {
-          setView({ phase: next.phase, location: next.location, sound: next.sound, presenting: next.presenting });
+          setView({
+            phase: next.phase,
+            location: next.location,
+            sound: next.sound,
+            presenting: next.presenting,
+            seated: next.seated,
+          });
           if ("work" in next) {
             setWork(next.work);
             setImage(0);
@@ -148,7 +154,7 @@ function Museum() {
         <dl className="vrm-keys">
           <div>
             <dt>In VR</dt>
-            <dd>Left stick walks, right stick turns, trigger chooses. The menu button stays on your right.</dd>
+            <dd>Left stick walks, right stick turns, trigger chooses. The menu button stays in front of you, at the bottom of your view.</dd>
           </div>
           <div>
             <dt>{flat ? "On this screen" : "On desktop"}</dt>
@@ -168,12 +174,20 @@ function Museum() {
       )}
 
       {view.phase === "explore" && !view.presenting && !flat && (
-        <p className="vrm-hint">W A S D to walk · drag to look · click to open</p>
+        <p className="vrm-hint">
+          {view.seated ? "Drag to look · click START · Esc to get out" : "W A S D to walk · drag to look · click to open"}
+        </p>
       )}
 
       {view.phase === "explore" && !view.presenting && flat && (
         <div className="vrm-bar">
-          <p>{view.location}</p>
+          {view.seated ? (
+            <button type="button" className="vrm-menu-btn" onClick={() => act("get-up")}>
+              Exit Cockpit
+            </button>
+          ) : (
+            <p>{view.location}</p>
+          )}
           <button type="button" className="vrm-menu-btn" onClick={() => setMenu(!menu)} aria-expanded={menu}>
             {menu ? "Close" : "Menu"}
           </button>
