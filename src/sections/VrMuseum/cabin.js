@@ -21,7 +21,7 @@ const grainTexture = () => {
         for (let i = -1; i < 2; i++) {
           const col = Math.floor(x / 16) + i;
           const row = Math.floor(y / 16) + j;
-          cells[((row + 16) % 16) * 16 + ((col + 16) % 16)].forEach(([a, b]) => {
+          for (const [a, b] of cells[((row + 16) % 16) * 16 + ((col + 16) % 16)]) {
             const dx = a + (col < 0 ? -size : col > 15 ? size : 0) - x;
             const dy = b + (row < 0 ? -size : row > 15 ? size : 0) - y;
             const gap = Math.hypot(dx, dy);
@@ -29,7 +29,7 @@ const grainTexture = () => {
               second = first;
               first = gap;
             } else if (gap < second) second = gap;
-          });
+          }
         }
       }
       high[y * size + x] = Math.min(1, (second - first) / 3.5);
