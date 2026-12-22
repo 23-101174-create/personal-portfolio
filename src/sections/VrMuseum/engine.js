@@ -743,8 +743,8 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
     camera.getWorldPosition(head.position);
     camera.getWorldQuaternion(head.quaternion);
     if (renderer.xr.isPresenting) {
-      low += ((state.seated ? 3 : boardOpen ? 1 : 0) - low) * 0.15;
-      placeMenu(0.85, -0.3 - low * 0.1, 1, 0.3);
+      low += ((state.seated ? 0.09 : boardOpen ? 0.1 : 0) - low) * 0.15;
+      placeMenu(0.85, -0.46 - low, 1, 0.3);
       skip.mesh.position.set(0, -0.15, -0.9);
       skip.mesh.visible = state.phase === "intro" && !state.open && state.opening <= 0;
     } else {
