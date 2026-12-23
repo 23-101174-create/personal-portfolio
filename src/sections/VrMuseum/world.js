@@ -2,11 +2,13 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { addBlocker, blockers, doorHeight, hallFrames, halls, hubFrame, hubHeight, hubRadius, lane, laneFrames, wingAngles } from "./plan";
-import { arcWall, createKit, matrix, prepare, ringStrip, sector, strip } from "./bake";
+import { arcWall, cheek, createKit, matrix, prepare, ringStrip, sector, strip } from "./bake";
 import { at, metals, slab } from "./devices";
 import { face, furnish, roomLamps, roomLooks, roomPlan, tone, wall } from "./rooms";
 import { createCockpit } from "./cockpit";
-import { createOrbit, orbitRings } from "./orbit";
+import { createBorder, createCircle, drawFeet, runners, viewMarks } from "./floor";
+import { createPortals } from "./portals";
+import { createReveal, starGeometry } from "./reveal";
 import { wings } from "./exhibit";
 import {
   body,
@@ -14,11 +16,8 @@ import {
   display,
   glowTexture,
   loadImage,
-  logoRatio,
-  logoTexture,
   makeCanvas,
   plasterTexture,
-  ringTexture,
   shadowTexture,
   studioTexture,
   toTexture,
@@ -29,6 +28,23 @@ const full = Math.PI * 2;
 const hubGap = Math.asin(lane / hubRadius);
 const hubLook = { wall: tone.cocoa, ground: tone.cocoa, roof: tone.night, wash: { top: 0.7, low: 0.26, height: hubHeight } };
 const glowTone = "#ffd3e4";
+const rings = [4.7, 3.9, 3.1, 2.3];
+const start = "vec2(0.0, -6.4)";
+
+const dawn = (material, reach) => {
+  if (Object.prototype.hasOwnProperty.call(material, "onBeforeCompile") || !(material.isMeshBasicMaterial || material.isMeshStandardMaterial)) return;
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.reach = reach;
+    shader.vertexShader = `varying float vFar;\n${shader.vertexShader.replace(
+      "#include <project_vertex>",
+      `#include <project_vertex>\nvFar = distance((modelMatrix * vec4(transformed, 1.0)).xz, ${start});`,
+    )}`;
+    shader.fragmentShader = `uniform float reach;\nvarying float vFar;\n${shader.fragmentShader.replace(
+      "#include <dithering_fragment>",
+      "#include <dithering_fragment>\ngl_FragColor.rgb *= smoothstep(vFar - 0.4, vFar + 3.6, reach);",
+    )}`;
+  };
+};
 
 const coneShader = {
   vertexShader: `
@@ -78,10 +94,10 @@ export function createWorld({ calm, max, upload }) {
       new THREE.MeshBasicMaterial({ vertexColors: true, map: plasterTexture, dithering: true, transparent: true, opacity: 0.92 }),
     ),
     satin: keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.05, side: THREE.DoubleSide })),
+    poster: keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 })),
     metal: keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.85 })),
     gloss: keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.08, metalness: 0.3 })),
     glow: keep(new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false })),
-    mirror: keep(new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: THREE.BackSide })),
     shadow: keep(new THREE.MeshBasicMaterial({ map: shadowTexture, ...soft })),
   };
 
@@ -130,11 +146,15 @@ export function createWorld({ calm, max, upload }) {
   const loads = [[], [], [], [], []];
 
   const finish = (kit, home) => {
-    const { group, parts, screens } = kit.build(materials);
+    const { group, screens, murals } = kit.build(materials);
     group.traverse((node) => {
       node.matrixAutoUpdate = false;
     });
-    if (parts.mirror) parts.mirror.updateMatrix();
+    murals.forEach(({ w, h, place, draw }) => {
+      const wide = max > 700 ? 1280 : 768;
+      const mesh = board(group, writing(wide, Math.round((wide * h) / w), draw), w, h, place);
+      mesh.matrixAutoUpdate = false;
+    });
     const sets = new Map();
     screens.forEach((item) => {
       const key = `${item.src}|${item.lit ? 1 : 0}`;
@@ -158,34 +178,48 @@ export function createWorld({ calm, max, upload }) {
       home.push({ src, material });
     });
     museum.add(group);
-    return { group, mirror: parts.mirror };
+    return { group };
   };
 
-  const focus = new THREE.Group();
-  const focusRing = new THREE.Mesh(
-    new THREE.RingGeometry(0.94, 1, 72),
-    keep(new THREE.MeshBasicMaterial({ color: colors.sorbet, toneMapped: false, opacity: 0, ...soft })),
-  );
-  const focusGlow = new THREE.Mesh(
-    new THREE.PlaneGeometry(3.4, 3.4),
-    keep(
-      new THREE.MeshBasicMaterial({
-        map: glowTexture,
-        color: colors.milkshake,
-        toneMapped: false,
-        opacity: 0,
-        blending: THREE.AdditiveBlending,
-        ...soft,
-      }),
-    ),
-  );
-  [focusRing, focusGlow].forEach((mesh, i) => {
-    mesh.rotation.x = -Math.PI / 2;
-    mesh.position.y = 0.02 - i * 0.004;
-    mesh.renderOrder = 2;
-    focus.add(mesh);
-  });
-  museum.add(focus);
+  const reveal = createReveal({ calm, keep });
+  museum.add(reveal.group);
+
+  const dimensional = (text, size, depth = 0.12, ink = colors.cream, side = tone.wine) => {
+    const ctx = makeCanvas(8, 8).getContext("2d");
+    ctx.font = `400 100px ${display}`;
+    const wide = (Math.max(1.5, ctx.measureText(text).width / 100 + 0.12) * size) / 0.9;
+    const high = (size * 1.3) / 0.9;
+    const texture = writing(Math.min(2048, Math.round(wide * 420)), Math.round((Math.min(2048, wide * 420) * high) / wide), (pen, w, h) => {
+      pen.textAlign = "center";
+      pen.textBaseline = "middle";
+      pen.fillStyle = "#ffffff";
+      pen.font = `400 ${(size / 0.9 / high) * h}px ${display}`;
+      pen.fillText(text, w / 2, h * 0.54, w * 0.98);
+    });
+    const steps = 9;
+    const list = [];
+    for (let i = 0; i < steps; i++) {
+      const plane = prepare(new THREE.PlaneGeometry(wide, high), matrix(0, 0, (depth * i) / (steps - 1)));
+      const shade = new THREE.Color(i === steps - 1 ? ink : side);
+      const values = [];
+      for (let j = 0; j < plane.attributes.position.count; j++) values.push(shade.r, shade.g, shade.b);
+      plane.setAttribute("color", new THREE.Float32BufferAttribute(values, 3));
+      list.push(plane);
+    }
+    return new THREE.Mesh(
+      mergeGeometries(list),
+      keep(new THREE.MeshBasicMaterial({ map: texture, vertexColors: true, alphaTest: 0.5, alphaToCoverage: true, toneMapped: false })),
+    );
+  };
+
+  const views = [];
+  const border = createBorder(reveal.reach);
+  keep(border.material);
+  border.updateMatrix();
+  museum.add(border);
+  const circle = createCircle();
+  keep(circle.material);
+  museum.add(circle);
 
   const hub = () => {
     const doors = wingAngles.map((phi) => ({ phi, half: hubGap, top: doorHeight }));
@@ -216,18 +250,27 @@ export function createWorld({ calm, max, upload }) {
     );
     [0.53, 5.22].forEach((y) => kit.add("glow", strip(hubFrame, hubRadius - 0.08, -0.43, 0.43, y, 0.016), null, "#ffc4dd"));
 
-    for (let phi = Math.PI / 4; phi < Math.PI / 4 + full; phi += Math.PI / 2) {
-      [-1, 1].forEach((side) => {
-        const spot = hubFrame.at(phi + side * (hubGap + 0.085), hubRadius - 0.42);
-        kit.add("baked", new THREE.CylinderGeometry(0.2, 0.22, hubHeight, 28, 26, true), matrix(spot.x, hubHeight / 2, spot.z), tone.milkshake, { top: 0.6, low: 0.45, height: hubHeight });
-        kit.add("satin", new THREE.CylinderGeometry(0.28, 0.3, 0.12, 36), matrix(spot.x, 0.06, spot.z), metals.brass);
-        kit.add("satin", new THREE.CylinderGeometry(0.29, 0.25, 0.14, 36), matrix(spot.x, hubHeight - 0.07, spot.z), metals.brass);
-        kit.add("glow", new THREE.TorusGeometry(0.245, 0.012, 6, 48), matrix(spot.x, 0.14, spot.z, 0, Math.PI / 2), glowTone);
-        kit.add("glow", new THREE.TorusGeometry(0.235, 0.012, 6, 48), matrix(spot.x, hubHeight - 0.16, spot.z, 0, Math.PI / 2), glowTone);
-        kit.mark(spot.x, spot.z, 0.26);
-        addBlocker(spot.x, spot.z, 0.28);
-      });
-    }
+    const tier = (r0, r1, half, y0, y1, color, wash = null) => {
+      kit.add("baked", sector(hubFrame, r0, r1, -half, half, y1), null, color);
+      kit.add("baked", arcWall(hubFrame, r0, -half, half, y0, y1), null, color, wash);
+      [-1, 1].forEach((side) => kit.add("baked", cheek(hubFrame, side * half, r0, r1, y0, y1, side), null, color));
+    };
+    tier(5.98, 7.34, 0.375, 0, 0.14, tone.night);
+    tier(6.14, 7.34, 0.362, 0.14, 1.06, "#8b2742", { top: 0.3, low: 0.3, height: 1.06 });
+    tier(6.02, 7.34, 0.37, 1.06, 1.16, tone.milkshake);
+    kit.add("baked", sector(hubFrame, 6.02, 6.2, -0.37, 0.37, 1.06, -1), null, tone.night);
+    kit.add("glow", strip(hubFrame, 6.1, -0.355, 0.355, 1.05, 0.01), null, "#ffc4dd");
+
+    const crest = face(hubFrame, 0, hubRadius - 0.36, 3.75);
+    [
+      [3.5, 0, "#8f2a46"],
+      [2.8, 0.09, "#a5385a"],
+    ].forEach(([size, z, color]) => kit.add("poster", starGeometry(size, 0.1), at(crest, 0, 0, z), color));
+    [
+      [3.6, 6.72, tone.wine],
+      [3.05, 6.6, tone.milkshake],
+      [2.3, 6.5, colors.cream],
+    ].forEach(([size, y, color], i) => kit.add(i === 2 ? "glow" : "poster", starGeometry(size, 0.09), matrix(0, y, 0, 0, Math.PI / 2), color));
 
     sides.forEach((phi) => {
       const from = phi - 0.22;
@@ -251,66 +294,79 @@ export function createWorld({ calm, max, upload }) {
       });
     });
 
-    const inner = orbitRings[orbitRings.length - 1] - 0.35;
-    const steps = [hubRadius + 0.3, ...orbitRings.map((r) => r - 0.12), inner];
+    const inner = rings[rings.length - 1] - 0.35;
+    const steps = [hubRadius + 0.3, ...rings.map((r) => r - 0.12), inner];
     steps.slice(0, -1).forEach((r, i) => {
       const y = hubHeight + i * 0.16;
       kit.add("baked", sector(hubFrame, Math.max(steps[i + 1], 0.01), r, 0, full, y, -1), null, i % 2 ? tone.cocoa : hubLook.roof, null);
       kit.add("baked", arcWall(hubFrame, steps[i + 1], 0, full, y, y + 0.16), null, tone.milkshake, { top: 0.6, low: 0, height: y + 0.1 });
     });
     kit.add("baked", sector(hubFrame, 0, inner, 0, full, hubHeight + 0.8, -1), null, tone.sorbet, { top: 0.6, low: 0, height: 7 });
-    orbitRings.forEach((r, i) => kit.add("glow", ringStrip(hubFrame, r, hubHeight + i * 0.16 - 0.03, 0.02), null, glowTone));
+    rings.forEach((r, i) => kit.add("glow", ringStrip(hubFrame, r, hubHeight + i * 0.16 - 0.03, 0.02), null, glowTone));
     kit.add("floor", sector(hubFrame, 0, hubRadius + 0.7, 0, full, 0), null, hubLook.ground);
-    kit.add("satin", sector(hubFrame, 2.36, 2.4, 0, full, 0.004), null, metals.brass);
-    kit.add("satin", sector(hubFrame, 5.5, 5.53, 0, full, 0.004), null, metals.brass);
-    kit.add("glow", strip(hubFrame, hubRadius - 0.03, -hubGap * 2, hubGap * 2, 0.03, 0.01), null, glowTone);
+    runners(kit, "#653a39");
 
     wingAngles.forEach((angle, wing) => lanes(kit, angle, wing));
 
     const built = finish(kit, loads[4]);
     const { group } = built;
 
-    const logo = board(group, keep(logoTexture()), 4.1, 4.1 / logoRatio, face(hubFrame, 0, hubRadius - 0.55, 3.45));
-    logo.material.color.set(colors.milkshake);
-    const halo = board(group, glowTexture, 6.4, 3.4, face(hubFrame, 0, hubRadius - 0.6, 3.4));
+    const halo = board(group, glowTexture, 7, 4.4, face(hubFrame, 0, hubRadius - 0.62, 2.1));
     halo.material.color.set("#e79fc1");
-    halo.material.opacity = 0.42;
+    halo.material.opacity = 0.4;
     halo.material.blending = THREE.AdditiveBlending;
-    halo.renderOrder = 2;
+    halo.renderOrder = 1;
 
-    board(
-      group,
-      writing(1600, 200, (ctx, w, h) => {
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillStyle = colors.cream;
-        ctx.font = `400 128px ${display}`;
-        ctx.fillText("BEYOND THE FRAME", w / 2, h / 2 + 6);
-      }),
-      2.9,
-      0.3625,
-      face(hubFrame, 0, hubRadius - 0.55, 2.6),
-    );
-    board(
-      group,
-      writing(1200, 300, (ctx, w) => {
-        ctx.textAlign = "center";
-        ctx.fillStyle = colors.sorbet;
-        ctx.font = `400 52px ${body}`;
-        ctx.fillText("Four rooms of my work.", w / 2, 90);
-        ctx.fillText("Walk through any door to start.", w / 2, 170);
-      }),
-      2.9,
-      0.725,
-      face(hubFrame, 0, hubRadius - 0.55, 1.95),
+    const line = dimensional("BEYOND THE FRAME", 0.34, 0.07);
+    line.applyMatrix4(face(hubFrame, 0, hubRadius - 0.66, 2.86));
+    group.add(line);
+
+    const guides = [
+      [
+        -0.183,
+        (ctx, middle) => {
+          ctx.save();
+          ctx.translate(150, middle);
+          ctx.scale(0.98, 0.98);
+          ctx.translate(-256, -331);
+          drawFeet(ctx);
+          ctx.restore();
+        },
+        ["POINT AT THE FLOOR AND", "PRESS THE TRIGGER TO MOVE"],
+      ],
+      [
+        0.183,
+        (ctx, middle) => {
+          ctx.textAlign = "center";
+          ctx.font = `400 250px ${display}`;
+          ctx.fillText("B", 150, middle + 102);
+          ctx.textAlign = "left";
+        },
+        ["PRESS B TO", "SUMMON THE MENU"],
+      ],
+    ];
+    guides.forEach(([phi, icon, lines]) =>
+      board(
+        group,
+        writing(1280, 400, (ctx, w, h) => {
+          ctx.fillStyle = colors.milkshake;
+          icon(ctx, h / 2);
+          ctx.fillStyle = colors.cream;
+          ctx.font = `400 118px ${display}`;
+          lines.forEach((text, i) => ctx.fillText(text, 330, h / 2 - 22 + i * 142, w - 340));
+        }),
+        2.1,
+        0.656,
+        face(hubFrame, phi, 6.03, 0.6),
+      ),
     );
 
     const deep = (phi, y) => face(hubFrame, phi, hubRadius + 0.28, y);
     const panel = (draw) => writing(1400, 1000, draw);
     const heading = (ctx, text) => {
       ctx.fillStyle = tone.wine;
-      ctx.font = `400 138px ${display}`;
-      ctx.fillText(text, 0, 140);
+      ctx.font = `400 190px ${display}`;
+      ctx.fillText(text, 0, 180);
       ctx.fillStyle = colors.bg;
     };
     board(
@@ -318,59 +374,77 @@ export function createWorld({ calm, max, upload }) {
       panel((ctx) => {
         heading(ctx, "THE ROOMS");
         wings.forEach((wing, i) => {
-          ctx.font = `400 88px ${display}`;
-          ctx.fillText(wing.name.toUpperCase(), 0, 330 + i * 170);
-          ctx.font = `600 42px ${body}`;
-          ctx.fillText(`${wing.works.length} pieces`, 0, 388 + i * 170);
+          ctx.font = `400 124px ${display}`;
+          ctx.fillText(wing.name.toUpperCase(), 0, 400 + i * 172);
+          ctx.font = `600 64px ${body}`;
+          ctx.textAlign = "right";
+          ctx.fillText(`${wing.works.length} pieces`, 1390, 392 + i * 172);
+          ctx.textAlign = "left";
         });
       }),
-      3.5,
-      2.5,
-      deep(sides[0], 2.3),
+      4.1,
+      2.93,
+      deep(sides[0], 2.25),
     );
     board(
       group,
       panel((ctx) => {
         heading(ctx, "HOW TO MOVE");
-        ctx.font = `600 56px ${body}`;
+        ctx.font = `600 58px ${body}`;
         [
           "Left stick to walk, right stick to turn",
-          "Point at the floor and press to jump there",
+          "Point at the floor and press the trigger to walk there",
           "Point at a piece and press the trigger to open it",
-          "The menu button stays in front of you",
-          "On a computer: W A S D to walk, drag to look around, click to open",
-        ].reduce((y, line) => wrap(ctx, line, 0, y, 1380, 70) + 40, 270);
+          "Press B to bring the menu in front of you",
+          "On a computer: W A S D or click the floor to walk, drag to look around",
+        ].reduce((y, line) => wrap(ctx, line, 0, y, 1380, 70) + 34, 310);
       }),
-      3.5,
-      2.5,
-      deep(sides[1], 2.3),
+      4.1,
+      2.93,
+      deep(sides[1], 2.25),
     );
     board(
       group,
       panel((ctx) => {
         heading(ctx, "HI, I'M RAWDA");
-        ctx.font = `600 64px ${body}`;
+        ctx.font = `600 78px ${body}`;
         wrap(
           ctx,
           "This is my work outside the flat screen. The apps are on phones, the websites are on laptops, the packaging is something you can walk around and the 3D models are standing in front of you.",
           0,
-          280,
+          330,
           1380,
-          92,
+          108,
         );
       }),
-      3.7,
-      2.64,
+      4.1,
+      2.93,
       face(hubFrame, Math.PI, hubRadius + 0.1, 2.3),
     );
 
-    const ring = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.4, 2.4),
-      keep(new THREE.MeshBasicMaterial({ map: ringTexture, toneMapped: false, opacity: 0.35, ...soft })),
-    );
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.y = 0.012;
-    group.add(ring);
+    wings.forEach((wing) => {
+      const angle = wingAngles[wing.wing];
+      const spot = hubFrame.at(angle, 4.55);
+      const mark = board(
+        group,
+        writing(1024, 300, (ctx, w) => {
+          ctx.textAlign = "center";
+          ctx.fillStyle = colors.sorbet;
+          ctx.font = `400 116px ${display}`;
+          ctx.fillText(wing.name.toUpperCase(), w / 2, 260, w - 20);
+          ctx.beginPath();
+          ctx.moveTo(w / 2, 20);
+          ctx.lineTo(w / 2 + 62, 84);
+          ctx.lineTo(w / 2 - 62, 84);
+          ctx.closePath();
+          ctx.fill();
+        }),
+        1.9,
+        0.557,
+        matrix(spot.x, 0.012, spot.z, -angle, -Math.PI / 2),
+      );
+      mark.material.opacity = 0.75;
+    });
     return built;
   };
 
@@ -451,7 +525,7 @@ export function createWorld({ calm, max, upload }) {
     kit.add("baked", sector(frame, 0, cove, 0, full, height + 0.35, -1), null, look.roof, { top: 0.16, low: 0, height });
     kit.add("glow", ringStrip(frame, cove - 0.05, height + 0.02, 0.02), null, look.strip);
     kit.add("glow", ringStrip(frame, radius - 0.03, height - 0.07, 0.014), null, look.strip);
-    kit.add("satin", strip(frame, radius - 0.02, -Math.PI + gap, Math.PI - gap, 0.05, 0.045), null, look.trim);
+    kit.add("poster", strip(frame, radius - 0.02, -Math.PI + gap, Math.PI - gap, 0.05, 0.045), null, look.ground);
     lamps
       .filter((lamp) => lamp.cone)
       .forEach((lamp) => {
@@ -465,22 +539,36 @@ export function createWorld({ calm, max, upload }) {
       });
 
     const cols = 2;
-    const cell = { w: 832, h: 208 };
+    const cell = max > 700 ? { w: 1280, h: 320 } : { w: 832, h: 208 };
     const rows = Math.ceil(list.length / cols);
     const plates = [];
     const atlas = writing(cell.w * cols, cell.h * rows, (ctx) => {
       list.forEach((work, i) => {
-        const x = (i % cols) * cell.w;
-        const y = Math.floor(i / cols) * cell.h;
-        ctx.fillStyle = "#f8e6ed";
-        ctx.fillRect(x, y, cell.w, cell.h);
-        ctx.fillStyle = colors.bg;
-        ctx.font = `400 78px ${display}`;
-        ctx.fillText(work.title.toUpperCase(), x + 40, y + 108, cell.w - 80);
-        ctx.fillStyle = colors.smoothie;
-        ctx.font = `600 38px ${body}`;
+        ctx.save();
+        ctx.translate((i % cols) * cell.w, Math.floor(i / cols) * cell.h);
+        ctx.scale(cell.w / 1280, cell.h / 320);
+        ctx.fillStyle = "#fbeaf1";
+        ctx.fillRect(0, 0, 1280, 320);
+        ctx.fillStyle = tone.wine;
+        ctx.fillRect(0, 0, 26, 320);
+        const title = work.title.toUpperCase();
+        ctx.fillStyle = "#1f0f10";
+        ctx.font = `400 152px ${display}`;
+        const size = Math.max(100, Math.min(152, (152 * 1160) / ctx.measureText(title).width));
+        ctx.font = `400 ${size}px ${display}`;
+        ctx.fillText(title, 72, 122 + size * 0.4, 1170);
         const count = work.images.length;
-        ctx.fillText(work.model ? "3D model" : `${count} ${count > 1 ? "pictures" : "picture"}`, x + 42, y + 166, cell.w - 84);
+        ctx.fillStyle = tone.wine;
+        ctx.font = `700 58px ${body}`;
+        ctx.fillText(work.model ? "3D model" : `${count} ${count > 1 ? "pictures" : "picture"}`, 76, 268);
+        ctx.beginPath();
+        ctx.roundRect(1030, 218, 196, 68, 34);
+        ctx.fill();
+        ctx.fillStyle = "#fbeaf1";
+        ctx.font = `700 40px ${body}`;
+        ctx.textAlign = "center";
+        ctx.fillText("Open", 1128, 266);
+        ctx.restore();
       });
     });
 
@@ -490,40 +578,47 @@ export function createWorld({ calm, max, upload }) {
       const hit = new THREE.Mesh(new THREE.BoxGeometry(spec.w, spec.h, spec.d), unseen);
       hit.applyMatrix4(base);
       museum.add(hit);
-      const ground = frame.at(spec.phi, spec.ringAt || spec.r);
-      hit.userData = { work, ground, ring: spec.ring, size: 1, wing };
+      hit.userData = { work, size: 1, wing };
+      views.push({ work, wing, spot: frame.at(spec.phi, spec.stand), turn: -frame.angle - spec.phi });
       arts.push(hit);
 
       let spot = spec.plaque;
       if (spec.post) {
         const stand = face(frame, spec.phi, spec.post).multiply(matrix(spec.side, 0, 0, -spec.side * 0.16));
         const foot = new THREE.Vector3().setFromMatrixPosition(stand);
-        kit.add("satin", new THREE.CylinderGeometry(0.014, 0.014, 0.92, 12), at(stand, 0, 0.46, -0.02), metals.brass);
-        kit.add("satin", new THREE.CylinderGeometry(0.15, 0.16, 0.02, 36), at(stand, 0, 0.01, -0.02), metals.brass);
-        kit.mark(foot.x, foot.z, 0.14);
+        kit.add("satin", new THREE.CylinderGeometry(0.022, 0.022, 0.94, 16), at(stand, 0, 0.47, -0.03), metals.brass);
+        kit.add("satin", new THREE.CylinderGeometry(0.2, 0.21, 0.024, 40), at(stand, 0, 0.012, -0.03), metals.brass);
+        kit.mark(foot.x, foot.z, 0.18);
         addBlocker(foot.x, foot.z, 0.12);
-        spot = at(stand, 0, 0.98, 0, 0, -0.55);
+        spot = at(stand, 0, 1.02, 0);
       } else if (spec.leg) {
         const foot = new THREE.Vector3().setFromMatrixPosition(spot);
         kit.add("satin", new THREE.CylinderGeometry(0.014, 0.014, spec.leg, 12), matrix(foot.x, spec.leg / 2, foot.z), metals.brass);
         kit.add("satin", new THREE.CylinderGeometry(0.14, 0.15, 0.02, 36), matrix(foot.x, 0.01, foot.z), metals.brass);
       }
-      const w = 0.6;
+      const w = spec.post ? 1.34 : 1.12;
       const h = w / 4;
-      kit.add("satin", slab(w + 0.024, h + 0.024, 0.014, 0.012), at(spot, 0, 0, 0), metals.brass);
+      spot = at(spot, 0, 0, 0, 0, -0.5);
+      kit.add("satin", slab(w + 0.05, h + 0.05, 0.03, 0.02), at(spot, 0, 0, -0.008), tone.night);
       const plate = new THREE.PlaneGeometry(w, h);
       const { uv } = plate.attributes;
       const col = i % cols;
       const row = Math.floor(i / cols);
       for (let j = 0; j < uv.count; j++) uv.setXY(j, (col + uv.getX(j)) / cols, 1 - (row + 1 - uv.getY(j)) / rows);
       plates.push(prepare(plate, at(spot, 0, 0, 0.009)));
+      const tag = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.04), unseen);
+      tag.applyMatrix4(spot);
+      tag.userData = hit.userData;
+      museum.add(tag);
+      arts.push(tag);
+      Object.assign(hit.userData, { main: hit, sign: at(spot, 0, 0, -0.016).scale(new THREE.Vector3(w + 0.11, h + 0.11, 1)) });
       return work;
     };
 
     const lights = [];
     furnish(wing, kit, list, (i, spec) => {
       const work = add(i, spec);
-      if (work.model) lights.push({ work, spec, hit: arts[arts.length - 1] });
+      if (work.model) lights.push({ work, spec, hit: arts[arts.length - 1].userData.main });
       if (spec.seat) cabin = { work, ...createCockpit({ seat: spec.seat, image: work.images[0], materials, keep, writing, calm }) };
       return work;
     });
@@ -537,6 +632,7 @@ export function createWorld({ calm, max, upload }) {
     }
     const labels = new THREE.Mesh(mergeGeometries(plates), keep(new THREE.MeshBasicMaterial({ map: atlas, toneMapped: false })));
     group.add(labels);
+    group.add(viewMarks(views.filter((view) => view.wing === wing), colors.milkshake));
 
     lights.forEach(({ work, spec, hit }) => {
       const spot = frame.at(spec.phi, spec.r);
@@ -589,23 +685,22 @@ export function createWorld({ calm, max, upload }) {
     return built;
   };
 
+  const lit = new THREE.Mesh(
+    slab(1, 1, 0.012, 0.03),
+    keep(new THREE.MeshBasicMaterial({ color: colors.milkshake, toneMapped: false, opacity: 0, ...soft })),
+  );
+  lit.matrixAutoUpdate = false;
+  museum.add(lit);
+
   const places = [hall(0), hall(1), hall(2), hall(3)];
   const center = hub();
-  wings.forEach((wing) =>
-    board(
-      center.group,
-      writing(1500, 230, (ctx, w, h) => {
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillStyle = colors.cream;
-        ctx.font = `400 180px ${display}`;
-        ctx.fillText(wing.name.toUpperCase(), w / 2, h / 2 + 10, w - 20);
-      }),
-      3.1,
-      0.475,
-      face(hubFrame, wingAngles[wing.wing], hubRadius - 0.28, doorHeight + 0.55),
-    ),
-  );
+  const portals = createPortals({
+    keep,
+    calm,
+    names: wings.map((wing) => wing.name.toUpperCase()),
+    title: (text) => dimensional(text, 0.56, 0.16),
+  });
+  center.group.add(portals.group);
   wingAngles.forEach((angle, i) => {
     const next = i === 3 ? wingAngles[0] + full : wingAngles[i + 1];
     curved(0, 0, hubRadius, hubHeight, Math.PI - next + hubGap, next - angle - hubGap * 2);
@@ -616,18 +711,13 @@ export function createWorld({ calm, max, upload }) {
   floor.rotation.x = -Math.PI / 2;
   museum.add(floor);
 
-  const orbit = createOrbit({ calm, keep });
-  scene.add(orbit.group);
-
   let here;
   const visit = (place) => {
     if (here === place) return;
     here = place;
     places.forEach((item, i) => {
       item.group.visible = place === null || i === place || i === (place + 2) % 4;
-      if (item.mirror) item.mirror.visible = i === place;
     });
-    if (center.mirror) center.mirror.visible = place === null;
   };
   visit(null);
 
@@ -679,6 +769,7 @@ export function createWorld({ calm, max, upload }) {
       }
       [node.material].flat().forEach((material) => {
         keep(material);
+        dawn(material, reveal.reach);
         const { shine } = material.userData;
         material.envMap = shine ? studioTexture : scene.environment;
         material.envMapIntensity = shine || fill[table.work.slug] || 0.42;
@@ -695,8 +786,6 @@ export function createWorld({ calm, max, upload }) {
   };
 
   const loadArt = async (onReady) => {
-    await orbit.load();
-    if (!alive) return;
     onReady();
     const loader = new GLTFLoader();
     const jobs = [
@@ -714,14 +803,20 @@ export function createWorld({ calm, max, upload }) {
 
   const write = () => {
     texts.forEach((draw) => draw());
-    orbit.write();
   };
   write();
 
-  const introLength = orbit.length;
+  museum.traverse(({ material }) => material && dawn(material, reveal.reach));
+
+  const introLength = reveal.length;
+  let opening = false;
   const stage = (t) => {
-    orbit.stage(t);
-    museum.visible = !orbit.hides(t);
+    opening = t < introLength;
+    reveal.stage(t);
+    portals.stage(t, introLength);
+    tables.forEach((table) => {
+      if (opening) table.power.value = 0;
+    });
   };
   stage(introLength);
 
@@ -731,24 +826,33 @@ export function createWorld({ calm, max, upload }) {
     tables.forEach((table) => {
       if (!calm) table.turn.rotation.y += time * 0.28;
       table.turn.scale.setScalar(table.turn.scale.x + (table.size - table.turn.scale.x) * 0.15);
-      table.power.value += ((table.size > 1 ? 0.52 : 0.4) - table.power.value) * 0.12;
+      if (!opening) table.power.value += ((table.size > 1 ? 0.52 : 0.4) - table.power.value) * 0.12;
     });
-    const want = active ? 1 : 0;
-    focusRing.material.opacity += (want * 0.95 - focusRing.material.opacity) * 0.18;
-    focusGlow.material.opacity += (want * 0.8 - focusGlow.material.opacity) * 0.18;
-    focus.visible = focusRing.material.opacity > 0.01;
+    lit.material.opacity += ((active ? 1 : 0) - lit.material.opacity) * 0.2;
+    lit.visible = lit.material.opacity > 0.01;
   };
 
-  const hover = (index) => {
+  const hover = (index, art) => {
     active = null;
-    arts.forEach((art) => {
-      const on = art.userData.work.index === index;
-      art.userData.size = on ? 1.06 : 1;
-      if (!on) return;
-      active = art.userData;
-      focus.position.copy(active.ground).setY(0);
-      focusRing.scale.setScalar(active.ring);
+    arts.forEach(({ userData }) => {
+      userData.size = userData.work.index === index ? 1.06 : 1;
+      if (userData.size > 1 && !active) active = userData;
     });
+    if (!active) return;
+    lit.matrix.copy((art ? art.userData : active).sign);
+    lit.matrixWorldNeedsUpdate = true;
+  };
+
+  const viewAt = ({ x, z }) => views.find(({ spot }) => Math.hypot(spot.x - x, spot.z - z) < 0.42) || null;
+
+  const warn = (x, z, on) => {
+    const { spot, awake } = border.material.uniforms;
+    spot.value.set(x, z);
+    awake.value += ((on ? 1 : 0) - awake.value) * 0.1;
+    circle.position.x = x;
+    circle.position.z = z;
+    circle.material.uniforms.shown.value = awake.value;
+    circle.visible = awake.value > 0.01;
   };
 
   const pickArt = (hit) => (arts.includes(hit.object) ? hit.object.userData.work : undefined);
@@ -772,10 +876,12 @@ export function createWorld({ calm, max, upload }) {
     loadArt,
     write,
     stage,
-    startStage: orbit.start,
     visit,
     update,
     hover,
+    views,
+    viewAt,
+    warn,
     pickArt,
     dispose,
   };

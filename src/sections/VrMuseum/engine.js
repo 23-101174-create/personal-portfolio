@@ -6,8 +6,9 @@ import { createHeadset } from "./headset";
 import { createBoard, createExitButton, createLabel, createMenu, createMenuButton, createSkip, menuSize } from "./panels";
 import { createSound } from "./sound";
 import { wings, works } from "./exhibit";
-import { canStand, closeness, halls, laneFrames, placeOf, slide, wingAngles } from "./plan";
-import { colors, loadFonts, ringTexture, vignetteTexture } from "./paint";
+import { canStand, findPath, halls, laneFrames, placeOf, rims, slide, wingAngles } from "./plan";
+import { createStep } from "./floor";
+import { colors, loadFonts, vignetteTexture } from "./paint";
 
 const speeds = [1.3, 2.1, 3];
 const eye = 1.6;
@@ -45,6 +46,7 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
     speed: 1,
     turn: 30,
     vignette: true,
+    jump: false,
     presenting: false,
     seated: false,
   };
@@ -64,7 +66,9 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
   opener.mesh.visible = false;
   exit.mesh.visible = false;
   scene.add(label.mesh, board.mesh);
-  head.add(menu.mesh, opener.mesh, skip.mesh, exit.mesh);
+  const hud = new THREE.Group();
+  scene.add(hud);
+  hud.add(menu.mesh, opener.mesh, skip.mesh, exit.mesh);
 
   const backdrop = new THREE.Mesh(
     new THREE.PlaneGeometry(14, 9),
@@ -93,24 +97,9 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
   vignette.renderOrder = 45;
   head.add(fade, vignette);
 
-  const edge = new THREE.Mesh(
-    new THREE.RingGeometry(0.42, 0.5, 48),
-    new THREE.MeshBasicMaterial({
-      color: colors.milkshake,
-      transparent: true,
-      opacity: 0,
-      depthWrite: false,
-      toneMapped: false,
-    }),
-  );
-  edge.rotation.x = -Math.PI / 2;
-  const marker = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.9, 0.9),
-    new THREE.MeshBasicMaterial({ map: ringTexture, transparent: true, depthWrite: false, toneMapped: false }),
-  );
-  marker.rotation.x = -Math.PI / 2;
-  marker.visible = false;
-  scene.add(edge, marker);
+  const marker = createStep(colors.cream, 0.74);
+  const goal = createStep(colors.milkshake, 0.74);
+  scene.add(marker, goal);
 
   const half = { x: 1, y: 1 };
   const resize = () => {
@@ -149,7 +138,14 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
   let heading = resting;
   let pitch = 0;
   const velocity = new THREE.Vector2();
-  let walkTarget = null;
+  let path = [];
+  let facing = null;
+  let stuck = 0;
+  const halt = () => {
+    path = [];
+    facing = null;
+    goal.visible = false;
+  };
 
   const refresh = () => {
     player.updateMatrixWorld(true);
@@ -163,7 +159,7 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
 
   const placeHead = (spot, yaw) => {
     velocity.set(0, 0);
-    walkTarget = null;
+    halt();
     if (renderer.xr.isPresenting) {
       refresh();
       const turn = yaw - headYaw();
@@ -187,6 +183,7 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
   const tween = (length, step, done) => tweens.push({ t: 0, length, step, done });
 
   let fading = false;
+  let due = false;
   const fadeTo = (action) => {
     if (fading) return;
     fading = true;
@@ -203,6 +200,32 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
         );
       },
     );
+  };
+
+  let anchor = 1;
+  const summon = (soft = true) => {
+    if (!renderer.xr.isPresenting) return;
+    due = false;
+    const settle = () => {
+      refresh();
+      const yaw = headYaw();
+      hud.position.copy(headSpot());
+      hud.rotation.set(0, yaw, 0);
+      raycaster.set(hud.position, new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)));
+      const wall = state.seated ? null : raycaster.intersectObjects(world.solids, false)[0];
+      hud.scale.setScalar(THREE.MathUtils.clamp(((wall ? wall.distance : 9) - 0.12) / 1.2, 0.45, 1));
+    };
+    const show = () => {
+      settle();
+      tween(calm ? 0.01 : 0.24, (k) => (anchor = k));
+    };
+    if (soft && !calm) tween(0.14, (k) => (anchor = Math.min(anchor, 1 - k)), show);
+    else show();
+  };
+  const reachable = () => {
+    if (hud.position.distanceTo(headSpot()) > 0.7) return false;
+    const gap = headYaw() - hud.rotation.y;
+    return Math.cos(gap) > 0.8;
   };
 
   const { cabin } = world;
@@ -238,6 +261,7 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
       inside.enter();
       takeSeat();
       showMenu();
+      summon(false);
       tell();
     });
   };
@@ -247,29 +271,33 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
       if (!state.seated) return;
       stand();
       placeHead(before.spot, before.yaw);
+      summon(false);
     });
 
   const spawn = () => {
     stand();
-    placeHead(new THREE.Vector3(0, 0, 0), 0);
+    placeHead(new THREE.Vector3(0, 0, !renderer.xr.isPresenting && camera.aspect < 1 ? 1.3 : 0), 0);
+    summon(false);
   };
 
   const goWing = (wing) => {
     stand();
-    const spot = laneFrames[wing].move(halls[wing].reach - halls[wing].radius + 1.3, 0);
+    const spot = laneFrames[wing].move(halls[wing].reach - rims[wing] + 0.6, 0);
     placeHead(spot, -wingAngles[wing]);
+    summon(false);
   };
 
   const showMenu = () => {
     const on = state.phase !== "idle" && !flat;
     menu.mesh.visible = on && (state.open || state.opening > 0);
-    opener.mesh.visible = on && !state.open && state.opening <= 0;
+    opener.mesh.visible = on && !state.open && state.opening <= 0 && !(boardOpen && renderer.xr.isPresenting);
     exit.mesh.visible = on && state.seated;
   };
 
   const resetPlace = () => {
     if (state.seated) {
       takeSeat();
+      summon(false);
       return;
     }
     const spot = headSpot();
@@ -319,7 +347,9 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
     if (boardOpen) return;
     boardOpen = true;
     if (state.open) setMenu(false);
+    halt();
     placeBoard();
+    showMenu();
     board.mesh.visible = true;
     label.mesh.visible = false;
     world.hover(null);
@@ -333,6 +363,7 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
   const hideBoard = () => {
     if (!boardOpen) return;
     boardOpen = false;
+    showMenu();
     sound.close();
     tween(
       calm ? 0.01 : 0.22,
@@ -381,18 +412,19 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
     sound.explore();
     skip.mesh.visible = false;
     showMenu();
+    summon(false);
     tell();
   };
 
   const startTour = (presenting) => {
     sound.start();
     state.presenting = presenting;
+    opener.redraw();
     spawn();
     hideBoard();
     state.phase = "intro";
     sound.intro();
     introTime = 0;
-    world.startStage();
     world.stage(0);
     skip.mesh.visible = true;
     state.open = false;
@@ -414,7 +446,7 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
     xr.presses.length = 0;
     sound.pause();
     world.hover(null);
-    edge.material.opacity = 0;
+    marker.visible = false;
     skip.mesh.visible = false;
     label.mesh.visible = false;
     world.stage(introLength);
@@ -427,7 +459,7 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
     if (!id) return;
     if (!["open", "close", "explore"].includes(id) && !id.startsWith("open-")) sound.click();
     if (state.phase === "intro" && !["open", "close", "skip", "sound", "places", "controls", "back", "portfolio", "exit"].includes(id)) finishIntro();
-    if (id === "open") setMenu(true);
+    else if (id === "open") setMenu(true);
     else if (id === "get-up") getUp();
     else if (id === "close" && boardOpen) hideBoard();
     else if (id === "close") setMenu(false);
@@ -453,6 +485,9 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
       menu.redraw();
     } else if (id === "turn") {
       state.turn = state.turn === 30 ? 45 : 30;
+      menu.redraw();
+    } else if (id === "travel") {
+      state.jump = !state.jump;
       menu.redraw();
     } else if (id === "vignette") {
       state.vignette = !state.vignette;
@@ -506,8 +541,11 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
     if (chair && !blocked) return { seat: cabin.place, art: cabin.parts[0], point: chair.point };
     for (const hit of found) {
       const work = world.pickArt(hit);
-      if (work) return { work, art: hit.object, point: hit.point };
-      if (hit.object === world.floor) return { floor: hit.point, ok: canStand(hit.point.x, hit.point.z) };
+      if (work) return { work, art: hit.object.userData.main, point: hit.point };
+      if (hit.object === world.floor) {
+        const view = world.viewAt(hit.point);
+        return { floor: view ? view.spot : hit.point, view, point: hit.point, ok: canStand(hit.point.x, hit.point.z) };
+      }
       return null;
     }
     return null;
@@ -517,18 +555,29 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
   const showHover = (target) => {
     const work = target && target.work;
     const chair = target && target.seat;
-    world.hover(work && !state.seated ? work.index : null);
-    if ((!work && !chair) || flat || state.seated) {
+    const view = target && target.view;
+    const shown = work || (view && view.work);
+    world.hover(shown && !state.seated ? shown.index : null, target && target.art);
+    const titled = work && (work.wing === 1 || work.wing === 2);
+    if ((!work && !chair && !view) || titled || flat || state.seated) {
       label.mesh.visible = false;
       lastLabel = null;
       return;
     }
-    if (lastLabel !== (work || chair)) {
-      if (work) label.show(work.title, `${work.category}   ·   press to open`);
+    if (lastLabel !== (work || chair || view)) {
+      if (view) label.show(view.work.title, state.jump ? "Press to stand here" : "Press to walk here");
+      else if (work) label.show(work.title, `${work.category}   ·   press to open`);
       else label.show("Take the Driver's Seat", "Sit inside and start the engine");
-      lastLabel = work || chair;
+      lastLabel = work || chair || view;
     }
     const eyeSpot = headSpot().clone();
+    if (view) {
+      label.mesh.position.set(view.spot.x, 0.5, view.spot.z);
+      label.mesh.lookAt(eyeSpot);
+      label.mesh.scale.setScalar(THREE.MathUtils.clamp(eyeSpot.distanceTo(view.spot) / 2.6, 0.9, 2.4));
+      label.mesh.visible = true;
+      return;
+    }
     const spot = target.art.getWorldPosition(new THREE.Vector3());
     const toward = eyeSpot.clone().sub(spot).setY(0).normalize();
     label.mesh.position.copy(spot).addScaledVector(toward, 0.3);
@@ -542,8 +591,31 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
     [menu, opener, exit, skip, board].forEach((panel) => panel.setHover(target && target.panel === panel ? target.id || null : null));
   };
 
-  const choose = (target, fromHand) => {
-    if (!target) return;
+  const walkTo = ({ floor, view }) => {
+    const spot = floor.clone().setY(0);
+    const from = headSpot().clone();
+    if (state.jump) {
+      fadeTo(() => {
+        placeHead(spot, renderer.xr.isPresenting ? headYaw() : heading);
+      });
+      return;
+    }
+    const found = findPath(from, spot);
+    if (!found) return;
+    path = found;
+    stuck = 0;
+    facing = view ? view.turn : null;
+    goal.position.set(spot.x, 0.021, spot.z);
+    goal.rotation.y = view ? view.turn : Math.atan2(from.x - spot.x, from.z - spot.z);
+    goal.visible = true;
+    sound.move();
+  };
+
+  const choose = (target) => {
+    if (!target) {
+      halt();
+      return;
+    }
     if (target.panel) {
       if (!target.id) return;
       target.panel.flash(target.id);
@@ -556,22 +628,10 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
       (state.seated ? inside : cabin).start();
       return;
     }
-    if (target.seat) {
-      sitDown();
-      return;
-    }
-    if (target.work) {
-      openWork(target.work.index);
-      return;
-    }
-    if (target.floor && target.ok) {
-      if (fromHand) {
-        const spot = target.floor.clone();
-        fadeTo(() => placeHead(spot, headYaw()));
-      } else {
-        walkTarget = target.floor.clone();
-      }
-    }
+    if (target.seat) sitDown();
+    else if (target.work) openWork(target.work.index);
+    else if (target.floor && target.ok) walkTo(target);
+    else halt();
   };
 
   const mouse = { x: null, y: null, drag: null };
@@ -614,14 +674,14 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
       if (mouse.drag.far > 6) {
         heading += dx * 0.0042;
         pitch = THREE.MathUtils.clamp(pitch + dy * 0.0032, -1.1, 1.1);
-        walkTarget = null;
+        facing = null;
       }
     },
     up: (e) => {
       if (mouse.drag && mouse.drag.far <= 6) {
         mouse.x = e.clientX;
         mouse.y = e.clientY;
-        choose(mouseTarget(), false);
+        choose(mouseTarget());
         if (e.pointerType !== "mouse") mouse.x = null;
       }
       mouse.drag = null;
@@ -654,6 +714,15 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
     blur: () => keys.clear(),
   };
 
+  const advance = (time) => {
+    const from = headSpot().clone();
+    const to = slide(from, from.x + velocity.x * time, from.z + velocity.y * time);
+    if (to.x === from.x) velocity.x = 0;
+    if (to.z === from.z) velocity.y = 0;
+    shift(to.x - from.x, to.z - from.z);
+    return velocity.length() / speeds[state.speed];
+  };
+
   const move = (time, forward, aside) => {
     const yaw = renderer.xr.isPresenting ? headYaw() : heading;
     const speed = speeds[state.speed];
@@ -666,12 +735,35 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
       velocity.set(0, 0);
       return 0;
     }
-    const from = headSpot().clone();
-    const to = slide(from, from.x + velocity.x * time, from.z + velocity.y * time);
-    if (to.x === from.x) velocity.x = 0;
-    if (to.z === from.z) velocity.y = 0;
-    shift(to.x - from.x, to.z - from.z);
-    return velocity.length() / speed;
+    return advance(time);
+  };
+
+  const stroll = (time) => {
+    const spot = headSpot();
+    const gapTo = (a, b) => Math.hypot(b.x - a.x, b.z - a.z);
+    if (path.length > 1 && gapTo(spot, path[0]) < 0.3) path.shift();
+    const next = path[0];
+    const gap = gapTo(spot, next);
+    const left = path.slice(1).reduce((sum, stop, i) => sum + gapTo(path[i], stop), gap);
+    if (left < 0.04) {
+      const face = facing;
+      halt();
+      facing = face;
+      velocity.set(0, 0);
+      return 0;
+    }
+    const pace = Math.min(speeds[state.speed] * 0.85, Math.sqrt(2.2 * left));
+    const change = new THREE.Vector2(((next.x - spot.x) / gap) * pace, ((next.z - spot.z) / gap) * pace).sub(velocity);
+    velocity.add(change.clampLength(0, 2.6 * time));
+    stuck = velocity.length() < 0.05 ? stuck + time : 0;
+    if (stuck > 0.6) halt();
+    return advance(time);
+  };
+
+  const turnTo = (want, time, grip) => {
+    const diff = Math.atan2(Math.sin(want - heading), Math.cos(want - heading));
+    heading += diff * (1 - Math.exp(-grip * time));
+    return Math.abs(diff);
   };
 
   const snap = (angle) => {
@@ -687,7 +779,9 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
   const vrInput = (time) => {
     const left = xr.stick("left");
     const right = xr.stick("right");
-    const pace = boardOpen || fading || state.seated ? 0 : move(time, -left.y, left.x);
+    if (left.x || left.y) halt();
+    const still = boardOpen || fading || state.seated;
+    const pace = still ? 0 : path.length ? stroll(time) : move(time, -left.y, left.x);
     if (Math.abs(right.x) > 0.7 && !turned && !fading) {
       turned = true;
       snap(THREE.MathUtils.degToRad(state.turn) * (right.x > 0 ? -1 : 1));
@@ -695,8 +789,13 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
     if (Math.abs(right.x) < 0.3) turned = false;
     if (xr.menuPressed()) {
       if (boardOpen) hideBoard();
-      else setMenu(!state.open);
+      if (state.open && reachable()) setMenu(false);
+      else {
+        summon();
+        if (!state.open) setMenu(true);
+      }
     }
+    if (due && !path.length && pace < 0.05) summon();
     return pace;
   };
 
@@ -705,23 +804,18 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
     const aside = (keys.has("right") ? 1 : 0) - (keys.has("left") ? 1 : 0);
     const spin = (keys.has("turnLeft") ? 1 : 0) - (keys.has("turnRight") ? 1 : 0);
     heading += spin * time * 1.7;
-    if (forward || aside || spin) walkTarget = null;
+    if (forward || aside || spin) halt();
     if (boardOpen || state.seated) return 0;
-    if (walkTarget) {
+    if (path.length) {
       const spot = headSpot();
-      const gap = Math.hypot(walkTarget.x - spot.x, walkTarget.z - spot.z);
-      if (gap < 0.15) walkTarget = null;
-      else {
-        const want = Math.atan2(-(walkTarget.x - spot.x), -(walkTarget.z - spot.z));
-        const diff = Math.atan2(Math.sin(want - heading), Math.cos(want - heading));
-        heading += diff * (1 - Math.exp(-5 * time));
-        return move(time, Math.min(1, gap), 0);
-      }
+      if (Math.hypot(path[0].x - spot.x, path[0].z - spot.z) > 0.4) turnTo(Math.atan2(spot.x - path[0].x, spot.z - path[0].z), time, 3);
+      else if (facing !== null) turnTo(facing, time, 3);
+      return stroll(time);
     }
+    if (facing !== null && turnTo(facing, time, 3.5) < 0.01) facing = null;
     return move(time, forward, aside);
   };
 
-  let low = 0;
   const placeMenu = (distance, bottom, scale, lean) =>
     [
       [menu, menuSize.bar],
@@ -742,41 +836,59 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
   const placeHud = () => {
     camera.getWorldPosition(head.position);
     camera.getWorldQuaternion(head.quaternion);
-    if (renderer.xr.isPresenting) {
-      low += ((state.seated ? 0.05 : boardOpen ? 0.1 : 0) - low) * 0.15;
-      placeMenu(0.85, -0.455 - low, 0.85, 0.3);
-      skip.mesh.position.set(0, -0.15, -0.9);
+    const presenting = renderer.xr.isPresenting;
+    if (presenting) {
+      placeMenu(0.85, state.seated ? -0.505 : -0.455, 0.85, 0.3);
+      if (state.phase === "intro" && head.position.y > 0.4 && hud.position.distanceTo(head.position) > 0.7) summon(false);
+      skip.mesh.position.set(0, -0.3, -0.88);
+      skip.mesh.rotation.x = -0.3;
       skip.mesh.visible = state.phase === "intro" && !state.open && state.opening <= 0;
     } else {
+      hud.position.copy(head.position);
+      hud.quaternion.copy(head.quaternion);
+      hud.scale.setScalar(1);
       const distance = 0.85;
       const unit = (2 * half.y * distance) / Math.max(1, canvas.clientHeight);
       const scale = Math.min(unit * 1080, (half.x * distance * 1.88) / menuSize.bar.w);
       placeMenu(distance, (state.phase === "intro" ? 124 : boardOpen ? 14 : 52) * unit - half.y * distance, scale, 0);
       skip.mesh.visible = false;
+      anchor = 1;
     }
+    const far = presenting && hud.position.distanceTo(head.position) > 1.5;
+    [menu, opener, exit, skip].forEach(({ mesh }) => {
+      mesh.material.depthTest = far;
+      mesh.material.opacity = anchor;
+    });
     head.updateMatrixWorld(true);
+    hud.updateMatrixWorld(true);
   };
 
   const live = (target) => !!target && !!(target.panel || target.work || target.start || target.seat);
+
+  const showStep = (target) => {
+    if (!target || !target.floor || !target.ok) return;
+    const spot = headSpot();
+    marker.visible = true;
+    marker.position.set(target.floor.x, 0.022, target.floor.z);
+    marker.rotation.y = target.view ? target.view.turn : Math.atan2(spot.x - target.floor.x, spot.z - target.floor.z);
+    marker.scale.setScalar((target.view ? 1.12 : 1) + (calm ? 0 : Math.sin(clock.getElapsed() * 4) * 0.03));
+  };
 
   const aimHand = (hand) => {
     raycaster.ray.origin.setFromMatrixPosition(hand.ray.matrixWorld);
     raycaster.ray.direction.set(0, 0, -1).transformDirection(hand.ray.matrixWorld);
     const found = pick();
-    const point = found && (found.point || found.floor);
+    const point = found && found.point;
     hand.line.scale.z = point ? raycaster.ray.origin.distanceTo(point) : 4;
     hand.line.material.color.set(live(found) ? colors.cream : colors.milkshake);
-    hand.line.material.opacity = found ? 0.9 : 0.45;
+    hand.line.material.opacity = found && (!found.floor || found.ok) ? 0.9 : 0.35;
     hand.dot.visible = !!point;
     if (point) hand.dot.position.copy(point);
-    const key = found ? (found.panel ? `ui-${found.id}` : found.work ? `w-${found.work.index}` : found.start ? "start" : found.seat ? "seat" : "floor") : null;
-    if (key && key !== hand.target && live(found)) xr.buzz(hand, 0.15, 12);
+    const key = found ? (found.panel ? `ui-${found.id}` : found.work ? `w-${found.work.index}` : found.start ? "start" : found.seat ? "seat" : found.view ? `v-${found.view.work.index}` : "floor") : null;
+    if (key && key !== hand.target && (live(found) || found.view)) xr.buzz(hand, 0.15, 12);
     hand.target = key;
     hand.found = found;
-    if (found && found.floor && found.ok) {
-      marker.visible = true;
-      marker.position.set(found.floor.x, 0.02, found.floor.z);
-    }
+    showStep(found);
     return found;
   };
 
@@ -818,14 +930,13 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
     placeHud();
 
     const spot = headSpot();
-    edge.position.set(spot.x, 0.02, spot.z);
-    const near = state.phase === "explore" && !state.seated ? Math.min(1, closeness(spot.x, spot.z)) * 0.8 : 0;
-    edge.material.opacity += (near - edge.material.opacity) * 0.2;
+    world.warn(spot.x, spot.z, state.phase === "explore" && !state.seated);
     vignette.material.opacity = renderer.xr.isPresenting && state.vignette ? Math.min(0.85, pace * 0.85) : 0;
 
     const place = state.seated ? lastPlace : placeOf(spot.x, spot.z);
     if (place !== lastPlace) {
       lastPlace = place;
+      due = path.length > 0 || velocity.lengthSq() > 0;
       state.location = place === null ? "Welcome hall" : wings[place].name;
       world.visit(place);
       menu.redraw();
@@ -844,14 +955,11 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
       while (xr.presses.length) {
         const hand = xr.presses.shift();
         if (state.phase === "intro" && !(hand.found && hand.found.panel)) continue;
-        choose(hand.found, true);
+        choose(hand.found);
       }
     } else if (state.phase !== "idle") {
       target = mouseTarget();
-      if (target && target.floor && target.ok && !flat) {
-        marker.visible = true;
-        marker.position.set(target.floor.x, 0.02, target.floor.z);
-      }
+      if (!flat) showStep(target);
       const ready = target && (target.panel ? target.id : live(target));
       canvas.style.cursor = ready ? "pointer" : target && target.floor && target.ok ? "crosshair" : "grab";
     }

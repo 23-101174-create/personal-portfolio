@@ -141,7 +141,7 @@ export function createMenuButton(state) {
     button("open", 6, 6, w - 12, h - 12, "", { on: true });
     ctx.save();
     ctx.scale(512 / pill.w, 512 / pill.w);
-    pillLabel(ctx, 0, 0, panel.hover === "open" || panel.press === "open", "MENU", state.location, true);
+    pillLabel(ctx, 0, 0, panel.hover === "open" || panel.press === "open", "MENU", state.presenting ? "Press B to bring it" : state.location, true);
     ctx.restore();
   };
   panel.redraw();
@@ -163,6 +163,7 @@ export function createMenu(state) {
       return [
         ["speed", "Walking speed", ["Slow", "Normal", "Fast"][state.speed]],
         ["turn", "Turn step", `${state.turn}°`],
+        ["travel", "Floor click", state.jump ? "Teleport" : "Walk", state.jump],
         ["vignette", "Comfort vignette", state.vignette ? "On" : "Off", state.vignette],
         ["back", "‹  Back", ""],
       ];
@@ -197,13 +198,13 @@ export function createMenu(state) {
     const tall = 246;
     let start = pad;
     if (state.view === "controls") {
-      start = 890;
+      start = 800;
       ctx.fillStyle = colors.sorbet;
       ctx.font = `400 34px ${body}`;
       const lines = state.presenting
-        ? ["Left stick: walk", "Right stick: turn", "Trigger: choose, or jump to a spot on the floor", "B or Y: open or close this menu"]
+        ? ["Left stick: walk", "Right stick: turn", "Trigger: choose, or walk to a spot on the floor", "B or Y: bring this menu in front of you"]
         : ["W A S D or arrows: walk and turn", "Drag: look around", "Click: open a piece or walk there", "M: menu   ·   Esc: close"];
-      lines.forEach((line, i) => ctx.fillText(line, 56, 84 + i * 57, 800));
+      lines.forEach((line, i) => ctx.fillText(line, 56, 84 + i * 57, 710));
     }
 
     const list = items();

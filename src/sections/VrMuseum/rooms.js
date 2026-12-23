@@ -6,6 +6,7 @@ import { colors } from "./paint";
 import candies from "../../assets/vr/mimix-print.webp";
 import salonPink from "../../assets/vr/salon-a-logo.webp";
 import salonMono from "../../assets/vr/salon-b-logo.webp";
+import { backdrop } from "./backdrops";
 import { cap, cityLight, framedPoster, hangingPoster, mimix, stationery } from "./objects";
 
 export const tone = {
@@ -132,10 +133,10 @@ const spotlight = (frame, phi, r, height, power, extra = {}) => ({
 });
 
 export const roomLooks = [
-  { wall: tone.sorbet, ground: "#6a3a3d", roof: "#f8e6ed", ambient: "#fff9f6", level: 0.78, wash: { top: 0.24, low: 0.05 }, strip: "#fff0f6", trim: metals.brass },
-  { wall: tone.wine, ground: tone.cocoa, roof: tone.night, ambient: "#f2e6e2", level: 0.72, wash: { top: 0.75, low: 0.28 }, strip: "#ffc4dd", trim: metals.brass },
-  { wall: tone.milkshake, ground: "#5f2431", roof: tone.sorbet, ambient: "#fff7f3", level: 0.66, wash: { top: 0.32, low: 0.08 }, strip: "#ffe6f0", trim: metals.silver },
-  { wall: tone.cocoa, ground: "#472726", roof: tone.night, ambient: "#f2e6e2", level: 0.74, wash: { top: 0.5, low: 0.2 }, strip: "#ffc4dd", trim: metals.night },
+  { wall: tone.sorbet, ground: "#6a3a3d", roof: "#f8e6ed", ambient: "#fff9f6", level: 0.78, wash: { top: 0.24, low: 0.05 }, strip: "#fff0f6" },
+  { wall: tone.wine, ground: tone.cocoa, roof: tone.night, ambient: "#f2e6e2", level: 0.72, wash: { top: 0.75, low: 0.28 }, strip: "#ffc4dd" },
+  { wall: tone.milkshake, ground: "#5f2431", roof: tone.sorbet, ambient: "#fff7f3", level: 0.66, wash: { top: 0.32, low: 0.08 }, strip: "#ffe6f0" },
+  { wall: tone.cocoa, ground: "#472726", roof: tone.night, ambient: "#f2e6e2", level: 0.74, wash: { top: 0.5, low: 0.2 }, strip: "#ffc4dd" },
 ];
 
 const modelLights = {
@@ -167,39 +168,39 @@ const branding = {
       kit.screens.push({ src: logo, geometry: sheet(1.5, 1.5 * ratio), place: face(frame, phi, 6.93, 2.88), clear: true });
       const base = face(frame, phi, 5.95);
       stationery(kit, at(base, 0, 0.9, 0, 0, 0, 0, 1.3), 0, name);
-      add(i, { phi, r: 5.95, y: 1.5, w: 2.3, h: 1.5, d: 0.9, ring: 1.25, plaque: at(face(frame, phi, 5.53, 0.7), 0, 0, 0.16) });
+      add(i, { phi, r: 5.95, y: 1.5, w: 2.3, h: 1.5, d: 0.9, stand: 3.9, plaque: face(frame, phi, 5.46, 0.68) });
     });
     framedPoster(kit, face(frame, poster, 7.1, 2.05));
     panelBehind(kit, frame, 7.17, poster, 0.15, 0.95, 3.3, tone.milkshake);
-    add(2, { phi: poster, r: 7, y: 2.05, w: 1.6, h: 2.1, d: 0.3, ring: 0.9, post: 6.35, side: 1.05 });
+    add(2, { phi: poster, r: 7, y: 2.05, w: 1.6, h: 2.1, d: 0.3, stand: 5, post: 6.35, side: 1.5 });
     bench(kit, frame, { r0: 6.5, r1: 7.75, from: sweets - 0.26, to: sweets + 0.26, top: 0.62, color: tone.cocoa, light: "#ffb9cf" });
     mimix(kit, at(face(frame, sweets, 7.0), 0.1, 0.62, 0, 0, 0, 0, 1.45), 0);
     hangingPoster(kit, face(frame, sweets, 8.02, 2.78), 2.3);
-    add(3, { phi: sweets, r: 7.2, y: 1.7, w: 3, h: 3, d: 1, ring: 1.6, ringAt: 6.5, plaque: at(face(frame, sweets, 6.48, 0.4), 0, 0, 0.16) });
+    add(3, { phi: sweets, r: 7.2, y: 1.7, w: 3, h: 3, d: 1, stand: 4.6, plaque: face(frame, sweets, 6.4, 0.5) });
     cityLight(kit, face(frame, billboard, 6.35, 0, 0.12));
     const stand = frame.at(billboard, 6.35);
     kit.mark(stand.x, stand.z, 0.6);
     addBlocker(stand.x, stand.z, 0.75);
-    add(4, { phi: billboard, r: 6.35, y: 1.46, w: 1.5, h: 2.3, d: 0.4, ring: 1, post: 5.95, side: 1.2 });
+    add(4, { phi: billboard, r: 6.35, y: 1.46, w: 1.5, h: 2.3, d: 0.4, stand: 4.2, post: 5.95, side: 1.52 });
     const top = drum(kit, frame, hat, 5.9, { size: 0.5, top: 1.0, color: tone.dusty });
     cap(kit, face(frame, hat, 5.9, top + 0.06, 0.35), 0.38);
     panelBehind(kit, frame, 7.06, hat, 0.17, 0.95, 3.4, tone.wine);
-    const shown = add(5, { phi: hat, r: 5.9, y: 1.25, w: 0.9, h: 0.9, d: 0.9, ring: 0.62, plaque: face(frame, hat, 5.9 - 0.51, 0.68) });
+    const shown = add(5, { phi: hat, r: 5.9, y: 1.25, w: 0.9, h: 0.9, d: 0.9, stand: 4.2, plaque: face(frame, hat, 5.9 - 0.6, 0.7) });
     photo(kit, face(frame, hat, 6.98, 2.42), shown.flat, 1.75);
     panelBehind(kit, frame, 7.06, 2.2, 0.16, 0.95, 3.4, tone.wine);
     photo(kit, face(frame, 2.2, 6.98, 2.17), { src: candies, width: 571, height: 810 }, 1.36, tone.sorbet);
-    add(3, { phi: 2.2, r: 6.95, y: 2.17, w: 1.5, h: 2.1, d: 0.3, ring: 0.9, post: 6.3, side: 1.05 });
+    add(3, { phi: 2.2, r: 6.95, y: 2.17, w: 1.5, h: 2.1, d: 0.3, stand: 5, post: 6.3, side: 1.45 });
   },
 };
 
 const screensRoom = {
   phis: [-2.62, -2.16, -1.66, -1.16, -0.75, -0.27, 0.27, 0.75, 1.16, 1.66, 2.18, 2.62],
   gaps: [
-    { phi: -2.62, half: 0.15, top: 3.3, depth: 0.4, color: tone.milkshake, light: "#ffe6f0" },
-    { phi: -2.16, half: 0.18, top: 3.3, depth: 0.4, color: tone.milkshake, light: "#ffe6f0" },
-    { phi: -1.66, half: 0.2, top: 3.3, depth: 0.4, color: tone.milkshake, light: "#ffe6f0" },
+    { phi: -2.62, half: 0.19, top: 3.85, depth: 0.4, color: tone.milkshake, light: "#ffe6f0" },
+    { phi: -2.16, half: 0.2, top: 3.85, depth: 0.4, color: tone.milkshake, light: "#ffe6f0" },
+    { phi: -1.66, half: 0.22, top: 3.85, depth: 0.4, color: tone.milkshake, light: "#ffe6f0" },
     { phi: 0, half: 0.46, top: 3.6, depth: 0.5, color: tone.cocoa },
-    { phi: 2.18, half: 0.13, top: 2.9, depth: 0.75, color: tone.cocoa },
+    { phi: 2.18, half: 0.13, top: 3.55, depth: 0.75, color: tone.cocoa },
   ],
   lamps: (frame, height) => [
     ...screensRoom.phis.map((phi) => spotlight(frame, phi, 8.4, height, 1.5, { cone: 0.5 })),
@@ -210,40 +211,55 @@ const screensRoom = {
     const shots = (i) => works[i].images;
     const step = (phi, half, r = 7.75, top = 0.62) => {
       bench(kit, frame, { r0: r - 0.42, r1: r + 0.42, from: phi - half, to: phi + half, top, color: tone.rose, light: "#ffc4dd" });
-      return at(face(frame, phi, r - 0.44, top - 0.22), 0, 0, 0.16);
+      return face(frame, phi, r - 0.54, top - 0.12);
     };
+
+    [
+      [jelly, 9.24],
+      [batata, 9.22],
+      [campus, 9.2],
+      [genius, 8.85],
+      [leo, 8.85],
+      [netflix, 9.3],
+      [home, 9.3],
+      [spotify, 8.85],
+      [trip, 8.85],
+      [car, 0],
+      [atm, 9.62],
+      [clock, 8.85],
+    ].forEach(([phi, r], i) => r && backdrop(kit, face(frame, phi, r), works[i]));
 
     let tag = step(jelly, 0.11);
     iphones(kit, frame, jelly, 7.75, [
-      { x: -0.27, y: 0.16, z: 0.04, turn: 0.2, lean: -0.06, image: shots(0)[0], h: 1.08 },
-      { x: 0.36, y: 0.12, z: -0.06, turn: -0.24, lean: 0.02, image: shots(0)[1], h: 1 },
+      { x: -0.27, y: 0.16, z: 0.04, turn: 0.2, lean: -0.06, image: shots(0)[0], h: 1.17 },
+      { x: 0.36, y: 0.12, z: -0.06, turn: -0.24, lean: 0.02, image: shots(0)[1], h: 1.08 },
     ], 0.62, { finish: "#6d9fb0" });
-    add(0, { phi: jelly, r: 7.75, y: 1.25, w: 1.5, h: 1.4, d: 0.8, ring: 1, plaque: tag });
+    add(0, { phi: jelly, r: 7.75, y: 1.25, w: 1.5, h: 1.4, d: 0.8, stand: 5.8, plaque: tag });
 
     tag = step(batata, 0.13);
     iphones(kit, frame, batata, 7.75, [
-      { x: -0.38, y: 0.08, z: 0.08, turn: 0.26, lean: -0.07, image: shots(1)[0], h: 1 },
-      { x: 0.36, y: 0.3, z: -0.1, turn: -0.2, lean: -0.05, image: shots(1)[1], h: 1 },
+      { x: -0.38, y: 0.08, z: 0.08, turn: 0.26, lean: -0.07, image: shots(1)[0], h: 1.08 },
+      { x: 0.36, y: 0.3, z: -0.1, turn: -0.2, lean: -0.05, image: shots(1)[1], h: 1.08 },
     ], 0.62, { finish: metals.night });
-    add(1, { phi: batata, r: 7.75, y: 1.3, w: 1.7, h: 1.5, d: 0.8, ring: 1.05, plaque: tag });
+    add(1, { phi: batata, r: 7.75, y: 1.3, w: 1.7, h: 1.5, d: 0.8, stand: 5.8, plaque: tag });
 
     tag = step(campus, 0.165);
     iphones(kit, frame, campus, 7.75, [
-      { x: -0.72, y: 0.06, z: 0.1, turn: 0.4, lean: -0.06, image: shots(2)[1], h: 0.94 },
-      { x: 0, y: 0.26, z: -0.12, turn: 0, lean: -0.05, image: shots(2)[0], h: 1.08 },
-      { x: 0.72, y: 0.06, z: 0.1, turn: -0.4, lean: -0.06, image: shots(2)[2], h: 0.94 },
+      { x: -0.72, y: 0.06, z: 0.1, turn: 0.4, lean: -0.06, image: shots(2)[1], h: 1.02 },
+      { x: 0, y: 0.26, z: -0.12, turn: 0, lean: -0.05, image: shots(2)[0], h: 1.17 },
+      { x: 0.72, y: 0.06, z: 0.1, turn: -0.4, lean: -0.06, image: shots(2)[2], h: 1.02 },
     ], 0.62, { finish: metals.natural, island: false });
-    add(2, { phi: campus, r: 7.75, y: 1.3, w: 2.3, h: 1.5, d: 0.8, ring: 1.3, plaque: tag });
+    add(2, { phi: campus, r: 7.75, y: 1.3, w: 2.3, h: 1.5, d: 0.8, stand: 5.7, plaque: tag });
 
     [
       [genius, 3, metals.rose],
       [leo, 4, metals.silver],
     ].forEach(([phi, i, finish]) => {
-      const top = drum(kit, frame, phi, 7.5, { size: 0.36, top: 0.94, color: tone.milkshake });
+      const top = drum(kit, frame, phi, 7.5, { size: 0.42, top: 0.94, color: tone.milkshake });
       const base = face(frame, phi, 7.5);
-      kit.add("satin", new THREE.CylinderGeometry(0.02, 0.026, 0.3, 18), at(base, 0, top + 0.13, -0.03), metals.brass);
-      const { h } = tablet(kit, at(base, 0, top + 0.43, 0.04, 0, -0.24), shots(i)[0], { w: 1.06, finish });
-      add(i, { phi, r: 7.5, y: top + 0.43, w: 1.15, h: h + 0.2, d: 0.5, ring: 0.6, plaque: face(frame, phi, 7.5 - 0.37, 0.66) });
+      kit.add("satin", new THREE.CylinderGeometry(0.024, 0.032, 0.34, 18), at(base, 0, top + 0.15, -0.04), metals.brass);
+      const { h } = tablet(kit, at(base, 0, top + 0.5, 0.04, 0, -0.24), shots(i)[0], { w: 1.28, finish });
+      add(i, { phi, r: 7.5, y: top + 0.5, w: 1.38, h: h + 0.2, d: 0.5, stand: 5.8, plaque: face(frame, phi, 7.5 - 0.52, 0.7) });
     });
 
     bench(kit, frame, { r0: 8.2, r1: 9.2, from: -0.43, to: 0.43, top: 0.52, color: tone.rose });
@@ -254,7 +270,7 @@ const screensRoom = {
       const base = face(frame, phi, 8.75);
       const { w, h, top } = television(kit, base, shots(i)[0], { w: 2.5, center: 1.56 });
       kit.add("satin", slab(w * 0.86, 0.5, Math.max(0.03, top - 0.52), 0.02), at(base, 0, (top + 0.52) / 2, 0, 0, -Math.PI / 2), tone.night);
-      add(i, { phi, r: 8.75, y: 1.56, w: w + 0.1, h: h + 0.2, d: 0.4, ring: 1.45, ringAt: 8.2, plaque: at(face(frame, phi, 8.18, 0.32), 0, 0, 0.16) });
+      add(i, { phi, r: 8.75, y: 1.56, w: w + 0.1, h: h + 0.2, d: 0.4, stand: 6, plaque: face(frame, phi, 8.1, 0.44) });
     });
 
     [
@@ -266,7 +282,7 @@ const screensRoom = {
       const { h } = make(kit, base, shots(i)[0], { w });
       const foot = new THREE.Vector3().setFromMatrixPosition(base);
       kit.shadow(foot.x, foot.z, w * 1.15, 0.9, 0, 0.786);
-      add(i, { phi, r: 7.5, y: 0.78 + h / 2, w: w + 0.1, h: h + 0.1, d: 0.7, ring: 1.1, plaque: at(face(frame, phi, 7.08, 0.56), 0, 0, 0.16) });
+      add(i, { phi, r: 7.5, y: 0.78 + h / 2, w: w + 0.1, h: h + 0.1, d: 0.7, stand: 5.7, plaque: face(frame, phi, 7, 0.64) });
     });
 
     const drive = frame.at(car, 7.45);
@@ -276,13 +292,13 @@ const screensRoom = {
     kit.mark(drive.x, drive.z, 1.47);
     addBlocker(drive.x, drive.z, 1.42);
     const seat = face(frame, car, 7.55, 0.12);
-    add(9, { seat, phi: car, r: 7.5, y: 0.78, w: 2.05, h: 1.4, d: 1.7, ring: 1.6, ringAt: 7.45, plaque: at(face(frame, car, 6.05, 0.62), -0.85, 0, 0, -0.25, -0.5), leg: 0.6 });
+    add(9, { seat, phi: car, r: 7.5, y: 0.78, w: 2.05, h: 1.4, d: 1.7, stand: 4.6, plaque: at(face(frame, car, 6.3, 0.62), -1.02, 0, 0, -0.25, 0), leg: 0.6 });
 
     cashMachine(kit, face(frame, atm, 8.98, 0.02), shots(10)[0]);
     const machine = frame.at(atm, 8.9);
     kit.mark(machine.x, machine.z, 0.7);
     addBlocker(machine.x, machine.z, 0.62);
-    add(10, { phi: atm, r: 8.9, y: 1.15, w: 1.15, h: 2.2, d: 1, ring: 0.85, ringAt: 8.55, post: 8.15, side: 1 });
+    add(10, { phi: atm, r: 8.9, y: 1.15, w: 1.15, h: 2.2, d: 1, stand: 6.5, post: 8.15, side: 1.35 });
 
     const top = drum(kit, frame, clock, 7.6, { size: 0.58, top: 0.86, color: tone.milkshake });
     [
@@ -296,7 +312,7 @@ const screensRoom = {
       kit.add("satin", new THREE.CylinderGeometry(0.1, 0.1, high + 0.02, 32), matrix(spot.x, top + high / 2, spot.z), metals.brass);
       watch(kit, at(base, 0, high + 0.33, 0.08, turn, -0.2), shots(11)[i], { h: 0.42, band });
     });
-    add(11, { phi: clock, r: 7.6, y: 1.3, w: 1.1, h: 0.95, d: 0.9, ring: 0.7, plaque: face(frame, clock, 7.6 - 0.59, 0.6) });
+    add(11, { phi: clock, r: 7.6, y: 1.3, w: 1.1, h: 0.95, d: 0.9, stand: 5.8, plaque: face(frame, clock, 7.6 - 0.69, 0.62) });
   },
 };
 
@@ -314,21 +330,19 @@ const webRoom = {
       const image = works[i].images[0];
       const base = face(frame, phi, 5.2, 0.82);
       const narrow = image.width / image.height < 1.3;
-      const w = wide ? (narrow ? 1.25 : 1.5) : 1.3;
+      const w = wide ? (narrow ? 1.52 : 1.82) : 1.58;
       const { h } = (wide || narrow ? monitor : laptop)(kit, base, image, { w, finish: i % 4 < 2 ? metals.silver : metals.rose });
       const foot = new THREE.Vector3().setFromMatrixPosition(base);
       kit.shadow(foot.x, foot.z, w * 1.15, 0.95, 0, 0.826);
-      add(i, { phi, r: 5.15, y: 0.82 + h / 2, w: w + 0.1, h: h + 0.1, d: 0.7, ring: 1, plaque: at(face(frame, phi, 4.73, 0.6), 0, 0, 0.16) });
+      add(i, { phi, r: 5.15, y: 0.82 + h / 2, w: w + 0.1, h: h + 0.1, d: 0.7, stand: 3.2, plaque: face(frame, phi, 4.66, 0.66) });
     });
     for (let phi = -2.7; phi <= 2.7; phi += 0.024) {
       const near = webRoom.phis.reduce((least, spot) => Math.min(least, Math.abs(spot - phi)), 9);
-      if (near < 0.2) continue;
+      if (near < 0.255) continue;
       const spot = face(frame, phi, 6.66, 1.95);
       kit.add("baked", new THREE.BoxGeometry(0.075, 3.5, 0.07, 1, 7, 1), spot, "#e9a3c4", { ...look.wash, height: 3.9 });
     }
-    webRoom.phis.forEach((phi) => {
-      panelBehind(kit, frame, 6.58, phi, 0.17, 0.3, 3.6, tone.sorbet, "#ffe6f0");
-    });
+    webRoom.phis.forEach((phi, i) => backdrop(kit, face(frame, phi, 6.4), works[i]));
   },
 };
 
@@ -369,8 +383,8 @@ const modelRoom = {
         w: size * 2.15,
         h: 1.35,
         d: size * 2.15,
-        ring: size + 0.22,
-        plaque: face(frame, phi, r - size - 0.01, 0.52),
+        stand: 2.7,
+        plaque: face(frame, phi, r - size - 0.1, 0.6),
         light,
         top,
         size,

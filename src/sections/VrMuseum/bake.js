@@ -29,8 +29,9 @@ const smooth = (from, to, x) => {
 };
 
 export function createKit({ ambient = "#8a7279", level = 0.6, lights = [] } = {}) {
-  const buckets = { baked: [], floor: [], satin: [], metal: [], gloss: [], glow: [], shadow: [] };
+  const buckets = { baked: [], floor: [], satin: [], poster: [], metal: [], gloss: [], glow: [], shadow: [] };
   const screens = [];
+  const murals = [];
   const marks = [];
   const base = new THREE.Color();
   const air = new THREE.Color(ambient).multiplyScalar(level);
@@ -44,9 +45,9 @@ export function createKit({ ambient = "#8a7279", level = 0.6, lights = [] } = {}
     let dark = 0;
     marks.forEach((mark) => {
       const gap = Math.hypot(x - mark.x, z - mark.z);
-      dark = Math.max(dark, 1 - smooth(mark.r * 0.75, mark.r + 0.75, gap));
+      dark = Math.max(dark, 1 - smooth(mark.r * 0.65, mark.r + 0.95, gap));
     });
-    return 1 - dark * 0.72;
+    return 1 - dark * 0.59;
   };
 
   const shade = (geometry, hex, wash, ground) => {
@@ -110,23 +111,14 @@ export function createKit({ ambient = "#8a7279", level = 0.6, lights = [] } = {}
 
   const build = (materials) => {
     const group = new THREE.Group();
-    const parts = {};
     Object.entries(buckets).forEach(([name, list]) => {
       if (!list.length) return;
       const mesh = new THREE.Mesh(mergeGeometries(list), materials[name]);
       list.forEach((item) => item.dispose());
       if (name === "shadow") mesh.renderOrder = 2;
-      parts[name] = mesh;
       group.add(mesh);
     });
-    if (parts.glow) {
-      const mirror = new THREE.Mesh(parts.glow.geometry, materials.mirror);
-      mirror.scale.y = -1;
-      mirror.visible = false;
-      parts.mirror = mirror;
-      group.add(mirror);
-    }
-    return { group, parts, screens };
+    return { group, screens, murals };
   };
 
   const shadow = (x, z, w, d = w, turn = 0, y = 0.012) =>
@@ -134,7 +126,7 @@ export function createKit({ ambient = "#8a7279", level = 0.6, lights = [] } = {}
 
   const mark = (x, z, r) => marks.push({ x, z, r });
 
-  return { add, build, shadow, mark, screens };
+  return { add, build, shadow, mark, screens, murals };
 }
 
 const grid = (cols, rows, point) => {

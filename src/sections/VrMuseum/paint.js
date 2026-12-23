@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import logo from "../../data/logo";
 
 export const colors = {
   bg: "#2b1717",
@@ -105,18 +104,6 @@ export const loadImage = (src, max) => {
 
 export const clearImages = () => cache.clear();
 
-const top = 84;
-
-export const logoTexture = (fill = "#ffffff") =>
-  paint(2048, 440, (ctx) => {
-    ctx.scale(2048 / logo.width, 440 / (logo.height - top));
-    ctx.translate(0, -top);
-    ctx.fillStyle = fill;
-    logo.parts.slice(0, -1).forEach((part) => ctx.fill(new Path2D(part), "evenodd"));
-  });
-
-export const logoRatio = logo.width / (logo.height - top);
-
 const spot = (stops) =>
   paint(256, 256, (ctx) => {
     const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
@@ -132,9 +119,9 @@ export const glowTexture = spot([
 ]);
 
 export const shadowTexture = spot([
-  [0, "rgba(8,4,4,0.75)"],
-  [0.45, "rgba(8,4,4,0.5)"],
-  [0.75, "rgba(8,4,4,0.16)"],
+  [0, "rgba(8,4,4,0.62)"],
+  [0.35, "rgba(8,4,4,0.42)"],
+  [0.7, "rgba(8,4,4,0.13)"],
   [1, "rgba(8,4,4,0)"],
 ]);
 
@@ -163,17 +150,6 @@ const grain = (size, low, strokes) => {
 };
 
 export const plasterTexture = grain(512, 224, 2200);
-
-export const ringTexture = paint(512, 512, (ctx) => {
-  const g = ctx.createRadialGradient(256, 256, 150, 256, 256, 256);
-  g.addColorStop(0, "rgba(246,186,214,0)");
-  g.addColorStop(0.7, "rgba(246,186,214,0.7)");
-  g.addColorStop(0.78, "rgba(241,237,201,0.95)");
-  g.addColorStop(0.86, "rgba(246,186,214,0.5)");
-  g.addColorStop(1, "rgba(246,186,214,0)");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 512, 512);
-});
 
 export const vignetteTexture = paint(512, 512, (ctx) => {
   const g = ctx.createRadialGradient(256, 256, 90, 256, 256, 256);

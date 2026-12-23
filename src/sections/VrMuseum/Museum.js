@@ -154,11 +154,11 @@ function Museum() {
         <dl className="vrm-keys">
           <div>
             <dt>In VR</dt>
-            <dd>Left stick walks, right stick turns, trigger chooses. The menu button stays in front of you, at the bottom of your view.</dd>
+            <dd>Point at the floor and press the trigger to walk there, or use the left stick. The right stick turns. Press B to bring the menu in front of you.</dd>
           </div>
           <div>
             <dt>{flat ? "On this screen" : "On desktop"}</dt>
-            <dd>{flat ? "Drag to look, tap a piece to open it, tap the floor to walk." : "W A S D to walk, drag to look, click a piece to open it, M for the menu."}</dd>
+            <dd>{flat ? "Drag to look, tap a piece to open it, tap the floor to walk." : "W A S D or click the floor to walk, drag to look, click a piece to open it, M for the menu."}</dd>
           </div>
         </dl>
         <p className="vrm-credit">
@@ -175,7 +175,7 @@ function Museum() {
 
       {view.phase === "explore" && !view.presenting && !flat && (
         <p className="vrm-hint">
-          {view.seated ? "Drag to look · click START · Esc to get out" : "W A S D to walk · drag to look · click to open"}
+          {view.seated ? "Drag to look · click START · Esc to get out" : "W A S D or click the floor to walk · drag to look · click to open"}
         </p>
       )}
 
