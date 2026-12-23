@@ -658,7 +658,7 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
 
   const desk = {
     down: (e) => {
-      if (state.phase !== "explore") return;
+      if (state.phase === "idle") return;
       canvas.setPointerCapture(e.pointerId);
       mouse.drag = { x: e.clientX, y: e.clientY, far: 0 };
     },
@@ -678,7 +678,7 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
       }
     },
     up: (e) => {
-      if (mouse.drag && mouse.drag.far <= 6) {
+      if (state.phase === "explore" && mouse.drag && mouse.drag.far <= 6) {
         mouse.x = e.clientX;
         mouse.y = e.clientY;
         choose(mouseTarget());
@@ -912,7 +912,7 @@ export function createMuseum({ canvas, calm, small, flat, hooks }) {
 
     if (state.phase === "intro") {
       introTime += time;
-      world.stage(introTime);
+      world.stage(introTime, renderer.xr.isPresenting || camera.aspect < 1 ? 1 : 0.8);
       sound.follow(introLength - introTime);
       if (introTime >= introLength) finishIntro();
     }

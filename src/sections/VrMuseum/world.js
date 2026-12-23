@@ -7,6 +7,7 @@ import { at, metals, slab } from "./devices";
 import { face, furnish, roomLamps, roomLooks, roomPlan, tone, wall } from "./rooms";
 import { createCockpit } from "./cockpit";
 import { createBorder, createCircle, drawFeet, runners, viewMarks } from "./floor";
+import { createGateway } from "./gateway";
 import { createPortals } from "./portals";
 import { createReveal, starGeometry } from "./reveal";
 import { wings } from "./exhibit";
@@ -183,6 +184,8 @@ export function createWorld({ calm, max, upload }) {
 
   const reveal = createReveal({ calm, keep });
   museum.add(reveal.group);
+  const gateway = createGateway({ works: wings.flatMap((wing) => wing.works), calm, keep, max, upload });
+  museum.add(gateway.mesh);
 
   const dimensional = (text, size, depth = 0.12, ink = colors.cream, side = tone.wine) => {
     const ctx = makeCanvas(8, 8).getContext("2d");
@@ -786,6 +789,8 @@ export function createWorld({ calm, max, upload }) {
   };
 
   const loadArt = async (onReady) => {
+    await gateway.load();
+    if (!alive) return;
     onReady();
     const loader = new GLTFLoader();
     const jobs = [
@@ -808,12 +813,14 @@ export function createWorld({ calm, max, upload }) {
 
   museum.traverse(({ material }) => material && dawn(material, reveal.reach));
 
-  const introLength = reveal.length;
+  const introLength = gateway.lead + reveal.length;
   let opening = false;
-  const stage = (t) => {
+  const stage = (t, fit) => {
     opening = t < introLength;
-    reveal.stage(t);
-    portals.stage(t, introLength);
+    const after = opening ? Math.max(0, t - gateway.lead) : reveal.length;
+    gateway.stage(opening ? t : introLength, fit);
+    reveal.stage(after);
+    portals.stage(after, reveal.length);
     tables.forEach((table) => {
       if (opening) table.power.value = 0;
     });
